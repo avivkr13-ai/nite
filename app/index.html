@@ -778,7 +778,7 @@ V.start=()=>`<div class="pad grow start-c" style="display:flex;flex-direction:co
   <button class="btn press" data-act="new">Start a trip</button>
   <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span class="faint small" style="flex-basis:100%">Or try one:</span><button class="sug press" data-act="ex" data-v="vn">Vietnam &amp; Thailand</button><button class="sug press" data-act="ex" data-v="kj">Korea &amp; Japan</button></div>
   ${S.trip&&S.trip.stops.length?`<button class="link" data-act="go" data-v="trip">Back to ${esc(S.trip.name)}</button>`:''}</div>
-  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.20 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
+  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.21 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
 V.where=()=>{const t=T();return `<div class="pad row">${back('start')}${steps(1)}</div>
   <div class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
   <h1>Where are you going?</h1>
@@ -923,7 +923,7 @@ V.trip=()=>{const t=T(),st=timeline(),bk=st.filter(s=>s.booked).length;
   return `<div class="pad" style="display:flex;flex-direction:column;gap:12px">
   <div><h1 style="font-size:28px">Book your trip</h1><p class="small mute" style="margin:8px 0 0">${esc(t.name)} · ${bk?`${bk} of ${st.length} stays booked`:'Nothing booked yet'}</p></div>
   ${bookSeg()}
-  ${(S.bview||'all')==='all'?`${nextStep()}<div>${routeHTML()}</div>`:`${S.bview==='stays'?staysList(st):movesList(st)}<p class="tiny faint" style="margin:4px 0 0;text-align:center">Saved on this phone. Works with no signal.</p>`}</div>`};
+  ${(S.bview||'all')==='all'?`${nextStep()}<div>${routeHTML()}</div>${esimCard(st)}`:`${S.bview==='stays'?staysList(st):movesList(st)}<p class="tiny faint" style="margin:4px 0 0;text-align:center">Saved on this phone. Works with no signal.</p>`}</div>`};
 function bookSeg(){const bv=S.bview||'all';return `<div role="tablist" style="display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line2)">${[['all','All'],['stays','Stays'],['moves','Getting around']].map(([k,l])=>`<button role="tab" data-act="bview" data-v="${k}" aria-selected="${bv===k}" style="flex:${k==='moves'?1.5:1};height:40px;border-radius:12px;border:0;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap;${bv===k?'background:#2B4A85;color:var(--ink)':'background:none;color:#7F8BB3'}">${l}</button>`).join('')}</div>`}
 V.cal=()=>{const t=T(),st=timeline(),map={},cross={},multi=countriesInTrip().length>1,evd={};st.forEach(z=>eventsFor(z).forEach(({e,days})=>days.forEach(d=>{if(evd[d]!=='heads')evd[d]=e.t;evd[d+'n']=(evd[d+'n']?evd[d+'n']+', ':'')+e.n})));st.forEach((s,j)=>{for(let k=0;k<s.n;k++)map[add(s.a,k)]=s;if(multi&&j>0&&st[j-1].cc!==s.cc)cross[s.a]=s.cc});const end=[t.home,st.length?st[st.length-1].b:t.home].sort().pop();
   let out='',d=D(t.land);d.setUTCDate(1);const stop=D(end);
@@ -1031,6 +1031,22 @@ V.book=()=>{const t=T(),st=timeline();if(!st.length)return `<div class="pad"><h1
   ${nx?`<div style="border-radius:20px;background:var(--card);border:1px solid var(--line2);padding:16px"><b class="tiny" style="color:var(--sky)">Book next</b><h2 style="font-size:20px;margin:4px 0 2px">${nx.k==='stay'?'Stay in '+esc(nx.z.name):esc(nx.a.name)+' → '+esc(nx.z.name)}</h2><p class="small mute" style="margin:0 0 12px">${nx.k==='stay'?sd(nx.z.a)+' – '+sd(nx.z.b)+' · '+pl(nx.z.n,'night'):sd(nx.date)+' · '+esc(nx.h.t)}</p><button class="btn press" data-act="${nx.k==='stay'?'stay':'xfer'}" data-i="${nx.i}">${nx.k==='stay'?'Find a stay':'See how to get there'}</button></div>`:'<p class="mute" style="margin:0">Everything is booked. Have a great trip.</p>'}
   <div><p class="tiny faint" style="margin:0 0 8px">Getting there and where you sleep. Dashed means still to book.</p>${rows}</div>
   </div>`};
+
+// ---------- 3.0.21: eSIM card in Book. Travelpayouts partner links (project Nite). One link per provider for now; per-country deep links need the links API (server side) ----------
+const ESIM=[{n:'Airalo',u:'https://airalo.tpo.lv/0bt3tJ1l'},{n:'Saily',u:'https://saily.tpo.lv/9SaEzm8q'},{n:'Yesim',u:'https://yesim.tpo.lv/mATwgFnR'}];
+const REGION={asia:'VN TH LA KH MY SG ID PH JP KR CN TW HK IN NP LK MM BN BD BT MV TL MN'.split(' '),europe:'AL AD AT BA BE BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA VA TR GE'.split(' '),latam:'MX GT BZ HN SV NI CR PA CO EC PE BO CL AR UY PY BR VE GY SR CU DO HT JM PR'.split(' '),
+  africa:'MA DZ TN EG ZA KE TZ UG RW ET GH NG SN NA BW ZM ZW MZ MG MU'.split(' '),mideast:'AE OM QA BH KW SA JO IL LB IQ'.split(' ')};
+const RNAME={asia:'Asia',europe:'Europe',latam:'Latin America',africa:'Africa',mideast:'Middle East'};
+function esimCard(st){const runs={};st.forEach(z=>{if(!z.cc)return;const r=runs[z.cc];if(!r)runs[z.cc]={a:z.a,b:z.b};else{if(z.a<r.a)r.a=z.a;if(z.b>r.b)r.b=z.b}});
+  const ccs=Object.keys(runs);if(!ccs.length)return '';
+  const reg=Object.keys(REGION).find(k=>ccs.filter(c=>REGION[k].includes(c)).length>1);
+  const btn=p=>`<a href="${p.u}" target="_blank" rel="sponsored noopener" class="press" style="flex:1;height:38px;border-radius:12px;background:var(--card2);border:1px solid var(--line2);color:var(--ink);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none">${p.n}<span aria-hidden="true" style="color:var(--faint);font-size:12px">↗</span></a>`;
+  const rowsE=ccs.map(c=>`<div style="border-top:1px solid var(--line);padding-top:12px;margin-top:12px"><div class="row" style="gap:8px;margin-bottom:8px">${fl(c,13)}<b class="grow" style="font-size:15px">${esc(CN[c]||c)}</b><span class="tiny mute">${sd(runs[c].a)} – ${sd(runs[c].b)}</span></div><div class="row" style="gap:6px">${ESIM.map(btn).join('')}</div></div>`).join('');
+  return `<div style="border-radius:20px;background:var(--card);border:1px solid var(--line2);padding:16px">
+  <div class="row" style="gap:10px"><span style="width:34px;height:34px;border-radius:10px;background:rgba(46,123,255,.18);display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M9 11h6v6H9z"/></svg></span><span class="grow"><b style="display:block;font-size:17px">Data abroad · eSIM</b><span class="tiny mute">Set it up before you fly. Pick the country on their site.</span></span></div>
+  ${rowsE}
+  ${reg?`<p class="small" style="margin:12px 0 0;padding:9px 12px;border-radius:12px;background:rgba(61,217,164,.1);color:var(--ok)">More than one country in ${RNAME[reg]}? A regional plan may cost less.</p>`:''}
+  <p class="tiny faint" style="margin:10px 0 0;text-align:center">Booking through these links supports NITE (we earn a commission)</p></div>`}
 
 
 // ---------- bookings: stays and getting around (experiment v89) ----------
