@@ -749,7 +749,7 @@ V.start=()=>`<div class="pad grow start-c" style="display:flex;flex-direction:co
   <button class="btn press" data-act="new">Start a trip</button>
   <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span class="faint small" style="flex-basis:100%">Or try one:</span><button class="sug press" data-act="ex" data-v="vn">Vietnam &amp; Thailand</button><button class="sug press" data-act="ex" data-v="kj">Korea &amp; Japan</button></div>
   ${S.trip&&S.trip.stops.length?`<button class="link" data-act="go" data-v="trip">Back to ${esc(S.trip.name)}</button>`:''}</div>
-  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.8 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
+  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.9 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
 V.where=()=>{const t=T();return `<div class="pad row">${back('start')}${steps(1)}</div>
   <div class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
   <h1>Where are you going?</h1>
@@ -1311,7 +1311,7 @@ function render(){
   const scr=S.screen;
   $('view').innerHTML=(V[scr]||V.start)();if(scr===lastScr)$('view').scrollTop=keep;lastScr=scr;
   const tb=$('tabs');
-  const TABS=[['stops','Plan','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],['trip','Book','<path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 18h18M3 14h18M7 9V6"/>'],['share','Share','<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6"/>']];
+  const TABS=[['stops','Plan','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],['trip','Book','<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/>'],['share','Share','<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6"/>']];
   const showTabs=S.planned&&['stops','trip','share','stop'].includes(S.screen);tb.hidden=!showTabs;
   tb.innerHTML='';if(showTabs)tb.innerHTML=`<span class="brand" aria-hidden="true">${LOGO}</span>`+TABS.map(([k,l,p])=>`<button data-act="go" data-v="${k}" ${S.screen===k||(k==='trip'&&S.screen==='stop')?'aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7F8BB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${l}</button>`).join('')+`<button data-act="acct"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7F8BB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</button>`;
   $('app').classList.toggle('pre',!S.planned);
