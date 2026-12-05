@@ -634,7 +634,7 @@ const GLSTYLE={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}
     {id:'river',type:'line',source:'o','source-layer':'waterway',minzoom:6,paint:{'line-color':'#14203F','line-width':['interpolate',['linear'],['zoom'],6,.5,12,2]}},
     {id:'road',type:'line',source:'o','source-layer':'transportation',minzoom:5,filter:['in',['get','class'],['literal',['motorway','trunk','primary']]],paint:{'line-color':'#2B3C66','line-width':['interpolate',['linear'],['zoom'],5,.4,10,1.4,14,3]}},
     {id:'road2',type:'line',source:'o','source-layer':'transportation',minzoom:11,filter:['in',['get','class'],['literal',['secondary','tertiary','minor']]],paint:{'line-color':'#28385F','line-width':['interpolate',['linear'],['zoom'],11,.4,15,2]}},
-    {id:'border',type:'line',source:'o','source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':'#4A5D93','line-width':['interpolate',['linear'],['zoom'],2,.6,8,1.4]}},
+    {id:'border',type:'line',source:'o','source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':['interpolate',['linear'],['zoom'],4,'#4A5D93',7,'#7FA6E8'],'line-width':['interpolate',['linear'],['zoom'],2,.6,8,1.6]}},
     {id:'country',type:'symbol',source:'o','source-layer':'place',maxzoom:7,filter:['==',['get','class'],'country'],layout:{'text-field':LAB,'text-font':['Noto Sans Bold'],'text-size':12,'text-transform':'uppercase','text-letter-spacing':.08},paint:{'text-color':'#EEF2FF','text-opacity':.35,'text-halo-color':'#16223C','text-halo-width':1}}]};
 function glLoad(){if(GLLIB||GLLOAD||!navigator.onLine)return;GLLOAD=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='vendor/maplibre/maplibre-gl.css';document.head.appendChild(l);
   const sc=document.createElement('script');sc.src='vendor/maplibre/maplibre-gl.js';sc.onload=()=>{GLLIB=window.maplibregl;ok()};sc.onerror=no;document.head.appendChild(sc)}).then(()=>{render()}).catch(()=>{GLLOAD=null})}
@@ -645,8 +645,10 @@ async function glTrip(m){if(!S.trip)return;const cs=countriesInTrip(),mine=[...n
   const data={type:'FeatureCollection',features:feats};
   const put=()=>{const src=m.getSource('trip');if(src){src.setData(data);return}
     m.addSource('trip',{type:'geojson',data});
-    m.addLayer({id:'tripfill',type:'fill',source:'trip',paint:{'fill-color':['get','col'],'fill-opacity':['case',['==',['get','dim'],1],.06,.2]}},'border');
-    m.addLayer({id:'tripline',type:'line',source:'trip',paint:{'line-color':['get','col'],'line-opacity':['case',['==',['get','dim'],1],.25,.7],'line-width':['interpolate',['linear'],['zoom'],2,.8,8,1.6]}},'border')};
+    // fill sits under the water layer, so coasts and lakes come from the real map, not from the rougher country shape
+    m.addLayer({id:'tripfill',type:'fill',source:'trip',paint:{'fill-color':['get','col'],'fill-opacity':['interpolate',['linear'],['zoom'],4,['case',['==',['get','dim'],1],.06,.2],8,['case',['==',['get','dim'],1],.03,.12],11,0]}},'water');
+    // our outline only when zoomed out; closer in, the map's own exact border line takes over
+    m.addLayer({id:'tripline',type:'line',source:'trip',paint:{'line-color':['get','col'],'line-opacity':['interpolate',['linear'],['zoom'],3,['case',['==',['get','dim'],1],.25,.7],5.5,0],'line-width':1.2}},'border')};
   if(m.isStyleLoaded())put();else m.once('load',put)}
 function glAlign(svg,m){if(!svg||!svg.dataset.box||!svg.clientWidth)return;const B=JSON.parse(svg.dataset.box),W2=svg.clientWidth,H2=svg.clientHeight,f=Math.min(W2/B.w,H2/B.h),bx=(W2-B.w*f)/2,by=(H2-B.h*f)/2;
   const s=(512*Math.pow(2,m.getZoom())/360)/(B.sc*f),p=m.project([B.x0,B.y1]);
@@ -750,7 +752,7 @@ V.start=()=>`<div class="pad grow start-c" style="display:flex;flex-direction:co
   <button class="btn press" data-act="new">Start a trip</button>
   <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span class="faint small" style="flex-basis:100%">Or try one:</span><button class="sug press" data-act="ex" data-v="vn">Vietnam &amp; Thailand</button><button class="sug press" data-act="ex" data-v="kj">Korea &amp; Japan</button></div>
   ${S.trip&&S.trip.stops.length?`<button class="link" data-act="go" data-v="trip">Back to ${esc(S.trip.name)}</button>`:''}</div>
-  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.9 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
+  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.10 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
 V.where=()=>{const t=T();return `<div class="pad row">${back('start')}${steps(1)}</div>
   <div class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
   <h1>Where are you going?</h1>
