@@ -752,7 +752,7 @@ V.start=()=>`<div class="pad grow start-c" style="display:flex;flex-direction:co
   <button class="btn press" data-act="new">Start a trip</button>
   <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span class="faint small" style="flex-basis:100%">Or try one:</span><button class="sug press" data-act="ex" data-v="vn">Vietnam &amp; Thailand</button><button class="sug press" data-act="ex" data-v="kj">Korea &amp; Japan</button></div>
   ${S.trip&&S.trip.stops.length?`<button class="link" data-act="go" data-v="trip">Back to ${esc(S.trip.name)}</button>`:''}</div>
-  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.12 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
+  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.13 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
 V.where=()=>{const t=T();return `<div class="pad row">${back('start')}${steps(1)}</div>
   <div class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
   <h1>Where are you going?</h1>
@@ -1383,6 +1383,8 @@ function bindInputs(){clearTimeout(tipTimer);if(document.querySelector('.coach')
   const nt=$('noteT');if(nt){nt.oninput=()=>{const p=parseNote(nt.value,T()||{countries:[],land:'',home:'',stops:[],guests:2});$('noteR').innerHTML=p.stops.length?`<p class="small mute" style="margin:0">Read as: ${p.stops.map(s=>esc(s.name)+' '+(s.n||'…')).join(' · ')}${p.land?' · land '+sd(p.land):''}${p.home?' · home '+sd(p.home):''}</p>`:''}}
 }
 function addCity(name){if(!name)return;const t=T(),left=N()-placed(),c=findCity(name);
+  const last=t.stops[t.stops.length-1],same=last&&((findCity(last.name)||{n:last.name}).n===(c?c.n:name));
+  if(same){if(MAPFS)MFI=t.stops.length-1;if(left>0){snap();last.n++;save();render();toast('Already the last stop · added a night to '+last.name+' ('+pl(last.n,'night')+')')}else{toast(last.name+' is already the last stop',false)}return}
   const typ=c&&SUG[c.c]&&SUG[c.c].find(x=>x[0]===c.n);
   let msg='';if(left<=0&&t.stops.length){const big=t.stops.reduce((a,b)=>b.n>a.n?b:a);if(big.n>1){big.n--;msg=' · took 1 night from '+big.name}}
   t.stops.push({name:c?c.n:name,n:left>0?Math.min(typ?typ[1]:3,left):1,note:'',booked:false});
