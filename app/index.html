@@ -80,7 +80,7 @@ h2{font-size:22px;margin:0}
 #mapfs{position:fixed;inset:0;z-index:40;background:#1A2847;height:auto!important}
 .zclose{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:2;width:44px;height:44px;border-radius:14px;border:1px solid var(--line2);background:rgba(22,33,59,.88);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .zreset{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:12px;border:1px solid var(--line2);background:rgba(22,33,59,.85);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.tabs .brand{display:none}.tabs[hidden]{display:none}.tabs{height:72px;flex:none;background:var(--bar);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabs .brand{display:none}.tabs[hidden]{display:none}.tabs{height:72px;flex:none;background:var(--bar);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .tabs button{background:none;border:0;color:var(--faint);font-weight:600;font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
 .tabs button[aria-current=page]{color:var(--ink);font-weight:600}
 .tabs button[aria-current=page] svg{stroke:var(--sky)}
@@ -576,7 +576,7 @@ const KEY='nite-proto-1';
 const fl=(c,h=14)=>c&&/^[A-Z]{2}$/.test(c)?`<img class="flag" src="flags/${c.toLowerCase()}.svg" alt="" width="${Math.round(h*4/3)}" height="${h}" loading="lazy">`:'';
 let S={screen:'start',tab:'trip',trip:null,tip:false};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.trip){S=s;S.trip.name=S.trip.name.replace(/ \+ /g,' & ');(S.trips||[S.trip]).forEach(tr=>(tr&&tr.stops||[]).forEach(x=>{const h=x.hotel;if(h&&h.u&&!h.a&&!/^https?:/.test(h.u)){h.a=h.u;h.u=''}}))}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(typeof cloudSave==='function')cloudSave()};
 let lastBox=null,swipeAt=0,zoom=null,browseSel=[],undoSnap=null,toastTimer=0,ask=null,askAt=0;
 const T=()=>S.trip;
 const N=()=>Math.max(0,diff(T().land,T().home));
@@ -682,7 +682,7 @@ V.start=()=>`<div class="pad grow start-c" style="display:flex;flex-direction:co
   <button class="btn press" data-act="new">Start a trip</button>
   <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span class="faint small" style="flex-basis:100%">Or try one:</span><button class="sug press" data-act="ex" data-v="vn">Vietnam &amp; Thailand</button><button class="sug press" data-act="ex" data-v="kj">Korea &amp; Japan</button></div>
   ${S.trip&&S.trip.stops.length?`<button class="link" data-act="go" data-v="trip">Back to ${esc(S.trip.name)}</button>`:''}</div>
-  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.2 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
+  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.3 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
 V.where=()=>{const t=T();return `<div class="pad row">${back('start')}${steps(1)}</div>
   <div class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
   <h1>Where are you going?</h1>
@@ -1246,7 +1246,7 @@ function render(){
   const tb=$('tabs');
   const TABS=[['stops','Plan','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],['trip','Book','<path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 18h18M3 14h18M7 9V6"/>'],['share','Share','<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6"/>']];
   const showTabs=S.planned&&['stops','trip','share','stop'].includes(S.screen);tb.hidden=!showTabs;
-  tb.innerHTML='';if(showTabs)tb.innerHTML=`<span class="brand" aria-hidden="true">${LOGO}</span>`+TABS.map(([k,l,p])=>`<button data-act="go" data-v="${k}" ${S.screen===k||(k==='trip'&&S.screen==='stop')?'aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7F8BB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${l}</button>`).join('');
+  tb.innerHTML='';if(showTabs)tb.innerHTML=`<span class="brand" aria-hidden="true">${LOGO}</span>`+TABS.map(([k,l,p])=>`<button data-act="go" data-v="${k}" ${S.screen===k||(k==='trip'&&S.screen==='stop')?'aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7F8BB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${l}</button>`).join('')+`<button data-act="acct"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7F8BB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</button>`;
   $('app').classList.toggle('pre',!S.planned);
   const sd_=$('side');if(isDesk()&&S.trip&&S.trip.land&&S.screen!=='start'){sd_.innerHTML=sideHTML()}else sd_.innerHTML=isDesk()?`<div style="position:absolute;inset:0;background:url(img/krabi-lg.jpg) center/cover no-repeat"></div><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,33,59,.9),rgba(22,33,59,.15) 45%)"></div>`:'';
   bindInputs();
@@ -1468,6 +1468,64 @@ $('scrim').onclick=closeSheet;
  document.addEventListener('wheel',e=>{const c=e.target.closest&&e.target.closest('.icar');if(!c||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.shiftKey)return;c.scrollLeft+=e.deltaY;e.preventDefault()},{passive:false})}
 document.addEventListener('keydown',e=>{if(MAPFS&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.target.closest('input,textarea')){e.preventDefault();mfFocus(MFI+(e.key==='ArrowRight'?1:-1),true);return}if(e.key==='Escape'){if(MAPFS){MAPFS=false;render();return}closeSheet()}if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button][data-act]')){e.preventDefault();e.target.click()}});
 $('undo').onclick=()=>{if(undoSnap){S.trip=JSON.parse(undoSnap);undoSnap=null;save();render()}$('toast').classList.remove('on')};
+/* ---- 3.0.3 cloud: sign in, trips saved on the server, invite friends ---- */
+const SB_URL='https://fojzrvkmimeghymvhlly.supabase.co',SB_KEY='sb_publishable_kcievHsWmUC2U_rs34fR-w_p5a0rlqi';
+let sb=null,me=null,cloudTimer=0,cloudBusy=false,lastPush=0,cloudState='local',sbChan=null,myTrips=null;
+async function sbInit(){if(sb)return sb;try{const m=window.supabase||await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='/vendor/supabase-2.120.0.js';sc.onload=()=>ok(window.supabase);sc.onerror=no;document.head.appendChild(sc)});
+  sb=m.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+  const {data}=await sb.auth.getSession();me=data.session?data.session.user:null;
+  sb.auth.onAuthStateChange((ev,s)=>{const was=me;me=s?s.user:null;if(me&&!was){afterSignIn()}if(!me){cloudState='local';unsub()}acctRefresh()});
+  if(me)afterSignIn();return sb}catch(e){return null}}
+function tripData(){const t=JSON.parse(JSON.stringify(S.trip));delete t.cid;delete t.ctok;return t}
+async function cloudPush(){if(!sb||!me||!S.trip||!S.trip.land||cloudBusy)return;cloudBusy=true;cloudState='saving';acctRefresh();
+  try{const row={name:S.trip.name||'My trip',data:tripData()};let r;
+    if(S.trip.cid){r=await sb.from('trips').update(row).eq('id',S.trip.cid).select('id,share_token').single()}
+    if(!S.trip.cid||(r&&r.error&&r.error.code==='PGRST116')){r=await sb.from('trips').insert(row).select('id,share_token').single()}
+    if(r.error)throw r.error;S.trip.cid=r.data.id;S.trip.ctok=r.data.share_token;lastPush=Date.now();
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudState='saved';sub()}
+  catch(e){cloudState='error'}cloudBusy=false;acctRefresh()}
+function cloudSave(){if(!me)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudPush,1200)}
+function unsub(){if(sbChan){sb.removeChannel(sbChan);sbChan=null}}
+function sub(){if(!sb||!S.trip||!S.trip.cid||(sbChan&&sbChan.cid===S.trip.cid))return;unsub();
+  sbChan=sb.channel('trip-'+S.trip.cid).on('postgres_changes',{event:'UPDATE',schema:'public',table:'trips',filter:'id=eq.'+S.trip.cid},p=>{
+    if(Date.now()-lastPush<2500||!S.trip||S.trip.cid!==p.new.id)return;
+    if(JSON.stringify(p.new.data)===JSON.stringify(tripData()))return;
+    const cid=S.trip.cid,ctok=S.trip.ctok;S.trip=Object.assign(p.new.data,{cid,ctok});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();toast('Trip updated by a friend',false)}).subscribe();sbChan.cid=S.trip.cid}
+async function afterSignIn(){const j=localStorage.getItem('nite-join');if(j){localStorage.removeItem('nite-join');await joinTrip(j);return}
+  if(S.trip&&S.trip.land)cloudPush();loadMyTrips()}
+async function loadMyTrips(){if(!sb||!me)return;const {data}=await sb.from('trips').select('id,name,owner_id,updated_at,data->land,data->home').order('updated_at',{ascending:false});myTrips=data||[];acctRefresh()}
+async function openCloudTrip(id){const {data,error}=await sb.from('trips').select('id,share_token,data').eq('id',id).single();if(error||!data){toast('Could not open that trip',false);return}
+  if(S.trip&&S.trip.land&&!S.trip.cid){await cloudPush()}
+  S.trip=Object.assign(data.data,{cid:data.id,ctok:data.share_token});S.planned=true;S.screen='stops';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sub();closeSheet();render()}
+async function joinTrip(tok){const {data,error}=await sb.rpc('join_trip',{token:tok});if(error){toast('This invite link is not valid',false);return}await openCloudTrip(data);toast('You joined the trip',false);loadMyTrips()}
+const d8=s=>{try{return new Date(s).toLocaleDateString(undefined,{day:'numeric',month:'short'})}catch(e){return ''}};
+function acctHTML(){
+  if(!sb)return `<h2 style="margin:0 0 6px">Your account</h2><p class="mute" style="margin:0">Sign-in needs an internet connection. Your trip is saved on this phone.</p>`;
+  if(!me)return `<h2 style="margin:0 0 6px">Save your trips</h2><p class="mute" style="margin:0 0 14px">Sign in to keep your trips on every device and plan them with friends. We email you a link, no password.</p>
+    ${localStorage.getItem('nite-join')?'<p style="margin:0 0 12px;color:var(--sky);font-weight:600">Sign in to join the trip you were invited to.</p>':''}
+    <div class="field" style="margin:0 0 12px"><input id="acEmail" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="Your email" aria-label="Email"></div>
+    <button class="btn press" data-act="acsend" style="width:100%">Email me a sign-in link</button><p id="acMsg" class="small mute" style="margin:10px 0 0" aria-live="polite"></p>`;
+  const st={saving:'Saving…',saved:'Saved to your account',error:'Not saved – check your connection',local:'Not saved yet'}[cloudState]||'';
+  const cur=S.trip&&S.trip.cid,link=S.trip&&S.trip.ctok?location.origin+'/?join='+S.trip.ctok:'';
+  const list=(myTrips||[]).map(t=>`<button class="row press" data-act="acopen" data-v="${t.id}" style="width:100%;justify-content:space-between;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:${t.id===cur?'rgba(46,123,255,.14)':'transparent'};color:var(--ink);margin-bottom:8px;text-align:left"><span><b>${esc(t.name||'Trip')}</b><br><span class="small faint">${t.land?d8(t.land)+' – '+d8(t.home):''}${me&&t.owner_id!==me.id?' · shared with you':''}</span></span><span class="faint">›</span></button>`).join('');
+  return `<h2 style="margin:0 0 4px">Your account</h2><p class="small mute" style="margin:0 0 14px">${esc(me.email||'')}</p>
+    ${S.trip&&S.trip.land?`<p class="small" style="margin:0 0 14px;color:${cloudState==='error'?'#FF7A59':'var(--mute)'}">${st}</p>`:''}
+    ${link?`<button class="btn press" data-act="acinvite" style="width:100%;margin-bottom:6px">Invite a friend to plan this trip</button><p class="small faint" style="margin:0 0 18px">Anyone with the link can open and edit this trip after signing in.</p>`:''}
+    ${list?`<h3 style="margin:0 0 10px;font-size:15px">Your trips</h3>${list}`:''}
+    <button class="link" data-act="acout" style="margin-top:10px">Sign out</button>`}
+function acctRefresh(){const s=$('sheet');if(s&&s.classList.contains('on')&&s.querySelector('#acct'))s.querySelector('#acct').innerHTML=acctHTML()}
+A.acct=async()=>{openSheet(`<div id="acct" style="padding:6px 0 10px">${acctHTML()}</div>`);await sbInit();if(me)loadMyTrips();acctRefresh()};
+A.acsend=async()=>{const e=($('acEmail').value||'').trim(),m=$('acMsg');if(!/^\S+@\S+\.\S+$/.test(e)){m.textContent='Please enter a valid email.';return}
+  m.textContent='Sending…';const {error}=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+'/'}});
+  m.textContent=error?('Could not send: '+error.message):'Check your inbox and tap the link on this device.'};
+A.acout=async()=>{await sb.auth.signOut();if(S.trip){delete S.trip.cid;delete S.trip.ctok}myTrips=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}acctRefresh()};
+A.acopen=d=>{if(d&&d.v)openCloudTrip(d.v)};
+A.acinvite=async()=>{const link=location.origin+'/?join='+S.trip.ctok,txt='Plan this trip with me on NITE: '+link;
+  try{if(navigator.share){await navigator.share({title:S.trip.name,text:txt,url:link});return}}catch(e){return}
+  try{await navigator.clipboard.writeText(link);toast('Invite link copied',false)}catch(e){prompt('Copy this link',link)}};
+(function(){const q=new URLSearchParams(location.search),j=q.get('join');
+  if(j){localStorage.setItem('nite-join',j);history.replaceState(null,'',location.pathname)}
+  if(j||localStorage.getItem('sb-'+'fojzrvkmimeghymvhlly'+'-auth-token')||q.get('code')){sbInit().then(()=>{if(j&&!me)A.acct()})}})();
 render();
 }
 </script>

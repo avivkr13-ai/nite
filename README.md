@@ -22,3 +22,12 @@ Netlify site `nite-app`: publish directory `app/`.
 ## Next
 
 Stage 1 of the real app: sign-in, trips saved on a server (Supabase) and synced across devices, a share link for friends, and a real map (MapTiler).
+
+## Accounts and sync (v3.0.3)
+
+- Sign-in: email link (Supabase Auth). The Account tab opens it.
+- Trips are saved to Supabase (`trips` table) a second after each change, and update live for everyone planning the same trip.
+- Invite: "Invite a friend to plan this trip" shares `/?join=<token>`. The friend signs in and the trip is added to their account.
+- Offline: everything still works on the phone; changes sync when back online and edited again.
+- The Supabase client is bundled in `app/vendor/` (no CDN).
+- Database rules: see `supabase/schema.sql`.

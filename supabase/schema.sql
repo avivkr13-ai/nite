@@ -1,0 +1,9 @@
+-- NITE database (Supabase project "nite", fojzrvkmimeghymvhlly). Applied 5 Dec 2026.
+-- trips: one row per trip, the app's trip object in `data` (jsonb).
+-- trip_members: people a trip is shared with (joined through the invite link).
+-- Rules (row level security):
+--   * you see trips you own or were invited to
+--   * owner and invited editors can edit; only the owner can delete
+--   * join_trip(token) adds you to a trip from an invite link
+-- Full SQL is in the project's migrations: trips_and_sharing,
+-- move_membership_helper_private, grant_table_access.
