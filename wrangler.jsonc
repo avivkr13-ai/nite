@@ -1,0 +1,9 @@
+{
+  // Cloudflare: serve the app/ folder as a static site (no server code)
+  "name": "nite",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./app",
+    "not_found_handling": "single-page-application"
+  }
+}
