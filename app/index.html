@@ -254,6 +254,7 @@ button:hover .waysbtn,button:active .waysbtn{background:rgba(77,163,255,.2)}
 .logo{display:block;width:auto;color:#EEF2FF}
 #tabs .brand .logo{height:30px}
 .logo.hero{height:48px}.start-c>.btn{align-self:stretch}.start-c>p{max-width:34ch}
+.fig.gl>svg{pointer-events:none;transform-origin:0 0}.fig.gl>svg [data-act]{pointer-events:auto}.glmap{z-index:0}.glmap canvas{outline:none}.glcred{position:absolute;left:6px;bottom:4px;z-index:3;font-size:9px;line-height:1;color:rgba(238,242,255,.45);text-decoration:none;pointer-events:auto}#mapfs .glcred{bottom:auto;top:calc(max(260px,100% - 220px) - 14px)}
 </style>
 </head>
 <body>
@@ -633,19 +634,34 @@ const GLSTYLE={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}
     {id:'road',type:'line',source:'o','source-layer':'transportation',minzoom:5,filter:['in',['get','class'],['literal',['motorway','trunk','primary']]],paint:{'line-color':'#2B3C66','line-width':['interpolate',['linear'],['zoom'],5,.4,10,1.4,14,3]}},
     {id:'road2',type:'line',source:'o','source-layer':'transportation',minzoom:11,filter:['in',['get','class'],['literal',['secondary','tertiary','minor']]],paint:{'line-color':'#28385F','line-width':['interpolate',['linear'],['zoom'],11,.4,15,2]}},
     {id:'border',type:'line',source:'o','source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':'#4A5D93','line-width':['interpolate',['linear'],['zoom'],2,.6,8,1.4]}},
-    {id:'town',type:'symbol',source:'o','source-layer':'place',minzoom:7,filter:['in',['get','class'],['literal',['town','village']]],layout:{'text-field':LAB,'text-font':['Noto Sans Regular'],'text-size':11},paint:{'text-color':'#7F8BB3','text-halo-color':'#16223C','text-halo-width':1.2}},
-    {id:'city',type:'symbol',source:'o','source-layer':'place',minzoom:4,filter:['==',['get','class'],'city'],layout:{'text-field':LAB,'text-font':['Noto Sans Regular'],'text-size':['interpolate',['linear'],['zoom'],4,10,10,13]},paint:{'text-color':'#8E9AC4','text-halo-color':'#16223C','text-halo-width':1.2}},
     {id:'country',type:'symbol',source:'o','source-layer':'place',maxzoom:7,filter:['==',['get','class'],'country'],layout:{'text-field':LAB,'text-font':['Noto Sans Bold'],'text-size':12,'text-transform':'uppercase','text-letter-spacing':.08},paint:{'text-color':'#EEF2FF','text-opacity':.35,'text-halo-color':'#16223C','text-halo-width':1}}]};
 function glLoad(){if(GLLIB||GLLOAD||!navigator.onLine)return;GLLOAD=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='vendor/maplibre/maplibre-gl.css';document.head.appendChild(l);
   const sc=document.createElement('script');sc.src='vendor/maplibre/maplibre-gl.js';sc.onload=()=>{GLLIB=window.maplibregl;ok()};sc.onerror=no;document.head.appendChild(sc)}).then(()=>{render()}).catch(()=>{GLLOAD=null})}
+function glAlign(svg,m){if(!svg||!svg.dataset.box)return;const B=JSON.parse(svg.dataset.box),W2=svg.clientWidth,H2=svg.clientHeight,f=Math.min(W2/B.w,H2/B.h),bx=(W2-B.w*f)/2,by=(H2-B.h*f)/2;
+  const s=(512*Math.pow(2,m.getZoom())/360)/(B.sc*f),p=m.project([B.x0,B.y1]);
+  const tx=p.x-s*(bx+f*B.ox),ty=p.y-s*(by+f*B.oy);
+  svg.style.transform=Math.abs(s-1)<.002&&Math.abs(tx)<.5&&Math.abs(ty)<.5?'':`translate(${tx}px,${ty}px) scale(${s})`}
+function glRedraw(M){const svg=M.svg;if(!svg||!svg.isConnected||!svg.dataset.a)return;const m=M.m,b=m.getBounds();
+  zoom={x0:b.getWest(),x1:b.getEast(),y0:Math.max(-84,b.getSouth()),y1:Math.min(84,b.getNorth())};
+  const [w,h,o]=JSON.parse(svg.dataset.a),t=document.createElement('div');t.innerHTML=mapSVG(w,h,o);const n=t.firstElementChild;if(!n)return;
+  n.setAttribute('style',svg.getAttribute('style')||'');svg.replaceWith(n);M.svg=n;glAlign(n,m);if(MAPFS)mfFocus(MFI,false)}
+function glFit(svg,m){const B=JSON.parse(svg.dataset.box),W2=svg.clientWidth,H2=svg.clientHeight,f=Math.min(W2/B.w,H2/B.h),bx=(W2-B.w*f)/2,by=(H2-B.h*f)/2,vx=(W2/2-bx)/f,vy=(H2/2-by)/f;
+  m.jumpTo({center:[B.x0+(vx-B.ox)/B.sc,IMERC(MERC(B.y1)-(vy-B.oy)/B.sc)],zoom:Math.log2(B.sc*f*360/512)})}
 function glAttach(){if(!glReady())return;document.querySelectorAll('.fig').forEach(fig=>{const svg=fig.querySelector(':scope>svg');if(!svg||!svg.dataset.box)return;
-  const role=fig.id==='mapfs'?'fs':fig.closest('#side')?'side':fig.classList.contains('pz')?'view':'still';
-  let M=GLMAPS[role];if(!M){const d=document.createElement('div');d.className='glmap';d.setAttribute('aria-hidden','true');
-    const m=new GLLIB.Map({container:d,style:GLSTYLE,interactive:false,attributionControl:{compact:true},fadeDuration:0,renderWorldCopies:false});M=GLMAPS[role]={d,m}}
-  const {d,m}=M;d.style.cssText=`position:absolute;left:${svg.offsetLeft}px;top:${svg.offsetTop}px;width:${svg.clientWidth}px;height:${svg.clientHeight}px;transform-origin:0 0;pointer-events:none`;
+  const role=fig.id==='mapfs'?'fs':fig.closest('#side')?'side':fig.classList.contains('pz')?'view':'still',live=role!=='still';
+  let M=GLMAPS[role];if(!M){const d=document.createElement('div');d.className='glmap';
+    const m=new GLLIB.Map({container:d,style:GLSTYLE,interactive:live,dragRotate:false,pitchWithRotate:false,touchPitch:false,doubleClickZoom:live,attributionControl:false,fadeDuration:0,renderWorldCopies:false,minZoom:1,maxZoom:15});
+    if(live){m.touchZoomRotate.disableRotation();m.keyboard.disable()}
+    M=GLMAPS[role]={d,m,svg:null};
+    m.on('move',()=>{glAlign(M.svg,m);if(M.user&&!M.raf)M.raf=requestAnimationFrame(()=>{M.raf=0;glRedraw(M)})});
+    m.on('moveend',e=>{if(!e.originalEvent&&!M.user)return;M.user=false;const b=m.getBounds();
+      zoom={x0:b.getWest(),x1:b.getEast(),y0:Math.max(-84,b.getSouth()),y1:Math.min(84,b.getNorth())};swipeAt=Date.now();render()});
+    ['movestart','dragstart','zoomstart'].forEach(ev=>m.on(ev,e=>{if(e.originalEvent)M.user=true}));['mousedown','touchstart','wheel'].forEach(ev=>m.on(ev,()=>{M.user=true}))}
+  const {d,m}=M;M.svg=svg;fig.classList.add('gl');
+  d.style.cssText=`position:absolute;left:${svg.offsetLeft}px;top:${svg.offsetTop}px;width:${svg.clientWidth}px;height:${svg.clientHeight}px`;
   if(d.parentNode!==fig||d.nextSibling!==svg)fig.insertBefore(d,svg);
-  m.resize();const B=JSON.parse(svg.dataset.box),W2=svg.clientWidth,H2=svg.clientHeight,f=Math.min(W2/B.w,H2/B.h),bx=(W2-B.w*f)/2,by=(H2-B.h*f)/2,vx=(W2/2-bx)/f,vy=(H2/2-by)/f;
-  m.jumpTo({center:[B.x0+(vx-B.ox)/B.sc,IMERC(MERC(B.y1)-(vy-B.oy)/B.sc)],zoom:Math.log2(B.sc*f*360/512)})});
+  if(!fig.querySelector('.glcred')){const c=document.createElement('a');c.className='glcred';c.href='https://www.openstreetmap.org/copyright';c.target='_blank';c.rel='noopener';c.textContent='© OpenStreetMap';fig.appendChild(c)}
+  m.resize();if(!zoom)glFit(svg,m);glAlign(svg,m)});
   for(const k in GLMAPS){const d=GLMAPS[k].d;if(d.parentNode&&!document.body.contains(d.parentNode))d.remove()}}
 addEventListener('online',()=>{glLoad();render()});addEventListener('offline',()=>render());
 function mapSVG(w,h,opt={}){
@@ -699,7 +715,7 @@ function mapSVG(w,h,opt={}){
     if(g.x+r+tw<w&&!H(g.x+r-1,g.x+r+tw)){x0=g.x+r;x1=x0+tw;anc='start'}else if(g.x-r-tw>0&&!H(g.x-r-tw,g.x-r+1)){x1=g.x-r;x0=x1-tw;anc='end'}else continue;
     labs.push({x0,x1,y:g.y});sugT+=`<text x="${(anc==='start'?x0:x1).toFixed(1)}" y="${(g.y+4).toFixed(1)}" text-anchor="${anc}" font-size="11" font-weight="600" fill="#A9B4D6" paint-order="stroke" stroke="#1A2847" stroke-width="3.5" font-family="Figtree,sans-serif" pointer-events="none">${esc(lab)}</text>`}
   pins=sug+pins+sugT;
-  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Route map" data-box='${JSON.stringify(lastBox)}'>${GLON?'':`<rect width="${w}" height="${h}" fill="#18264A"/>`}${land}${names}${route}${pins}</svg>`;
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Route map" data-box='${JSON.stringify(lastBox)}' data-a='${esc(JSON.stringify([w,h,opt]))}'>${GLON?'':`<rect width="${w}" height="${h}" fill="#18264A"/>`}${land}${names}${route}${pins}</svg>`;
 }
 
 // ---------- screens ----------
@@ -715,7 +731,7 @@ V.start=()=>`<div class="pad grow start-c" style="display:flex;flex-direction:co
   <button class="btn press" data-act="new">Start a trip</button>
   <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span class="faint small" style="flex-basis:100%">Or try one:</span><button class="sug press" data-act="ex" data-v="vn">Vietnam &amp; Thailand</button><button class="sug press" data-act="ex" data-v="kj">Korea &amp; Japan</button></div>
   ${S.trip&&S.trip.stops.length?`<button class="link" data-act="go" data-v="trip">Back to ${esc(S.trip.name)}</button>`:''}</div>
-  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.4 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
+  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.5 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
 V.where=()=>{const t=T();return `<div class="pad row">${back('start')}${steps(1)}</div>
   <div class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
   <h1>Where are you going?</h1>
@@ -1319,7 +1335,7 @@ function bindMF(){const car=$('mfcar');if(!car)return;let t=null;
   requestAnimationFrame(()=>{const c=car.children[MFI];if(c)car.scrollLeft=c.offsetLeft-car.offsetLeft-(car.clientWidth-c.offsetWidth)/2;mfFocus(MFI,false)})}
 
 const resetBtn='<button class="zreset" data-act="zoomout" aria-label="Show the whole trip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EEF2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
-function bindMap(){const fig=(MAPFS&&document.querySelector('#mapfs'))||(isDesk()&&document.querySelector('#side .fig.pz'))||document.querySelector('#view .fig.pz');if(!fig)return;const svg=fig.querySelector('svg');if(!svg)return;
+function bindMap(){const fig=(MAPFS&&document.querySelector('#mapfs'))||(isDesk()&&document.querySelector('#side .fig.pz'))||document.querySelector('#view .fig.pz');if(!fig)return;if(glReady())return;const svg=fig.querySelector('svg');if(!svg)return;
   const pts=new Map();let tx=0,ty=0,sc=1,start=null,moved=false;
   const gl=fig.querySelector('.glmap');const apply=()=>{svg.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;if(gl)gl.style.transform=svg.style.transform};
   const commit=()=>{if(!lastBox||(!moved&&sc===1))return;const r={width:svg.clientWidth||fig.clientWidth,height:svg.clientHeight||fig.clientHeight},B=svg.dataset.box?JSON.parse(svg.dataset.box):lastBox,f=Math.min(r.width/B.w,r.height/B.h),bx=(r.width-B.w*f)/2,by=(r.height-B.h*f)/2;
