@@ -1,0 +1,313 @@
+Guatemala City|14.641|-90.513|994938|1
+Mixco|14.631|-90.607|473080|0
+Villa Nueva|14.525|-90.585|406830|0
+Petapa|14.502|-90.562|141455|0
+San Juan Sacatepéquez|14.719|-90.644|136886|0
+Quetzaltenango|14.835|-91.518|132230|0
+Villa Canales|14.483|-90.534|122194|0
+Escuintla|14.301|-90.786|103165|0
+Chinautla|14.703|-90.500|97172|0
+Chimaltenango|14.661|-90.819|82370|0
+Chichicastenango|14.943|-91.111|79759|0
+Huehuetenango|15.319|-91.472|79426|0
+Amatitlán|14.477|-90.635|71836|0
+Totonicapán|14.912|-91.361|69734|0
+Santa Catarina Pinula|14.570|-90.499|67994|0
+Santa Lucía Cotzumalguapa|14.335|-91.023|62097|0
+Puerto Barrios|15.728|-88.594|56605|1
+San Francisco El Alto|14.945|-91.443|54493|0
+Cobán|15.471|-90.371|53375|0
+San José Pinula|14.546|-90.413|47247|0
+San Pedro Ayampuc|14.779|-90.453|46803|0
+Jalapa|14.635|-89.989|45834|0
+Coatepeque|14.704|-91.864|45654|0
+Sololá|14.772|-91.183|45373|0
+Mazatenango|14.534|-91.503|44132|0
+Chiquimula|14.800|-89.546|41521|0
+San Pedro Sacatepéquez|14.968|-91.762|40021|0
+Salamá|15.103|-90.318|40000|0
+Antigua Guatemala|14.561|-90.734|39368|0
+Retalhuleu|14.536|-91.678|36656|0
+Zacapa|14.972|-89.531|36088|0
+Jutiapa|14.292|-89.896|34332|0
+Jacaltenango|15.667|-91.712|34084|0
+Santiago Atitlán|14.638|-91.229|33309|0
+Momostenango|15.044|-91.409|31739|0
+Palín|14.404|-90.697|31329|0
+San Benito|16.917|-89.919|30764|1
+Barberena|14.307|-90.362|30539|0
+Ciudad Vieja|14.524|-90.763|30203|0
+Ostuncalco|14.869|-91.621|28894|0
+Fraijanes|14.465|-90.441|28492|0
+Nahualá|14.843|-91.318|27690|0
+Cantel|14.812|-91.455|26063|0
+Panzos|15.399|-89.641|25569|0
+San Marcos|14.964|-91.794|25088|0
+Santiago Sacatepéquez|14.635|-90.677|24210|0
+La Gomera|14.082|-91.054|24001|0
+Santa Cruz del Quiché|15.031|-91.149|23618|0
+Nebaj|15.406|-91.147|23301|0
+Tecpán Guatemala|14.762|-90.992|21978|0
+Sumpango|14.646|-90.734|20884|0
+Comalapa|14.741|-90.888|20738|0
+Esquipulas|14.566|-89.352|20674|0
+Flores|16.923|-89.899|20464|0
+Chicacao|14.543|-91.326|20426|0
+San Pablo Jocopilas|14.589|-91.452|20259|0
+Comitancillo|15.089|-91.750|19669|0
+San Cristóbal Verapaz|15.396|-90.565|19664|0
+Gualán|15.120|-89.357|19354|0
+Nuevo San Carlos|14.593|-91.694|19162|0
+Colomba|14.707|-91.732|19115|0
+Morales|15.472|-88.841|18994|0
+Patzún|14.682|-91.014|18704|0
+Puerto San José|13.927|-90.822|18655|1
+San Andrés Itzapa|14.622|-90.843|18647|0
+Palencia|14.667|-90.357|18574|0
+Tiquisate|14.284|-91.361|18189|0
+San Lucas Sacatepéquez|14.611|-90.657|17959|0
+Jocotenango|14.578|-90.738|17918|0
+Alotenango|14.486|-90.804|17410|0
+Poptún|16.331|-89.417|17320|0
+Chisec|15.813|-90.289|17018|0
+Patzicía|14.632|-90.927|16494|0
+Cuilapa|14.276|-90.299|16484|0
+La Esperanza|14.872|-91.561|16461|0
+Sanarate|14.788|-90.199|15843|0
+El Estor|15.532|-89.331|15842|0
+El Tejar|14.647|-90.791|15770|0
+Asunción Mita|14.334|-89.711|15608|0
+Santa María de Jesús|14.495|-90.710|15529|0
+El Palmar|14.651|-91.578|15167|0
+Malacatán|14.911|-92.058|14923|0
+San Sebastián|14.562|-91.649|14823|0
+Santa Catarina Ixtahuacán|14.798|-91.359|14734|0
+San Lucas Tolimán|14.595|-91.147|14545|0
+Lívingston|15.828|-88.750|14350|0
+Patulul|14.423|-91.160|14196|0
+Barillas|15.804|-91.316|14100|0
+San Francisco Zapotitlán|14.589|-91.521|13855|0
+San Miguel Chicaj|15.095|-90.394|13747|0
+San Pablo|14.933|-92.004|13668|0
+Guastatoya|14.854|-90.069|13467|0
+San Pedro Carchá|15.477|-90.311|13332|0
+San Mateo Ixtatán|15.832|-91.478|13213|0
+Joyabaj|14.993|-90.802|13164|0
+Santa Lucía Milpas Altas|14.577|-90.676|13001|0
+Santa Bárbara|14.436|-91.227|12906|0
+Panajachel|14.742|-91.157|12863|0
+Chiquimulilla|14.084|-90.385|12842|0
+San Andrés Xecul|14.905|-91.483|12133|0
+El Quetzal|14.769|-91.818|12122|0
+Sacapulas|15.288|-91.089|12088|0
+Flores Costa Cuca|14.632|-91.863|11984|0
+Salcajá|14.880|-91.457|11966|0
+Cabricán|15.075|-91.648|11946|0
+San Juan Chamelco|15.424|-90.330|11944|0
+Almolonga|14.816|-91.495|11913|0
+Chajul|15.485|-91.035|11657|0
+Atescatempa|14.175|-89.742|11543|0
+Melchor de Mencos|17.066|-89.152|11457|0
+Ciudad Tecún Umán|14.677|-92.140|11432|0
+Nueva Concepción|14.200|-91.300|11121|0
+San Juan Cotzal|15.434|-91.035|11046|0
+San Antonio Suchitepéquez|14.539|-91.414|10951|0
+Soloma|15.658|-91.430|10916|0
+Cuyotenango|14.540|-91.572|10825|0
+Santa Catarina Mita|14.451|-89.743|10817|0
+Rabinal|15.085|-90.493|10737|0
+Dolores|16.512|-89.417|10604|0
+Jalpatagua|14.137|-90.009|10469|0
+Pastores|14.594|-90.755|10393|0
+Monjas|14.500|-89.867|10351|0
+San Agustín Acasaguastlán|14.950|-89.967|10335|0
+San Luis Jilotepeque|14.647|-89.725|10306|0
+Oratorio|14.228|-90.176|10155|0
+Nueva Santa Rosa|14.381|-90.276|10130|0
+Masagua|14.203|-90.848|10045|0
+Zunil|14.785|-91.483|9986|0
+Huitán|15.049|-91.639|9958|0
+San Martín Jilotepeque|14.780|-90.793|9846|0
+Cubulco|15.105|-90.629|9753|0
+San Pedro La Laguna|14.693|-91.272|9681|0
+Parramos|14.609|-90.803|9613|0
+Santa Ana|16.800|-89.833|9523|0
+Ocós|14.510|-92.193|9463|0
+Zaragoza|14.650|-90.890|9361|0
+Zacualpa|15.027|-90.878|9241|0
+San Cristóbal Cucho|14.905|-91.781|9152|0
+Sayaxché|16.524|-90.188|9100|0
+Tactic|15.322|-90.354|8999|0
+Samayac|14.581|-91.461|8994|0
+Casillas|14.419|-90.243|8970|0
+Yepocapa|14.502|-90.954|8961|0
+Estanzuela|14.998|-89.573|8937|0
+Concepción Huista|15.624|-91.665|8925|0
+San Felipe|14.623|-91.595|8921|0
+Santo Domingo Xenacoj|14.681|-90.700|8791|0
+San Raimundo|14.765|-90.595|8689|0
+La Libertad|16.788|-90.117|8646|0
+Chiantla|15.355|-91.458|8465|0
+San Miguel Dueñas|14.522|-90.799|8424|0
+Cunén|15.336|-91.028|8400|0
+Pajapita|14.722|-92.035|8164|0
+Moyuta|14.039|-90.081|8145|0
+Nuevo Progreso|14.792|-91.919|8113|0
+San Jerónimo|15.060|-90.240|8093|0
+Concepción Chiquirichapa|14.855|-91.624|8080|0
+San Luis Ixcán|15.787|-91.095|7850|0
+Santa Cruz Balanyá|14.685|-90.919|7825|0
+San Antonio Aguas Calientes|14.547|-90.781|7811|0
+San Antonio La Paz|14.759|-90.285|7781|0
+Champerico|14.293|-91.912|7761|0
+Río Bravo|14.400|-91.317|7568|0
+El Tumbador|14.864|-91.934|7562|0
+San Miguel Sigüilá|14.895|-91.615|7551|0
+Mataquescuintla|14.529|-90.184|7539|0
+Chahal Guatemala|15.791|-89.605|7465|0
+El Progreso|14.350|-89.850|7350|0
+San Andrés|16.967|-89.917|7235|0
+San Vicente Pacaya|14.415|-90.636|7162|0
+Chuarrancho|14.818|-90.516|7149|0
+Santo Tomás La Unión|14.632|-91.411|7081|0
+Guazacapán|14.074|-90.417|7080|0
+Acatenango|14.555|-90.944|7050|0
+Santa María Chiquimula|15.030|-91.329|6980|0
+San Carlos Sija|14.984|-91.549|6831|0
+San Luis|16.199|-89.440|6776|0
+Taxisco|14.067|-90.468|6518|0
+Tacaná|15.241|-92.067|6438|0
+Teculután|14.989|-89.719|6407|0
+San José Acatempa|14.265|-90.127|6367|0
+Santo Domingo Suchitepéquez|14.479|-91.483|6270|0
+San Bartolomé Milpas Altas|14.607|-90.678|6261|0
+Santa Cruz Naranjo|14.388|-90.370|6254|0
+San Pablo La Laguna|14.721|-91.272|6186|0
+El Asintal|14.596|-91.727|6156|0
+Río Hondo|15.045|-89.585|5997|0
+San José Poaquil|14.818|-90.912|5987|0
+Santa Rosa de Lima|14.388|-90.296|5984|0
+Santa Cruz Verapaz|15.373|-90.429|5843|0
+San Antonio Huista|15.650|-91.772|5669|0
+Senahú|15.400|-89.833|5633|0
+Magdalena Milpas Altas|14.548|-90.675|5582|0
+Aguacatán|15.342|-91.311|5572|0
+San Mateo|14.858|-91.590|5534|0
+San Bernardino|14.542|-91.458|5501|0
+La Democracia|14.229|-90.948|5479|0
+Purulhá|15.236|-90.236|5370|0
+Santa Clara La Laguna|14.715|-91.304|5306|0
+Ipala|14.620|-89.619|5283|0
+San Andrés Villa Seca|14.578|-91.585|5102|0
+Usumatlán|14.950|-89.783|4987|0
+Jocotán|14.821|-89.390|4930|0
+Santa Eulalia|15.731|-91.458|4921|0
+San José del Golfo|14.764|-90.372|4908|0
+La Reforma|14.801|-91.822|4905|0
+Tucurú|15.294|-90.119|4772|0
+Uspantán|15.347|-90.871|4714|0
+Cabañas|14.933|-89.800|4678|0
+Cahabón|15.567|-89.817|4671|0
+San Juan La Laguna|14.695|-91.287|4608|0
+Jerez|14.091|-89.751|4421|0
+San Martín Zapotitlán|14.608|-91.606|4419|0
+Tajumulco|15.083|-91.922|4329|0
+San Rafael Pie de la Cuesta|14.931|-91.914|4320|0
+El Jícaro|14.917|-89.900|4242|0
+Pueblo Nuevo Viñas|14.226|-90.476|4211|0
+San Cristóbal Totonicapán|14.917|-91.441|4191|0
+Quezaltepeque|14.636|-89.442|4126|0
+San Gabriel|14.511|-91.507|4118|0
+Iztapa|13.933|-90.707|4020|0
+San Francisco|16.800|-89.933|3954|0
+Pochuta|14.544|-91.089|3879|0
+Sansare|14.746|-90.116|3792|0
+Génova|14.617|-91.833|3744|0
+Ixtahuacán|15.417|-91.769|3708|0
+La Unión|14.967|-89.290|3682|0
+San Miguel Ixtahuacán|15.272|-91.748|3662|0
+San Martín Sacatepéquez|14.824|-91.642|3658|0
+Santa María Ixhuatán|14.190|-90.275|3634|0
+San Antonio Palopó|14.692|-91.116|3588|0
+San Pedro Necta|15.491|-91.766|3554|0
+Los Amates|15.256|-89.097|3417|0
+Conguaco|14.044|-90.031|3415|0
+San Pedro Pinula|14.667|-89.850|3302|0
+Concepción|14.784|-91.148|3292|0
+Todos Santos Cuchumatán|15.508|-91.604|3289|0
+Santa Catarina Barahona|14.551|-90.786|3214|0
+Pueblo Nuevo|14.647|-91.539|3116|0
+Catarina|14.854|-92.077|3040|0
+Yupiltepeque|14.197|-89.793|3028|0
+Santiago Chimaltenango|15.477|-91.697|3020|0
+Santa Catarina Palopó|14.723|-91.134|2948|0
+Cajolá|14.922|-91.615|2927|0
+Guanagazapa|14.225|-90.643|2842|0
+Agua Blanca|14.498|-89.650|2776|0
+San Miguel Acatán|15.704|-91.598|2773|0
+Zunilito|14.613|-91.510|2745|0
+Huité|14.928|-89.716|2712|0
+Santa Cruz Muluá|14.582|-91.624|2706|0
+Chinique|15.041|-91.026|2693|0
+San Marcos La Laguna|14.725|-91.258|2681|0
+San Juan Bautista|14.423|-91.179|2680|0
+Tejutla|15.123|-91.806|2653|0
+San Manuel Chaparrón|14.517|-89.767|2624|0
+San Andrés Semetabaj|14.745|-91.133|2605|0
+San Rafael Las Flores|14.476|-90.179|2572|0
+Morazán|14.933|-90.143|2554|0
+San Juan Ixcoy|15.600|-91.446|2535|0
+Nentón|15.801|-91.755|2530|0
+San José El Ídolo|14.450|-91.422|2412|0
+Chiché|15.009|-91.064|2406|0
+Santa Apolonia|14.790|-90.973|2396|0
+El Chol|14.961|-90.488|2391|0
+San José La Arada|14.723|-89.586|2361|0
+Pachalum|14.925|-90.663|2344|0
+Ixchiguán|15.164|-91.933|2263|0
+Quesada|14.270|-90.040|2250|0
+San Juan Tecuaco|14.084|-90.266|2210|0
+San Cristóbal Acasaguastlán|14.917|-89.883|2171|0
+San Lorenzo|14.486|-91.513|2165|0
+Malacatancito|15.245|-91.499|2121|0
+Chicamán|15.348|-90.800|2090|0
+San Miguel Panán|14.529|-91.367|2024|0
+San Antonio Ilotenango|15.055|-91.230|2021|0
+Lanquín|15.567|-89.967|2006|0
+Santa Ana Huista|15.681|-91.820|2004|0
+San Andrés Sajcabajá|15.176|-90.942|1988|0
+El Adelanto|14.171|-89.827|1964|0
+San Juan Atitán|15.429|-91.624|1910|0
+El Rodeo|14.914|-91.976|1887|0
+Pasaco|13.977|-90.206|1873|0
+Cuilco|15.407|-91.947|1713|0
+Canillá|15.165|-90.853|1698|0
+Palestina de los Altos|14.933|-91.694|1691|0
+Olopa|14.692|-89.350|1690|0
+Colotenango|15.406|-91.713|1690|0
+San Antonio Sacatepéquez|14.961|-91.732|1658|0
+Sibinal|15.150|-92.049|1657|0
+San Juan Ermita|14.765|-89.430|1623|0
+San Bartolomé Jocotenango|15.192|-91.078|1620|0
+Zapotitlán|14.139|-89.826|1617|0
+Camotán|14.820|-89.372|1597|0
+Esquipulas Palo Gordo|14.941|-91.826|1533|0
+San Rafael Petzal|15.405|-91.665|1525|0
+San Jacinto|14.677|-89.503|1519|0
+Comapa|14.113|-89.915|1493|0
+Santa María Visitación|14.717|-91.308|1487|0
+Santa Cruz La Laguna|14.744|-91.207|1422|0
+Santa Lucia La Reforma|15.128|-91.236|1406|0
+San Sebastián Huehuetenango|15.388|-91.615|1311|0
+Santa Lucía Utatlán|14.771|-91.267|1305|0
+Concepción Las Minas|14.522|-89.457|1295|0
+San Bartolo|15.084|-91.456|1290|0
+San José Ojetenán|15.217|-91.967|1269|0
+San José|16.983|-89.900|1201|0
+Sibilia|14.994|-91.624|1180|0
+Concepción Tutuapa|15.239|-91.845|1171|0
+San Francisco la Unión|14.924|-91.542|1170|0
+San Rafael La Independencia|15.701|-91.536|1059|0
+San Pédro Jocopilas|15.095|-91.151|1040|0
+Tamahú|15.309|-90.236|1012|0
+Patzité|14.964|-91.208|1003|0

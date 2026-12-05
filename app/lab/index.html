@@ -519,7 +519,7 @@ Auckland|NZ|-36.85|174.76|`.split('\n').map(l=>{const [n,c,la,lo,al]=l.split('|'
 const CNHE={SV:'אל סלבדור',GT:'גואטמלה',MX:'מקסיקו',US:'ארהב ארצות הברית',AE:'איחוד האמירויות',HN:'הונדורס',NI:'ניקרגואה',BZ:'בליז',CR:'קוסטה ריקה',PA:'פנמה',CO:'קולומביה',PE:'פרו',BO:'בוליביה',AR:'ארגנטינה',CL:'צ׳ילה',BR:'ברזיל',EC:'אקוודור',VN:'ויאטנם וייטנאם',TH:'תאילנד',LA:'לאוס',KH:'קמבודיה',JP:'יפן',KR:'קוריאה',IN:'הודו',NP:'נפאל',PH:'פיליפינים',ID:'אינדונזיה',CN:'סין',CU:'קובה',GR:'יוון',IT:'איטליה',ES:'ספרד',PT:'פורטוגל',TR:'טורקיה',GE:'גאורגיה',LK:'סרי לנקה',MY:'מלזיה',SG:'סינגפור',AU:'אוסטרליה',NZ:'ניו זילנד'};
 const SUG={SV:[['San Salvador',2],['El Tunco',3],['Santa Ana',2],['Suchitoto',2]],HN:[['Copán Ruinas',2],['Roatán',4],['Utila',3]],NI:[['León',3],['Granada',3],['Ometepe',3],['San Juan del Sur',4]],BZ:[['Caye Caulker',4],['San Ignacio',3]],GT:[['Antigua',4],['Lake Atitlán',4],['Flores',3]],CU:[['Havana',4],['Viñales',3],['Trinidad',3]],VN:[['Hanoi',3],['Ha Long Bay',2],['Hoi An',3],['Da Lat',2],['Ho Chi Minh City',3],['Phu Quoc',3]],TH:[['Bangkok',4],['Chiang Mai',4],['Pai',3],['Krabi',3],['Koh Lanta',3],['Koh Phangan',4]],LA:[['Luang Prabang',4],['Vang Vieng',3],['Vientiane',2]],KH:[['Siem Reap',3],['Phnom Penh',2],['Kampot',2],['Koh Rong',3]],PH:[['Manila',1],['El Nido',4],['Coron',3],['Siargao',4]],ID:[['Bali',7],['Nusa Penida',2],['Gili Islands',3]],JP:[['Tokyo',5],['Hakone',1],['Kyoto',4],['Osaka',3],['Hiroshima',2]],KR:[['Seoul',5],['Gyeongju',2],['Busan',3]],CN:[['Beijing',4],["Xi'an",2],['Chengdu',3],['Shanghai',3]],IN:[['Delhi',2],['Rishikesh',4],['Dharamshala',4],['Manali',4],['Goa',5]],NP:[['Kathmandu',3],['Pokhara',5]],LK:[['Colombo',1],['Kandy',2],['Ella',3]],PE:[['Lima',2],['Cusco',6],['Arequipa',3]],BO:[['La Paz',3],['Uyuni',3]],AR:[['Buenos Aires',5],['Bariloche',5],['El Calafate',3],['Ushuaia',3]],CL:[['Santiago',3],['San Pedro de Atacama',4]],CO:[['Bogotá',2],['Medellín',5],['Cartagena',4]],MX:[['Mexico City',5],['Oaxaca',4],['San Cristóbal',3],['Tulum',4],['Bacalar',3],['Isla Mujeres',3]],CR:[['La Fortuna',3],['Monteverde',2],['Santa Teresa',5]],IT:[['Rome',4],['Florence',3],['Venice',2]],GR:[['Athens',3],['Naxos',4],['Santorini',3]],ES:[['Barcelona',4],['Madrid',3],['Seville',3]],PT:[['Lisbon',4],['Porto',3]]};
 const EXTRA={TH:['Koh Tao','Phuket','Koh Phi Phi','Chiang Rai','Koh Samui'],VN:['Sapa','Ninh Binh','Mui Ne','Hue'],JP:['Nara','Kanazawa','Fukuoka'],KR:['Jeju'],LA:['Pakse'],KH:[],ID:['Lombok','Yogyakarta'],PH:['Cebu','Bohol','Boracay'],IN:['Agra','Jaipur','Udaipur','Varanasi','Kasol','Hampi'],PE:['Huacachina','Puno'],BO:['Sucre'],AR:['El Chaltén','Mendoza','Salta','Iguazú'],CL:['Puerto Natales','Pucón'],CO:['Salento','Santa Marta'],MX:['Playa del Carmen','Cancún'],CR:[]};
-const keyPoints=cs=>[...new Set(cs.flatMap(c=>[...(SUG[c]||[]).map(x=>x[0]),...(EXTRA[c]||[])]).concat(cs.filter(c=>!SUG[c]).flatMap(c=>C.filter(x=>x.c===c).slice(0,8).map(x=>x.n))))].map(findCity).filter(Boolean);
+const keyPoints=cs=>[...new Set(cs.flatMap(c=>[...(SUG[c]||[]).map(x=>x[0]),...(EXTRA[c]||[])]).concat(cs.filter(c=>!SUG[c]).flatMap(c=>C.filter(x=>x.c===c&&!x.x).slice(0,8).map(x=>x.n))))].map(findCity).filter(Boolean);
 const OVR={'Pattaya>Koh Samet':'Bus to Ban Phe pier, then ferry · about 2 h','Koh Samet>Koh Chang':'Minivan with both ferries · about 5 h','Trat>Koh Chang':'Ferry · about 45 min','Koh Chang>Koh Kood':'Speedboat · about 2 h','Koh Chang>Koh Mak':'Speedboat · about 1 h','Koh Mak>Koh Kood':'Speedboat · about 1 h','Koh Phi Phi>Phuket':'Ferry · about 2 h','Krabi>Phuket':'Bus · about 3 h','Koh Lanta>Krabi':'Minivan and ferry · about 2 h 30','Koh Lanta>Phuket':'Minivan and ferry · about 4 h','Koh Yao Noi>Phuket':'Boat · about 45 min','Koh Yao Noi>Krabi':'Boat · about 1 h','Bangkok>Koh Tao':'Overnight bus or train, then ferry · about 10 h','Koh Tao>Koh Phangan':'Ferry · about 1 h 30','Koh Phangan>Koh Samui':'Ferry · about 30 min','Koh Tao>Koh Samui':'Ferry · about 2 h','Koh Samui>Bangkok':'Flight · about 1 h 10','Koh Phangan>Bangkok':'Ferry to Samui, then fly · about 3 h','Koh Tao>Bangkok':'Ferry, then overnight bus or train · about 10 h','Phuket>Bangkok':'Flight · about 1 h 25','Krabi>Bangkok':'Flight · about 1 h 20','Koh Phi Phi>Bangkok':'Ferry to Krabi or Phuket, then fly · about 4 h','Koh Lanta>Bangkok':'Minivan to Krabi, then fly · about 4 h','Ho Chi Minh City>Nha Trang':'Flight · about 1 h, or train · 8 h','Ho Chi Minh City>Bangkok':'Flight · about 1 h 30','Ho Chi Minh City>Phu Quoc':'Flight · about 1 h','Ho Chi Minh City>Mui Ne':'Bus · about 4 h','Nha Trang>Da Lat':'Bus · about 4 h','Hanoi>Ha Long Bay':'Bus · about 2 h 30','Hanoi>Ninh Binh':'Bus or train · about 2 h','Hanoi>Sapa':'Bus or night train · about 6 h','Hoi An>Da Nang':'Taxi · about 45 min','Bangkok>Chiang Mai':'Flight · about 1 h 15, or night train','Chiang Mai>Pai':'Minivan · about 3 h','Bangkok>Siem Reap':'Flight · about 1 h, or bus · 8 h','Ho Chi Minh City>Da Lat':'Flight · about 55 min','Da Lat>Mui Ne':'Bus · about 4 h','Mui Ne>Phu Quoc':'Bus to Ho Chi Minh City, then fly · about 7 h','Phu Quoc>Chiang Mai':'No direct flight · fly via Bangkok','Phu Quoc>Bangkok':'Flight · about 1 h 30','Chiang Mai>Bangkok':'Flight · about 1 h 15','Bangkok>Krabi':'Flight · about 1 h 20','Krabi>Koh Phi Phi':'Ferry · about 1 h 30','Koh Phi Phi>Koh Lanta':'Ferry · about 1 h 30','Koh Lanta>Koh Yao Noi':'Boat and taxi · about 3 h','Koh Yao Noi>Bangkok':'Boat to Phuket, then fly · about 4 h','Seoul>Busan':'KTX train · about 2 h 40','Busan>Fukuoka':'Flight · about 1 h, or ferry','Fukuoka>Osaka':'Shinkansen · about 2 h 30','Osaka>Kyoto':'Train · about 30 min','Kyoto>Tokyo':'Shinkansen · about 2 h 15','Tokyo>Kyoto':'Shinkansen · about 2 h 15','Bangkok>Chiang Mai':'Flight · about 1 h 15'};
 const ISL=new Set(['PH','ID','GR','MV','FJ']);
 const ISLAND={'Koh Phi Phi':0,'Koh Lanta':0,'Koh Yao Noi':0,'Koh Samui':1,'Koh Phangan':0,'Koh Tao':0,'Koh Chang':0,'Koh Samet':0,'Koh Kood':0,'Koh Mak':0,'Phu Quoc':1,'Koh Rong':0,'Langkawi':1,'Gili Islands':0,'Nusa Penida':0,'Lombok':1,'Bali':1,'Jeju':1,'Okinawa':1,'Santorini':1,'Naxos':1,'Crete':1,'Galápagos':1,'Bocas del Toro':1,'San Blas':0,'Isla Mujeres':0,'Holbox':0,'Caye Caulker':0,'Roatán':1,'Utila':0,'Ometepe':0};
@@ -540,6 +540,15 @@ const sd=s=>{const d=D(s);return d.getUTCDate()+' '+MO[d.getUTCMonth()]};
 const fd=s=>{const d=D(s);return WD[d.getUTCDay()]+' '+d.getUTCDate()+' '+MO[d.getUTCMonth()]};
 const pl=(n,w)=>n+' '+w+(n===1?'':'s');
 const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[’'`.-]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+
+// ---------- 3.0.18: every city (GeoNames, population > 1000) per country, loaded on demand. Search finds all; the map adds only travel hubs (towns with an airport), and only when zoomed in ----------
+const CLOAD={};
+function loadCities(cs){const need=[...new Set(cs)].filter(c=>c&&!(c in CLOAD));if(!need.length)return;
+  need.forEach(c=>{CLOAD[c]=fetch('cities/'+c+'.txt').then(r=>r.ok?r.text():'').then(txt=>{const have=new Set(C.filter(x=>x.c===c).map(x=>norm(x.n)));
+    for(const l of txt.split('\n')){const [n,la,lo,pp,hh]=l.split('|');if(!n||have.has(norm(n)))continue;have.add(norm(n));C.push({n,c,la:+la,lo:+lo,al:[],x:1,p:+pp||0,h:hh==='1'})}
+    }).catch(()=>{})});
+  Promise.all(need.map(c=>CLOAD[c])).then(()=>{if($('plist'))pickList(($('pq')||{}).value||'');render()})}
+function tripCountries(){const t=T();if(!t)return [];return [...new Set([...(t.countries||[]),...t.stops.map(s=>(findCity(s.name)||{}).c).filter(Boolean),...t.stops.map(s=>s.cc).filter(Boolean)])]}
 const findCity=q=>{q=norm(q);if(!q)return null;const f=x=>C.find(c=>norm(c.n)===x||c.al.some(a=>norm(a)===x));const r=f(q);if(r)return r;const w=q.split(' ');for(let k=w.length-1;k>0;k--){const x=f(w.slice(0,k).join(' '));if(x)return x}return null};
 const hav=(a,b)=>{const r=Math.PI/180,x=Math.sin((b.la-a.la)*r/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin((b.lo-a.lo)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const dur=h=>{if(h<1)return 'about '+Math.max(10,Math.round(h*6)*10)+' min';const H=Math.floor(h),m=h<3?Math.round((h-H)*6)*10:(h-H>=.5?30:0);return 'about '+(m===60?H+1+' h':H+' h'+(m?' '+m:''))};
@@ -686,10 +695,11 @@ const rng=(a,b)=>{const A=D(a),B=D(b);return A.getUTCMonth()===B.getUTCMonth()?A
 function mapSVG(w,h,opt={}){
   const pts=timeline().map(s=>({s,c:findCity(s.name)})).filter(p=>p.c);
   const Z=zoom;
-  const kp=!opt.suggest?[]:Z?C.filter(c=>T().countries.includes(c.c)&&c.lo>=Z.x0&&c.lo<=Z.x1&&c.la>=Z.y0&&c.la<=Z.y1&&!pts.some(p=>p.c===c)):keyPoints(T().countries).filter(c=>!pts.some(p=>p.c===c));
+  const span=Z?Z.x1-Z.x0:99;
+  const kp=!opt.suggest?[]:Z?C.filter(c=>T().countries.includes(c.c)&&(!c.x||(c.h&&span<=4))&&c.lo>=Z.x0&&c.lo<=Z.x1&&c.la>=Z.y0&&c.la<=Z.y1&&!pts.some(p=>p.c===c)):keyPoints(T().countries).filter(c=>!pts.some(p=>p.c===c));
   let core=pts;if(pts.length>=4){const med=k=>{const v=pts.map(p=>p.c[k]).sort((a,b)=>a-b);return v[v.length>>1]},m={la:med('la'),lo:med('lo')};const c2=pts.filter(p=>hav(m,p.c)<3500||p.s.n>=4);if(c2.length>=2)core=c2}
   let src=core.map(p=>p.c).concat(kp);
-  if(!src.length)src=C.filter(c=>T().countries.includes(c.c));
+  if(!src.length)src=C.filter(c=>T().countries.includes(c.c)&&!c.x);
   if(!src.length)return `<svg viewBox="0 0 ${w} ${h}"></svg>`;
   let x0=Math.min(...src.map(c=>c.lo)),x1=Math.max(...src.map(c=>c.lo)),y0=Math.min(...src.map(c=>c.la)),y1=Math.max(...src.map(c=>c.la));
   let k=Math.cos((y0+y1)/2*Math.PI/180);const pad=Math.max(1.2,(x1-x0)*.18,(y1-y0)*.18);
@@ -752,7 +762,7 @@ V.start=()=>`<div class="pad grow start-c" style="display:flex;flex-direction:co
   <button class="btn press" data-act="new">Start a trip</button>
   <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span class="faint small" style="flex-basis:100%">Or try one:</span><button class="sug press" data-act="ex" data-v="vn">Vietnam &amp; Thailand</button><button class="sug press" data-act="ex" data-v="kj">Korea &amp; Japan</button></div>
   ${S.trip&&S.trip.stops.length?`<button class="link" data-act="go" data-v="trip">Back to ${esc(S.trip.name)}</button>`:''}</div>
-  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.17 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
+  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.18 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
 V.where=()=>{const t=T();return `<div class="pad row">${back('start')}${steps(1)}</div>
   <div class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
   <h1>Where are you going?</h1>
@@ -850,12 +860,12 @@ function pickList(q){q=q.trim().toLowerCase();const t=T(),inTrip=n=>t.stops.some
   const chip=n=>`<button class="sug pk" data-act="pick" data-v="${esc(n)}" aria-pressed="false">${esc(n)}${n==='Ho Chi Minh City'?' <span class="faint">(Saigon)</span>':''}${inTrip(n)?' · in trip':''}</button>`;
   const group=(title,names)=>names.length?`<p class="tiny faint" style="margin:16px 0 8px;font-weight:600">${esc(title)}</p><div class="row" style="flex-wrap:wrap;gap:8px">${names.map(chip).join('')}</div>`:'';
   let html='';
-  if(q){const nq=norm(q),m=C.filter(c=>norm(c.n).includes(nq)||c.al.some(a=>norm(a).includes(nq))).slice(0,14);html=group('Results',m.map(c=>c.n));
+  if(q){const nq=norm(q),sc=c=>{const n=norm(c.n);return (n===nq?0:n.startsWith(nq)?1:2)*10+(c.x?1:0)},m=C.filter(c=>norm(c.n).includes(nq)||c.al.some(a=>norm(a).includes(nq))).sort((a,b)=>sc(a)-sc(b)||(b.p||1e9)-(a.p||1e9)).slice(0,14);html=group('Results',m.map(c=>c.n));
     if(!m.length)html+=`<div class="row" style="margin-top:8px"><button class="sug pk" data-act="pick" data-v="${esc(q.replace(/\b\w/g,x=>x.toUpperCase()))}" aria-pressed="false">+ “${esc(q)}” · not on our map yet</button></div>`;
     if(!m.length&&findCity(q)===null&&!q)html='';}
   else{const cs=t.countries.length?t.countries:[...new Set(t.stops.map(s=>(findCity(s.name)||{}).c).filter(Boolean))];
     if(pickFocus.length)html+=group('Around here',pickFocus);
-    html+=cs.map(c=>group(CN[c],C.filter(x=>x.c===c&&!pickFocus.includes(x.n)).map(x=>x.n))).join('');
+    html+=cs.map(c=>group(CN[c],C.filter(x=>x.c===c&&!x.x&&!pickFocus.includes(x.n)).map(x=>x.n))).join('');
     if(!cs.length)html='<p class="small mute">Search for any city above.</p>'}
   $('plist').innerHTML=html;paintPicks()}
 function paintPicks(){document.querySelectorAll('.pk').forEach(b=>{const on=browseSel.includes(b.dataset.v);b.setAttribute('aria-pressed',on);b.style.background=on?'#2B4A85':'none';b.style.color=on?'var(--ink)':'';b.style.borderColor=on?'var(--sky)':''});
@@ -1319,7 +1329,7 @@ function render(){
   tb.innerHTML='';if(showTabs)tb.innerHTML=`<span class="brand" aria-hidden="true">${LOGO}</span>`+TABS.map(([k,l,p])=>`<button data-act="go" data-v="${k}" ${S.screen===k||(k==='trip'&&S.screen==='stop')?'aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7F8BB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${l}</button>`).join('')+`<button data-act="acct"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7F8BB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</button>`;
   $('app').classList.toggle('pre',!S.planned);
   const sd_=$('side');if(isDesk()&&S.trip&&S.trip.land&&S.screen!=='start'){sd_.innerHTML=sideHTML()}else sd_.innerHTML=isDesk()?`<div style="position:absolute;inset:0;background:url(img/krabi-lg.jpg) center/cover no-repeat"></div><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,33,59,.9),rgba(22,33,59,.15) 45%)"></div>`:'';
-  bindInputs();glLoad();glAttach();
+  bindInputs();glLoad();glAttach();if(S.trip)loadCities(tripCountries());
 }
 function ac(inp,box,items,pick){const q=inp.value.trim().toLowerCase();if(!q){box.innerHTML='';return}
   const r=items(q).slice(0,6);box.innerHTML=r.length?`<div class="list">${r.map((x,i)=>`<button data-k="${i}">${x.html}</button>`).join('')}</div>`:'';
@@ -1455,13 +1465,13 @@ const A={
     if(isLast){removeStop(last.i);return}
     askAgain(e.v,st)},
   edit:e=>{const i=+e.i,s=T().stops[i],c=findCity(s.name);
-    const near=c?C.filter(x=>x!==c&&x.c===c.c&&hav(x,c)<350).sort((a,b)=>hav(a,c)-hav(b,c)).slice(0,5):[];
+    const near=c?C.filter(x=>x!==c&&!x.x&&x.c===c.c&&hav(x,c)<350).sort((a,b)=>hav(a,c)-hav(b,c)).slice(0,5):[];
     openSheet(`<h2>Change ${esc(s.name)}</h2><p class="small mute" style="margin:4px 0 16px">Keeps the ${pl(s.n,'night')} and the dates.</p>
     <div class="field">${ico('pin','#7F8BB3',18)}<input id="rq" placeholder="Type another place" autocomplete="off" aria-label="Replace with"></div><div id="rres" style="margin-top:8px"></div>
     ${near.length?`<p class="tiny faint" style="margin:16px 0 8px">Nearby</p><div class="row" style="flex-wrap:wrap;gap:8px">${near.map(x=>`<button class="sug press" data-act="replace" data-i="${i}" data-v="${esc(x.n)}">${esc(x.n)}</button>`).join('')}</div>`:''}
     <div class="row" style="gap:8px;margin-top:16px">${i>0?`<button class="btn sm ghost press" data-act="move" data-i="${i}" data-v="-1">Move earlier</button>`:''}${i<T().stops.length-1?`<button class="btn sm ghost press" data-act="move" data-i="${i}" data-v="1">Move later</button>`:''}</div>
     <button class="link" style="color:#FF8A8A;margin-top:8px" data-act="rm" data-i="${i}">Remove ${esc(s.name)}</button>`);
-    const rq=$('rq');rq.focus();rq.oninput=()=>ac(rq,$('rres'),q=>{const m=C.filter(c=>c.n.toLowerCase().includes(q)||c.al.some(a=>a.includes(q)));const r=m.map(c=>({n:c.n,html:`<span class="grow">${esc(c.n)}</span><span class="tiny faint">${esc(CN[c.c]||'')}</span>`}));if(!findCity(q))r.push({n:rq.value.trim(),html:`<span class="grow">Use “${esc(rq.value.trim())}”</span><span class="tiny faint">not on our map yet</span>`});return r},x=>A.replace({i,v:x.n}));
+    const rq=$('rq');rq.focus();rq.oninput=()=>ac(rq,$('rres'),q=>{const m=C.filter(c=>c.n.toLowerCase().includes(q)||c.al.some(a=>a.includes(q))).sort((a,b)=>(a.x?1:0)-(b.x?1:0)||(b.p||1e9)-(a.p||1e9));const r=m.map(c=>({n:c.n,html:`<span class="grow">${esc(c.n)}</span><span class="tiny faint">${esc(CN[c.c]||'')}</span>`}));if(!findCity(q))r.push({n:rq.value.trim(),html:`<span class="grow">Use “${esc(rq.value.trim())}”</span><span class="tiny faint">not on our map yet</span>`});return r},x=>A.replace({i,v:x.n}));
     rq.onkeydown=ev=>{if(ev.key==='Enter'){const b=$('rres').querySelector('button');if(b)b.click()}}},
   replace:e=>{const t=T(),s=t.stops[+e.i],old=s.name,c=findCity(e.v);snap();s.name=c?c.n:e.v;s.booked=false;s.note='';if(c&&!t.countries.includes(c.c))t.countries.push(c.c);closeSheet();const y=$('view').scrollTop;save();render();$('view').scrollTop=y;toast(old+' → '+s.name)},
   rm:e=>{closeSheet();removeStop(+e.i)},

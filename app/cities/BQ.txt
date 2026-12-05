@@ -1,0 +1,6 @@
+Kralendijk|12.150|-68.267|3081|0
+Dorp Antriol|12.167|-68.267|2980|0
+Upper Hell's Gate|17.643|-63.226|2810|0
+Dorp Rincón|12.233|-68.333|1496|0
+Dorp Tera Kora|12.133|-68.267|1186|0
+Oranjestad|17.483|-62.986|1097|0
