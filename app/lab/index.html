@@ -680,6 +680,7 @@ function glAttach(){if(!glReady())return;document.querySelectorAll('.fig').forEa
 addEventListener('online',()=>{glLoad();render()});addEventListener('offline',()=>render());
 const TXC=document.createElement('canvas').getContext('2d'),TXW={};
 function textW(t,size,wt){const k=t+'|'+size+'|'+wt;if(TXW[k])return TXW[k];TXC.font=wt+' '+size+'px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif';return TXW[k]=TXC.measureText(t).width}
+const rng=(a,b)=>{const A=D(a),B=D(b);return A.getUTCMonth()===B.getUTCMonth()?A.getUTCDate()+'–'+B.getUTCDate()+' '+MO[B.getUTCMonth()]:sd(a)+' – '+sd(b)};
 function mapSVG(w,h,opt={}){
   const pts=timeline().map(s=>({s,c:findCity(s.name)})).filter(p=>p.c);
   const Z=zoom;
@@ -694,7 +695,7 @@ function mapSVG(w,h,opt={}){
   y0=Math.max(-84,y0);y1=Math.min(84,y1);const my1=MERC(y1),mh=my1-MERC(y0);
   const sc=Math.min(w/(x1-x0),h/mh),ox=(w-(x1-x0)*sc)/2,oy=(h-mh*sc)/2;
   const P=(lo,la)=>[ox+(lo-x0)*sc,oy+(my1-MERC(la))*sc];
-  lastBox={x0,y1,k:1,sc,ox,oy,w,h,merc:1};const GLON=glReady();
+  lastBox={x0,y1,k:1,sc,ox,oy,w,h,merc:1};const GLON=glReady();const BIG=opt.fs||w>=600;
   let land='';
   let names='';const mine=new Set([...T().countries,...pts.map(p=>p.c.c)]);
   if(W&&!GLON){let land2='';for(const g of W){const on=mine.has(g.a2);let d='';for(const q of g.rings){if(q.x1<x0-1||q.x0>x1+1||q.y1<y0-1||q.y0>y1+1)continue;for(let i=0;i<q.r.length;i+=2){const [x,y]=P(q.r[i]/20,q.r[i+1]/20);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}d+='Z'}
@@ -721,8 +722,10 @@ function mapSVG(w,h,opt={}){
     else if(p.y-24>0&&!hit(p.x-tw/2,p.x+tw/2,p.y-20,null)){x0=p.x-tw/2;x1=p.x+tw/2;anc='middle';ly=p.y-20}
     else if(p.y+26<h&&!hit(p.x-tw/2,p.x+tw/2,p.y+20,null)){x0=p.x-tw/2;x1=p.x+tw/2;anc='middle';ly=p.y+20}
     else continue;
-    labs.push({x0,x1,y:ly});
-    texts+=`<text x="${(anc==='start'?x0:anc==='end'?x1:p.x).toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="${anc}" font-size="12" font-weight="700" fill="#EEF2FF" paint-order="stroke" stroke="#1A2847" stroke-width="4" font-family="-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif">${esc(lab)}</text>`}
+    labs.push({x0,x1,y:ly});const tx=(anc==='start'?x0:anc==='end'?x1:p.x).toFixed(1);
+    texts+=`<text x="${tx}" y="${(ly+4).toFixed(1)}" text-anchor="${anc}" font-size="12" font-weight="700" fill="#EEF2FF" paint-order="stroke" stroke="#1A2847" stroke-width="4" font-family="-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif">${esc(lab)}</text>`;
+    if(BIG){const tl=timeline(),f=tl[nums[0]-1],ln=tl[nums[nums.length-1]-1],run=nums.every((n,j)=>!j||n===nums[j-1]+1);const y2=ly+14,own=labs[labs.length-1],busy=all.some(o=>o.p!==p&&o.p.x+12>x0&&o.p.x-12<x1&&Math.abs(o.p.y-y2)<13)||labs.some(l=>l!==own&&l.x1>x0&&l.x0<x1&&Math.abs(l.y-y2)<13);if(f&&ln&&!busy){const dt=run?rng(f.a,ln.b):rng(f.a,f.b)+' +'+(nums.length-1);
+      labs.push({x0,x1,y:ly+14});texts+=`<text x="${tx}" y="${(ly+18).toFixed(1)}" text-anchor="${anc}" font-size="11" font-weight="600" fill="#A9B4D6" paint-order="stroke" stroke="#1A2847" stroke-width="3.5" font-family="-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif">${dt}</text>`}}}
   pins+=texts;
   const cl=[];for(const q of kpp){const g=cl.find(g=>Math.hypot(g.x-q.x,g.y-q.y)<(Z?12:18));if(g){g.m.push(q.c);g.x=(g.x*(g.m.length-1)+q.x)/g.m.length;g.y=(g.y*(g.m.length-1)+q.y)/g.m.length}else cl.push({x:q.x,y:q.y,m:[q.c]})}
   for(const g of cl){const one=g.m.length===1,lab=one?g.m[0].n:g.m[0].n+' +'+(g.m.length-1);
@@ -747,7 +750,7 @@ V.start=()=>`<div class="pad grow start-c" style="display:flex;flex-direction:co
   <button class="btn press" data-act="new">Start a trip</button>
   <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span class="faint small" style="flex-basis:100%">Or try one:</span><button class="sug press" data-act="ex" data-v="vn">Vietnam &amp; Thailand</button><button class="sug press" data-act="ex" data-v="kj">Korea &amp; Japan</button></div>
   ${S.trip&&S.trip.stops.length?`<button class="link" data-act="go" data-v="trip">Back to ${esc(S.trip.name)}</button>`:''}</div>
-  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.7 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
+  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.8 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
 V.where=()=>{const t=T();return `<div class="pad row">${back('start')}${steps(1)}</div>
   <div class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
   <h1>Where are you going?</h1>
@@ -1458,7 +1461,7 @@ const A={
   keeporder:()=>{S.keepOrder=T().stops.map(s=>s.name).join('>');save();render()},
   move:e=>{const t=T(),i=+e.i,j=i+ +e.v;if(j<0||j>=t.stops.length)return;snap();const [x]=t.stops.splice(i,1);t.stops.splice(j,0,x);closeSheet();save();render();toast('Moved '+x.name)},
   zoomout:()=>{zoom=null;render()},
-  mfpin:e=>{const z=timeline()[+e.i];if(z&&timeline()[MFI]&&timeline()[MFI].name===z.name){A.pin({v:z.name});return}mfFocus(+e.i,true)},
+  mfpin:e=>{const st=timeline(),z=st[+e.i],cur=st[MFI];if(z&&cur&&cur.name===z.name){MAPFS=false;A.openstop({i:MFI});return}mfFocus(+e.i,true)},
   mfagain:e=>{MFI=T().stops.length;addCity(e.v)},
   mfmove:e=>{const i=+e.i,j=i+ +e.v;if(j<0||j>=T().stops.length)return;MFI=j;A.move({i:e.i,v:e.v})},
   mfrm:e=>{const i=+e.i;MFI=Math.max(0,Math.min(i,T().stops.length-2));removeStop(i)},
