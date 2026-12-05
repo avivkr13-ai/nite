@@ -669,7 +669,7 @@ function glAttach(){if(!glReady())return;document.querySelectorAll('.fig').forEa
     m.on('move',()=>{glAlign(M.svg,m);if(M.user&&!M.raf)M.raf=requestAnimationFrame(()=>{M.raf=0;glRedraw(M)})});
     m.on('moveend',e=>{if(!e.originalEvent&&!M.user)return;M.user=false;const b=m.getBounds();
       zoom={x0:b.getWest(),x1:b.getEast(),y0:Math.max(-84,b.getSouth()),y1:Math.min(84,b.getNorth())};swipeAt=Date.now();render()});
-    ['movestart','dragstart','zoomstart'].forEach(ev=>m.on(ev,e=>{if(e.originalEvent)M.user=true}));['mousedown','touchstart','wheel'].forEach(ev=>m.on(ev,()=>{M.user=true}))}
+    ['movestart','dragstart','zoomstart'].forEach(ev=>m.on(ev,e=>{if(e.originalEvent)M.user=true}));m.on('wheel',()=>{M.user=true})}
   const {d,m}=M;M.svg=svg;fig.classList.add('gl');
   const size=()=>{const sv=M.svg;if(!sv||!sv.isConnected||!sv.clientWidth)return;d.style.cssText=`position:absolute;left:${sv.offsetLeft}px;top:${sv.offsetTop}px;width:${sv.clientWidth}px;height:${sv.clientHeight}px`;m.resize();if(!zoom)glFit(sv,m);glAlign(sv,m)};
   if(!M.ro){M.ro=new ResizeObserver(()=>size())}M.ro.disconnect();M.ro.observe(svg);M.ro.observe(fig);
@@ -752,7 +752,7 @@ V.start=()=>`<div class="pad grow start-c" style="display:flex;flex-direction:co
   <button class="btn press" data-act="new">Start a trip</button>
   <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span class="faint small" style="flex-basis:100%">Or try one:</span><button class="sug press" data-act="ex" data-v="vn">Vietnam &amp; Thailand</button><button class="sug press" data-act="ex" data-v="kj">Korea &amp; Japan</button></div>
   ${S.trip&&S.trip.stops.length?`<button class="link" data-act="go" data-v="trip">Back to ${esc(S.trip.name)}</button>`:''}</div>
-  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.10 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
+  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.11 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
 V.where=()=>{const t=T();return `<div class="pad row">${back('start')}${steps(1)}</div>
   <div class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
   <h1>Where are you going?</h1>
@@ -1446,7 +1446,9 @@ const A={
   cal:e=>{const [y,m]=calM.split('-').map(Number),dt=new Date(Date.UTC(y,m-1+ +e.v,1));calM=iso(dt).slice(0,7);redrawWhen()},
   n:e=>{const s=T().stops[+e.i];if(+e.v>0&&N()-placed()<=0){toast('No nights left. Take one from another stop, or change your dates.',false);return}snap();if(s.n+ +e.v<1){T().stops.splice(+e.i,1);save();render();toast('Removed '+s.name)}else{s.n+= +e.v;save();render()}},
   addcity:e=>{closeSheet();if(MAPFS)MFI=T().stops.length;addCity(e.v)},
-  pin:e=>{const nums=timeline().filter(x=>x.name===e.v).map(x=>x.i+1);openSheet(`<h2>${esc(e.v)}</h2><p class="small mute" style="margin:4px 0 16px">Already in your trip as stop ${nums.join(' and ')}.</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn press" data-act="addcity" data-v="${esc(e.v)}">Add ${esc(e.v)} again as the next stop</button><button class="btn ghost press" data-act="close">Close</button></div>`)},
+  pin:e=>{const st=timeline().filter(x=>x.name===e.v||(findCity(x.name)||{}).n===e.v);if(!st.length)return;
+    if(st.length===1){swipeAt=0;A.openstop({i:st[0].i});return}
+    openSheet(`<h2>${esc(e.v)}</h2><p class="small mute" style="margin:4px 0 16px">You stay here ${st.length} times. Which one?</p><div style="display:flex;flex-direction:column;gap:8px">${st.map(x=>`<button class="btn ghost press" data-act="openstop" data-i="${x.i}">Stop ${x.i+1} · ${rng(x.a,x.b)}</button>`).join('')}<button class="link" data-act="addcity" data-v="${esc(e.v)}" style="margin-top:6px">Add ${esc(e.v)} again as the next stop</button></div>`)},
   edit:e=>{const i=+e.i,s=T().stops[i],c=findCity(s.name);
     const near=c?C.filter(x=>x!==c&&x.c===c.c&&hav(x,c)<350).sort((a,b)=>hav(a,c)-hav(b,c)).slice(0,5):[];
     openSheet(`<h2>Change ${esc(s.name)}</h2><p class="small mute" style="margin:4px 0 16px">Keeps the ${pl(s.n,'night')} and the dates.</p>
@@ -1463,7 +1465,7 @@ const A={
   keeporder:()=>{S.keepOrder=T().stops.map(s=>s.name).join('>');save();render()},
   move:e=>{const t=T(),i=+e.i,j=i+ +e.v;if(j<0||j>=t.stops.length)return;snap();const [x]=t.stops.splice(i,1);t.stops.splice(j,0,x);closeSheet();save();render();toast('Moved '+x.name)},
   zoomout:()=>{zoom=null;render()},
-  mfpin:e=>{const st=timeline(),z=st[+e.i],cur=st[MFI];if(z&&cur&&cur.name===z.name){MAPFS=false;A.openstop({i:MFI});return}mfFocus(+e.i,true)},
+  mfpin:e=>{const st=timeline(),z=st[+e.i],cur=st[MFI];if(z&&cur&&cur.name===z.name){MAPFS=false;swipeAt=0;A.openstop({i:MFI});return}mfFocus(+e.i,true)},
   mfagain:e=>{MFI=T().stops.length;addCity(e.v)},
   mfmove:e=>{const i=+e.i,j=i+ +e.v;if(j<0||j>=T().stops.length)return;MFI=j;A.move({i:e.i,v:e.v})},
   mfrm:e=>{const i=+e.i;MFI=Math.max(0,Math.min(i,T().stops.length-2));removeStop(i)},
