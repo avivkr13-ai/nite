@@ -1,0 +1,1270 @@
+Vienna|48.208|16.372|1691468|1
+Graz|47.067|15.450|222326|0
+Linz|48.306|14.286|204846|1
+Favoriten|48.161|16.382|201882|0
+Donaustadt|48.233|16.460|187007|0
+Floridsdorf|48.250|16.400|162779|0
+Salzburg|47.799|13.044|153377|1
+Innsbruck|47.263|11.395|132493|1
+Ottakring|48.217|16.300|104627|0
+Simmering|48.183|16.433|101420|0
+Meidling|48.167|16.333|97624|0
+Klagenfurt am Wörthersee|46.625|14.305|90610|1
+Villach|46.610|13.856|58882|0
+Hernals|48.233|16.267|57546|0
+Hietzing|48.186|16.297|54265|0
+Dornbirn|47.414|9.742|49278|0
+Wiener Neustadt|47.805|16.232|44820|0
+Steyr|48.043|14.421|38331|0
+Hötting|47.268|11.369|35043|0
+Feldkirch|47.233|9.600|33420|0
+Jakomini|47.054|15.450|32912|1
+Pradl|47.265|11.415|32588|0
+Lend|47.083|15.416|31147|0
+Bregenz|47.503|9.747|29471|0
+Gries|47.062|15.424|29363|0
+Baden|48.005|16.233|26286|0
+Geidorf|47.084|15.444|24767|0
+Weinzierl bei Krems|48.400|15.600|24092|0
+Lustenau|47.426|9.659|22821|0
+Sankt Pölten|48.200|15.633|21911|0
+Mödling|48.086|16.289|20555|0
+Eggenberg|47.070|15.399|20511|0
+Sankt Peter|46.630|14.340|20320|0
+Sankt Martin|46.617|14.283|20000|0
+Andritz|47.114|15.423|19020|0
+Wilten|47.258|11.388|18142|0
+Wels|48.167|14.033|16857|0
+Innere Stadt|48.209|16.371|16450|0
+Hohenems|47.367|9.683|16317|0
+Stockerau|48.383|16.217|16292|0
+Straßgang|47.033|15.400|16268|0
+Sankt Leonhard|47.069|15.458|15853|0
+Wetzelsdorf|47.053|15.399|15687|0
+Klosterneuburg|48.305|16.325|15614|0
+Amstetten|48.123|14.872|15559|0
+Telfs|47.307|11.068|15229|0
+Perchtoldsdorf|48.119|16.266|15047|0
+Krems an der Donau|48.409|15.614|14473|0
+Liebenau|47.033|15.467|14447|0
+Wörgl|47.489|12.062|13811|0
+Schwaz|47.352|11.710|13728|0
+Bludenz|47.155|9.823|13534|0
+Hard|47.483|9.683|13495|0
+Hall in Tirol|47.283|11.517|13334|0
+Gmunden|47.918|13.799|13191|0
+Korneuburg|48.350|16.333|12986|0
+Spittal an der Drau|46.800|13.500|12880|0
+Tulln|48.328|16.059|12421|0
+Schwechat|48.133|16.467|12351|0
+Waltendorf|47.067|15.467|11960|0
+Ried im Innkreis|48.211|13.489|11903|0
+Brunn am Gebirge|48.107|16.285|11864|0
+Rankweil|47.271|9.643|11855|0
+Lienz|46.829|12.769|11572|0
+Knittelfeld|47.217|14.817|11521|0
+Götzis|47.333|9.633|11473|0
+Neunkirchen|47.721|16.081|11461|0
+Gänserndorf|48.339|16.720|11404|0
+Annabichl|46.650|14.317|11374|0
+Traun|48.221|14.238|11267|0
+Gösting|47.098|15.398|11255|0
+Arzl|47.283|11.433|11082|0
+Sankt Veit an der Glan|46.768|14.360|10841|0
+Imst|47.245|10.740|10504|0
+Lauterach|47.476|9.729|10267|0
+Strasshof an der Nordbahn|48.317|16.667|10009|0
+Laakirchen|47.982|13.822|9861|0
+Kufstein|47.583|12.167|9848|0
+Enns|48.213|14.476|9812|0
+Purkersdorf|48.208|16.175|9701|0
+Mariatrost|47.100|15.500|9631|0
+Gerasdorf bei Wien|48.294|16.468|9442|0
+Sankt Johann in Tirol|47.523|12.423|9428|0
+Viktring|46.592|14.269|9407|0
+Wiener Neudorf|48.083|16.314|9405|0
+Voitsberg|47.044|15.153|9403|0
+Sankt Valentin|48.167|14.517|9340|0
+Weiz|47.217|15.617|9221|0
+Eisenstadt|47.846|16.523|9217|0
+Rum|47.283|11.450|9190|0
+Guntramsdorf|48.047|16.314|9179|0
+Bruck an der Mur|47.417|15.283|9093|0
+Neu-Guntramsdorf|48.064|16.316|9071|0
+Berndorf|47.946|16.110|9064|0
+Attnang-Puchheim|48.008|13.717|8908|0
+Maria Enzersdorf|48.100|16.283|8829|0
+Saalfelden am Steinernen Meer|47.427|12.848|8688|0
+Deutsch-Wagram|48.300|16.567|8651|0
+Puntigam|47.033|15.433|8647|0
+Leibnitz|46.782|15.538|8533|0
+Judenburg|47.167|14.667|8481|0
+Wolfurt|47.467|9.750|8446|0
+Deutschlandsberg|46.815|15.222|8429|0
+Villacher Vorstadt|46.624|14.289|8421|0
+Finkenstein am Faaker See|46.579|13.935|8406|0
+Marchtrenk|48.190|14.109|8394|0
+Kitzbühel|47.446|12.392|8272|0
+Leoben|47.377|15.091|8264|0
+Neusiedl am See|47.949|16.842|8235|0
+Villach-Innere Stadt|46.613|13.846|8189|0
+Zirl|47.274|11.240|8162|0
+Langenzersdorf|48.304|16.361|8137|0
+Höchst|47.459|9.640|7995|0
+Wattens|47.294|11.591|7881|0
+Trofaiach|47.425|15.007|7728|0
+Seiersberg|47.000|15.400|7728|0
+Landeck|47.140|10.566|7725|0
+Zell am See|47.323|12.798|7619|0
+Vorchdorf|48.004|13.921|7475|0
+Bad Vöslau|47.965|16.214|7469|0
+Bischofshofen|47.417|13.217|7457|0
+Sankt Ruprecht|46.600|14.317|7442|0
+Haid|48.205|14.251|7424|0
+Kottingbrunn|47.951|16.227|7417|0
+Freistadt|48.511|14.505|7397|0
+Ternitz|47.716|16.036|7378|0
+Oberwart|47.290|16.206|7288|0
+Hallein|47.683|13.100|7208|0
+Jenbach|47.392|11.772|7120|0
+Absam|47.296|11.506|7112|0
+Vösendorf|48.121|16.340|6990|0
+Hollabrunn|48.550|16.083|6882|0
+Bruck an der Leitha|48.017|16.767|6882|0
+Gratkorn|47.133|15.350|6806|0
+Völs|47.250|11.333|6738|0
+Reutte|47.483|10.717|6704|0
+Altach|47.350|9.650|6624|0
+Groß-Enzersdorf|48.203|16.551|6616|0
+Traiskirchen|48.015|16.293|6608|0
+Liezen|47.567|14.233|6587|0
+Kremsmünster|48.053|14.129|6585|0
+Mattersburg|47.733|16.400|6577|0
+Hainburg an der Donau|48.146|16.945|6570|0
+Auen|46.600|13.844|6563|0
+Wilhelmsburg|48.106|15.605|6557|0
+Mattighofen|48.107|13.151|6524|0
+Hafendorf|47.457|15.318|6506|0
+Gallneukirchen|48.354|14.416|6492|0
+Mistelbach|48.570|16.577|6463|0
+Frastanz|47.217|9.630|6434|0
+Gleisdorf|47.106|15.710|6418|0
+Spratzern|48.170|15.618|6376|0
+Hörbranz|47.550|9.750|6346|0
+Fürstenfeld|47.050|16.083|6327|0
+Neuhofen an der Krems|48.139|14.228|6269|0
+Pressbaum|48.183|16.083|6237|0
+Lichtenegg|48.150|14.000|6163|0
+Pöllau|47.300|15.833|6014|0
+Mürzzuschlag|47.607|15.672|5975|0
+Kirchbichl|47.517|12.096|5855|0
+Micheldorf in Oberösterreich|47.878|14.134|5854|0
+Breitenfurt bei Wien|48.133|16.150|5853|0
+Ries|47.083|15.485|5819|0
+Perg|48.250|14.633|5812|0
+Oberndorf bei Salzburg|47.950|12.933|5794|0
+Kirchenviertel|47.131|15.348|5791|0
+Amras|47.250|11.417|5771|0
+Wimpassing|48.167|13.983|5748|0
+Lochau|47.533|9.750|5747|0
+Hart|48.265|14.257|5610|0
+Deuchendorf|47.466|15.322|5507|0
+Horn|48.663|15.657|5494|0
+Judendorf|47.400|15.100|5475|0
+Völkendorf|46.608|13.832|5474|0
+Pinkafeld|47.367|16.117|5438|0
+Mühlau|47.283|11.400|5435|0
+Neuzeug|48.050|14.333|5346|0
+Himberg|48.083|16.433|5331|0
+Wölfnitz|46.666|14.258|5316|0
+Bad Hall|48.038|14.208|5296|0
+Haag|48.271|14.269|5273|0
+Lind|46.622|13.847|5252|0
+Kirchberg in Tirol|47.445|12.316|5245|0
+Ebreichsdorf|47.956|16.407|5236|0
+Kindberg|47.500|15.450|5197|0
+Kalsdorf bei Graz|46.965|15.480|5171|0
+Axams|47.231|11.279|5130|0
+Oberhaid|48.176|14.015|5100|0
+Leopoldsdorf|48.116|16.391|5078|0
+Sollenau|47.898|16.248|5038|0
+Hart bei Graz|47.043|15.515|4972|0
+Gablitz|48.229|16.154|4968|0
+Nüziders|47.167|9.800|4962|0
+Henndorf am Wallersee|47.900|13.183|4947|0
+Schärding|48.453|13.437|4919|0
+Leobersdorf|47.928|16.217|4915|0
+Bürmoos|47.983|12.918|4899|0
+Laahen|48.172|14.006|4836|0
+Feldbach|46.953|15.888|4829|0
+Pottschach|47.699|16.007|4826|0
+Eggendorf|47.858|16.322|4794|0
+Langenlois|48.467|15.667|4777|0
+Laa an der Thaya|48.717|16.383|4777|0
+Neustift im Stubaital|47.117|11.317|4747|0
+Gloggnitz|47.675|15.939|4730|0
+Sankt Johann im Pongau|47.350|13.200|4690|0
+Parndorf|48.000|16.860|4689|0
+Fischamend-Markt|48.117|16.600|4688|0
+Gmünd|48.768|14.981|4674|0
+Leonding|48.280|14.253|4657|0
+Völkermarkt|46.662|14.634|4653|0
+Oberwaltersdorf|47.976|16.322|4618|0
+Längenfeld|47.074|10.970|4611|0
+Möllersdorf|48.026|16.305|4587|0
+Koblach|47.333|9.600|4577|0
+Vasoldsberg|47.016|15.558|4572|0
+Neudörfl|47.797|16.298|4564|0
+Grieskirchen|48.233|13.833|4515|0
+Völkermarkter Vorstadt|46.624|14.321|4511|0
+Pottendorf|47.900|16.383|4508|0
+Viehofen|48.217|15.617|4507|0
+Kirchdorf an der Krems|47.906|14.122|4502|0
+Altmünster|47.902|13.764|4496|0
+Zeltweg|47.183|14.750|4463|0
+Neumarkt am Wallersee|47.950|13.233|4456|0
+Mils bei Solbad Hall|47.283|11.533|4377|0
+Köflach|47.067|15.083|4375|0
+Nenzing|47.184|9.705|4357|0
+Kössen|47.670|12.405|4346|0
+Ferlach|46.527|14.302|4342|0
+Ybbs an der Donau|48.167|15.083|4310|0
+Landskron|46.617|13.883|4304|0
+Bernardin|48.160|14.008|4300|0
+Thalheim bei Wels|48.150|14.033|4294|0
+Felixdorf|47.882|16.242|4292|0
+Fieberbrunn|47.476|12.543|4287|0
+Waidhofen an der Thaya|48.817|15.283|4280|0
+Schwanenstadt|48.055|13.775|4264|0
+Spielberg bei Knittelfeld|47.217|14.783|4228|0
+Altenmarkt im Pongau|47.383|13.417|4218|0
+Scheibbs|48.005|15.168|4196|0
+Altheim|48.252|13.234|4195|0
+Braunau am Inn|48.256|13.043|4194|0
+Bärnbach|47.071|15.128|4178|0
+Hartberg|47.283|15.967|4170|0
+Wieselburg|48.133|15.133|4143|0
+Oberwagram|48.202|15.649|4135|0
+Ebensee|47.807|13.779|4125|0
+Oberalm|47.700|13.100|4117|0
+Wolkersdorf im Weinviertel|48.383|16.517|4115|0
+Bisamberg|48.333|16.350|4110|0
+Eferding|48.309|14.022|4100|0
+Walding|48.352|14.158|4095|0
+Puch bei Hallein|47.715|13.093|4065|0
+Götzens|47.236|11.312|4062|0
+Eisenerz|47.533|14.883|4048|0
+Mäder|47.350|9.617|4031|0
+Bad Schallerbach|48.230|13.919|4028|0
+Sierning|48.043|14.309|4025|0
+Bad Gastein|47.115|13.135|3980|0
+Thaur|47.295|11.475|3979|0
+Obertrum am See|47.937|13.077|3966|0
+Schwarzach|47.449|9.762|3949|0
+Seebach|46.617|13.867|3938|0
+Sankt Stefan im Rosental|46.904|15.710|3929|0
+Gainfarn|47.963|16.194|3926|0
+Zwettl Stadt|48.607|15.167|3900|0
+Gumpoldskirchen|48.045|16.277|3899|0
+Schwertberg|48.273|14.585|3895|0
+Fußach|47.479|9.663|3871|0
+Gols|47.897|16.911|3835|0
+Grossarl|47.233|13.200|3825|0
+Grünburg|47.972|14.265|3824|0
+Schruns|47.080|9.919|3818|0
+Waidhofen an der Ybbs|47.960|14.774|3811|0
+Vöcklabruck|48.003|13.657|3789|0
+Sankt Veit im Pongau|47.333|13.150|3788|0
+Melk|48.227|15.332|3788|0
+Sankt Georgen an der Gusen|48.272|14.450|3779|0
+Gunskirchen|48.133|13.950|3778|0
+Kundl|47.467|11.983|3771|0
+Strasswalchen|47.979|13.255|3765|0
+Volders|47.283|11.567|3754|0
+Göss|47.359|15.100|3752|0
+Grödig|47.738|13.037|3751|0
+Mondsee|47.856|13.349|3734|0
+Gratwein|47.117|15.317|3729|0
+Taxach|47.726|13.072|3724|0
+Mayrhofen|47.167|11.867|3720|0
+St. Veiter Vorstadt|46.632|14.306|3674|0
+Haidershofen|48.076|14.461|3670|0
+Westendorf|47.432|12.214|3652|0
+Stadl-Traun|48.080|13.861|3643|0
+Trumau|47.993|16.343|3640|0
+Söll|47.504|12.192|3631|0
+Wals|47.783|12.967|3626|0
+Langholzfeld|48.243|14.248|3622|0
+Neualm|47.693|13.088|3602|0
+Seekirchen am Wallersee|47.900|13.133|3579|0
+Inzing|47.274|11.198|3566|0
+Pichling bei Köflach|47.048|15.071|3562|0
+Hof bei Salzburg|47.819|13.215|3562|0
+Donawitz|47.367|15.067|3536|0
+Murau|47.111|14.169|3534|0
+Tribuswinkel|48.006|16.271|3533|0
+Althofen|46.873|14.474|3531|0
+Schwarzach im Pongau|47.320|13.152|3515|0
+Pöchlarn|48.200|15.200|3515|0
+Wördern|48.334|16.210|3509|0
+Tamsweg|47.128|13.811|3509|0
+Theresienfeld|47.850|16.233|3485|0
+Hinterbrühl|48.086|16.248|3466|0
+Gramatneusiedl|48.030|16.489|3461|0
+Pfaffstätten|48.017|16.264|3458|0
+Traisen|48.033|15.600|3453|0
+Schladming|47.393|13.687|3452|0
+Seefeld in Tirol|47.330|11.188|3440|0
+Viktringer Vorstadt|46.618|14.309|3436|0
+Neufeld an der Leitha|47.866|16.379|3418|0
+Seitenstetten Markt|48.033|14.650|3394|0
+Voldöpp|47.445|11.883|3386|0
+Ludesch|47.200|9.783|3371|0
+Ternberg|47.945|14.359|3367|0
+Burgfried|47.680|13.112|3358|0
+Mauerbach|48.245|16.168|3339|0
+Attnang|48.017|13.717|3339|0
+Mannersdorf am Leithagebirge|47.967|16.600|3328|0
+Münster|47.422|11.834|3317|0
+Göfis|47.234|9.635|3312|0
+Untere Fellach|46.625|13.827|3307|0
+Weyer|47.857|14.664|3296|0
+Kapfenberg|47.445|15.293|3296|0
+Vomp|47.333|11.683|3287|0
+Lambach|48.093|13.875|3279|0
+Kaltenleutgeben|48.116|16.200|3276|0
+Bürs|47.150|9.800|3275|0
+Krumpendorf|46.633|14.217|3264|0
+Mattsee|47.967|13.100|3263|0
+Schrems|48.783|15.067|3248|0
+Alberschwende|47.450|9.832|3247|0
+Schärding Vorstadt|48.452|13.439|3246|0
+Kierling|48.310|16.276|3243|0
+St. Agathen und Perau|46.606|13.856|3230|0
+Ottensheim|48.332|14.174|3228|0
+Ober-Grafendorf|48.150|15.545|3228|0
+Asten|48.219|14.418|3214|0
+Weidling|48.291|16.309|3212|0
+Sankt Florian|48.206|14.378|3209|0
+Kaprun|47.272|12.760|3177|0
+Lieboch|46.974|15.338|3175|0
+Kittsee|48.093|17.064|3162|0
+Laab|48.261|13.054|3150|0
+Zams|47.158|10.590|3148|0
+Rannersdorf|48.128|16.464|3144|0
+Doppl|48.248|14.254|3136|0
+Leitring|46.780|15.559|3132|0
+Seeboden|46.819|13.514|3123|0
+Langenwang|47.567|15.617|3119|0
+Fernitz|46.974|15.501|3119|0
+Klaus|47.309|9.647|3118|0
+Katzelsdorf|47.781|16.270|3112|0
+Frohnleiten|47.267|15.317|3106|0
+Eggenburg|48.639|15.819|3096|0
+Ebergassing|48.046|16.517|3090|0
+Loosdorf|48.200|15.400|3064|0
+Krieglach|47.547|15.562|3062|0
+Timelkam|48.004|13.608|3061|0
+Rechnitz|47.305|16.441|3054|0
+Ebbs|47.633|12.217|3050|0
+Oedt|48.213|14.210|3046|0
+Oberperfuss|47.245|11.248|3043|0
+Fulpmes|47.152|11.349|3038|0
+Priel|46.828|14.833|3034|0
+Ennsdorf|48.212|14.503|3031|0
+Fliess|47.117|10.617|3019|0
+Gröbming|47.443|13.901|3013|0
+Sankt Dionysen|48.224|14.255|3012|0
+Hornstein|47.880|16.444|3012|0
+Münchendorf|48.033|16.383|2992|0
+Biedermannsdorf|48.084|16.345|2988|0
+Steyregg|48.285|14.370|2987|0
+Sankt Georgen im Attergau|47.936|13.483|2986|0
+Lenzing|47.973|13.608|2981|0
+Wienersdorf|48.008|16.292|2971|0
+Brandln|48.145|13.995|2964|0
+Siegendorf im Burgenland|47.781|16.542|2963|0
+Elixhausen|47.867|13.067|2963|0
+Siezenheim|47.815|12.990|2951|0
+Herzogenburg|48.281|15.694|2951|0
+Bad Hofgastein|47.173|13.099|2951|0
+Pöttsching|47.804|16.371|2950|0
+Fohnsdorf|47.200|14.683|2947|0
+Hausmannstätten|46.991|15.511|2934|0
+Mautern|48.393|15.578|2917|0
+Reding|46.817|14.850|2914|0
+Puchheim|48.000|13.717|2904|0
+Purbach am Neusiedler See|47.913|16.696|2901|0
+Kleinhöflein im Burgenland|47.842|16.504|2868|0
+Haselbach|48.253|13.056|2862|0
+Frauenkirchen|47.837|16.926|2862|0
+Andorf|48.371|13.574|2851|0
+Pregarten|48.355|14.532|2846|0
+Feldkirchen in Kärnten|46.724|14.096|2831|0
+Unterwaltersdorf|47.950|16.417|2829|0
+Laxenburg|48.068|16.356|2828|0
+Ellmau|47.514|12.299|2828|0
+Strassengel|47.116|15.333|2822|0
+Kematen in Tirol|47.250|11.267|2822|0
+Lassnitzhöhe|47.067|15.583|2817|0
+Ramsau am Dachstein|47.422|13.655|2812|0
+Leobendorf|48.383|16.317|2802|0
+Forchtenstein|47.712|16.345|2796|0
+Kirchdorf in Tirol|47.556|12.445|2795|0
+Sankt Wolfgang im Salzkammergut|47.739|13.447|2794|0
+Zistersdorf|48.543|16.761|2792|0
+Deutschkreutz|47.600|16.633|2791|0
+Seewalchen|47.952|13.584|2780|0
+Bad Häring|47.511|12.119|2777|0
+Bergheim|47.833|13.033|2777|0
+Pörtschach am Wörthersee|46.636|14.146|2751|0
+Traismauer|48.350|15.733|2750|0
+Dürnau|47.997|13.645|2747|0
+Hohenau|48.604|16.905|2738|0
+Niederndorf|47.650|12.217|2736|0
+Lichtenwörth|47.828|16.299|2727|0
+Bruckneudorf|48.017|16.783|2721|0
+Güssing|47.059|16.324|2719|0
+Steinach am Brenner|47.083|11.467|2716|0
+Blindenmarkt|48.127|14.986|2712|0
+Rohrbach bei Mattersburg|47.705|16.430|2707|0
+Satteins|47.217|9.667|2703|0
+Wiesen|47.738|16.338|2691|0
+Mitterndorf an der Fischa|47.997|16.474|2685|0
+Aldrans|47.250|11.450|2684|0
+Puchberg am Schneeberg|47.787|15.914|2683|0
+Weigelsdorf|47.950|16.400|2680|0
+Puchenau|48.312|14.236|2663|0
+Stegersbach|47.167|16.167|2658|0
+Wildon|46.883|15.517|2652|0
+Bad Erlach|47.727|16.214|2651|0
+Hopfgarten im Brixental|47.450|12.157|2646|0
+Euratsfeld|48.082|14.932|2639|0
+Brixen im Thale|47.450|12.250|2639|0
+Sankt Margarethen im Burgenland|47.803|16.609|2636|0
+Vandans|47.096|9.865|2636|0
+Kematen an der Ybbs|48.025|14.765|2625|0
+Poysdorf|48.667|16.633|2620|0
+Fügen|47.347|11.849|2617|0
+Böheimkirchen|48.198|15.762|2617|0
+Grossgmain|47.724|12.909|2615|0
+Steinbrunn|47.833|16.417|2614|0
+Grosspetersdorf|47.239|16.318|2608|0
+Purgstall|48.058|15.135|2605|0
+Pfunds|46.967|10.550|2602|0
+Heidenreichstein|48.867|15.117|2593|0
+Ehrwald|47.400|10.917|2593|0
+Elsbethen|47.765|13.081|2587|0
+Hirtenberg|47.931|16.179|2586|0
+Leitendorf|47.367|15.083|2568|0
+Wöllersdorf|47.865|16.171|2567|0
+Andelsbuch|47.412|9.893|2565|0
+Ebenfurth|47.877|16.367|2564|0
+Alpbach|47.399|11.944|2561|0
+Neukirchen|47.875|13.711|2555|0
+Zell|47.583|12.150|2551|0
+Buch in Tirol|47.374|11.754|2548|0
+Eugendorf|47.868|13.126|2544|0
+Gössendorf|46.998|15.486|2539|0
+Silz|47.267|10.933|2536|0
+Sulz|47.287|9.652|2527|0
+Schwoich|47.546|12.140|2515|0
+Niklasdorf|47.383|15.150|2515|0
+Radfeld|47.448|11.914|2495|0
+Pottenstein|47.958|16.095|2495|0
+Retz|48.757|15.955|2493|0
+Matrei in Osttirol|47.000|12.533|2482|0
+Weerberg|47.298|11.666|2482|0
+Reiterndorf|47.704|13.629|2481|0
+Haus im Ennstal|47.411|13.768|2475|0
+Maurach|47.421|11.753|2458|0
+Sankt Lorenzen im Mürztal|47.483|15.367|2457|0
+Kritzendorf|48.329|16.300|2457|0
+Igls|47.231|11.410|2444|0
+Debant|46.833|12.817|2441|0
+Hörtendorf|46.633|14.400|2437|0
+Molln|47.887|14.258|2434|0
+Rohrbach in Oberösterreich|48.573|13.988|2432|0
+Kaindorf an der Sulm|46.792|15.539|2432|0
+Haiming|47.250|10.883|2428|0
+Weiden am See|47.925|16.869|2426|0
+Thalgau|47.841|13.253|2424|0
+Egg|47.432|9.898|2422|0
+Endach|47.568|12.156|2415|0
+Radstadt|47.383|13.450|2410|0
+Pasching|48.259|14.204|2409|0
+Trieben|47.486|14.487|2408|0
+Königstetten|48.302|16.145|2406|0
+Schlins|47.200|9.700|2404|0
+Oetz|47.200|10.900|2402|0
+Windischgarsten|47.722|14.328|2392|0
+Sankt Georgen am Leithagebirge|47.850|16.550|2391|0
+Leopoldsdorf im Marchfelde|48.223|16.689|2391|0
+Pottenbrunn|48.233|15.700|2390|0
+Gralla|46.814|15.555|2390|0
+Bludesch|47.200|9.733|2386|0
+Illmitz|47.761|16.800|2385|0
+Mauerkirchen|48.192|13.133|2384|0
+Leutasch|47.369|11.144|2380|0
+Schattendorf|47.710|16.510|2379|0
+Lassee|48.225|16.822|2379|0
+Wolfern|48.083|14.372|2374|0
+Werndorf|46.924|15.491|2365|0
+Jennersdorf|46.938|16.142|2358|0
+Pernitz|47.898|15.960|2356|0
+Bartholomäberg|47.083|9.900|2341|0
+Gießhübl|48.098|16.235|2335|0
+Velden am Wörthersee|46.613|14.041|2325|0
+Freindorf|48.226|14.295|2320|0
+Ranshofen|48.233|13.016|2319|0
+Krumbach Markt|47.522|16.194|2316|0
+Rietz|47.286|11.031|2313|0
+Warmbad-Judendorf|46.601|13.822|2302|0
+Deutschfeistritz|47.199|15.336|2297|0
+Markt Piesting|47.874|16.125|2294|0
+Wagnitz|46.983|15.467|2286|0
+Andau|47.774|17.033|2285|0
+Garsten|48.022|14.407|2284|0
+Unterwagram|48.212|15.650|2283|0
+Mauer bei Amstetten|48.096|14.801|2278|0
+Wagna|46.767|15.559|2277|0
+Biberbach|48.030|14.708|2270|0
+Mörbisch am See|47.750|16.667|2261|0
+Thal|47.076|15.361|2261|0
+Sistrans|47.233|11.450|2255|0
+Reinbach|47.347|13.191|2253|0
+Zurndorf|47.983|17.003|2247|0
+Meiningen|47.299|9.579|2245|0
+Dietersdorf|47.200|14.667|2240|0
+Mönchhof|47.880|16.941|2236|0
+Ernsthofen|48.129|14.481|2230|0
+Thüringen|47.200|9.767|2222|0
+Spillern|48.383|16.250|2222|0
+Bad Sauerbrunn|47.774|16.328|2219|0
+Weistrach|48.050|14.583|2216|0
+Pirka|47.000|15.383|2213|0
+Rottenmann|47.517|14.350|2209|0
+Sölden|46.967|11.000|2205|0
+Schafwiesen|48.172|14.071|2200|0
+Marchegg|48.262|16.910|2199|0
+Unterpremstätten|46.965|15.404|2196|0
+Tschagguns|47.083|9.900|2195|0
+Raaba|47.033|15.500|2194|0
+Oberndorf in Tirol|47.500|12.383|2194|0
+Frankenmarkt|47.983|13.417|2185|0
+Achenkirch|47.527|11.706|2185|0
+Reith im Alpbachtal|47.417|11.878|2181|0
+Schwadorf|48.069|16.580|2180|0
+Hörsching|48.226|14.178|2155|0
+Ostermiething|48.046|12.829|2154|0
+Glanegg|47.750|13.000|2154|0
+Oberndorf in der Ebene|48.270|15.690|2151|0
+Fritzens|47.305|11.589|2148|0
+Breitenbach am Inn|47.478|11.974|2143|0
+Viehhausen|47.783|12.983|2136|0
+Admont|47.575|14.461|2136|0
+Podersdorf am See|47.854|16.837|2135|0
+Maria Lanzendorf|48.099|16.420|2129|0
+Gföhl|48.517|15.483|2125|0
+Frankenburg|48.068|13.491|2122|0
+Nassereith|47.317|10.833|2119|0
+Bad Fischau|47.831|16.167|2116|0
+Vöcklamarkt|48.002|13.484|2112|0
+Lechaschau|47.488|10.707|2108|0
+Kappl|47.067|10.383|2102|0
+Bramberg am Wildkogel|47.270|12.338|2096|0
+Rohrendorf bei Krems|48.419|15.658|2091|0
+Absdorf|48.400|15.979|2087|0
+Orth an der Donau|48.145|16.701|2086|0
+Gaming|47.929|15.088|2082|0
+Arnoldstein|46.546|13.710|2080|0
+Lerchenfeld|48.412|15.632|2080|0
+Weiler|47.300|9.650|2075|0
+Marz|47.717|16.417|2073|0
+Grein|48.229|14.859|2068|0
+Trausdorf an der Wulka|47.813|16.558|2064|0
+Grünau im Almtal|47.855|13.956|2064|0
+Piesendorf|47.291|12.718|2062|0
+Sankt Michael im Lungau|47.100|13.633|2059|0
+Oberau|47.443|12.049|2054|0
+Grosshöflein|47.836|16.480|2048|0
+Weissach|47.571|12.163|2047|0
+Wenns|47.167|10.733|2044|0
+Hausmening|48.071|14.814|2043|0
+Sieghartskirchen|48.255|16.012|2042|0
+Sankt Peter in der Au Markt|48.044|14.622|2040|0
+Fisching|48.223|14.428|2033|0
+Mühldorf bei Feldbach|46.939|15.908|2026|0
+Stein an der Donau|48.402|15.581|2024|0
+Mank|48.110|15.339|2021|0
+Natters|47.234|11.373|2020|0
+Waidring|47.583|12.567|2019|0
+Oberpullendorf|47.504|16.504|2019|0
+Enzersdorf an der Fischa|48.085|16.608|2018|0
+Golling an der Salzach|47.600|13.167|2014|0
+Wolfsbach|48.067|14.667|2011|0
+Oberhausen|48.177|16.585|2007|0
+Wallsee|48.167|14.717|2006|0
+Bezau|47.385|9.901|2003|0
+Riezlern|47.358|10.188|1998|0
+Groß-Siegharts|48.792|15.404|1992|0
+Bad Goisern|47.643|13.616|1987|0
+Diemlach|47.436|15.275|1976|0
+Wispl|48.165|13.998|1967|0
+Wallern an der Trattnach|48.233|13.946|1965|0
+Unterlangkampfen|47.550|12.100|1965|0
+Stattersdorf|48.183|15.633|1963|0
+Schönkirchen-Reyersdorf|48.355|16.691|1963|0
+Wartberg|47.527|15.481|1958|0
+Pitten|47.717|16.183|1956|0
+Friesach|46.955|14.406|1950|0
+Peggau|47.200|15.350|1949|0
+Mannswörth|48.145|16.514|1948|0
+Sommerein|47.983|16.650|1947|0
+Wulkaprodersdorf|47.798|16.504|1944|0
+Kennelbach|47.483|9.767|1944|0
+Ansfelden|48.210|14.290|1944|0
+Röthis|47.293|9.655|1942|0
+Tux|47.156|11.729|1941|0
+Bad Sankt Leonhard im Lavanttal|46.963|14.792|1940|0
+Breitenbrunn|47.945|16.731|1938|0
+Mitterndorf|47.577|12.170|1938|0
+Mitterdorf im Mürztal|47.533|15.517|1935|0
+Aschach an der Donau|48.365|14.020|1933|0
+Auersthal|48.374|16.636|1932|0
+Haidl|48.173|14.053|1931|0
+Stans|47.367|11.717|1928|0
+Hainfeld|48.034|15.774|1926|0
+Rust|47.801|16.672|1921|0
+Bad Ischl|47.711|13.619|1914|0
+Maishofen|47.367|12.800|1909|0
+Bergland|48.156|15.186|1909|0
+Gars am Kamp|48.589|15.654|1907|0
+Steinabrückl|47.871|16.203|1906|0
+Penz|48.033|14.483|1905|0
+Halbturn|47.870|16.975|1901|0
+Arzl im Pitztal|47.207|10.763|1896|0
+Tarrenz|47.267|10.767|1894|0
+Stainach|47.533|14.109|1893|0
+Brixlegg|47.429|11.878|1892|0
+Mittersill|47.283|12.483|1888|0
+Lanzendorf|48.111|16.445|1886|0
+Stumm|47.291|11.888|1885|0
+Gallspach|48.210|13.810|1885|0
+Kuchl|47.626|13.145|1883|0
+Strassham|48.283|14.145|1877|0
+Rinn|47.250|11.500|1877|0
+Hagenbrunn|48.333|16.400|1875|0
+Lamprechtshausen|47.991|12.955|1866|0
+Zeillern|48.130|14.808|1865|0
+Münzkirchen|48.483|13.567|1865|0
+Au an der Traun|48.180|14.112|1864|0
+Mieders|47.167|11.383|1861|0
+Oberhofen im Inntal|47.300|11.083|1857|0
+Schwarzenberg|47.414|9.852|1850|0
+Radenthein|46.801|13.712|1846|0
+Umhausen|47.135|10.928|1840|0
+Kleinedling|46.814|14.828|1840|0
+Aschau im Zillertal|47.266|11.895|1840|0
+Gaißau|47.467|9.600|1827|0
+Ampass|47.263|11.462|1827|0
+Prutz|47.083|10.667|1825|0
+Liesingtal|47.346|15.014|1824|0
+Braunau Neustadt|48.246|13.036|1823|0
+Teesdorf|47.950|16.283|1822|0
+Kirchberg am Wechsel|47.607|15.991|1821|0
+Sankt Ulrich am Pillersee|47.527|12.572|1819|0
+Aspang Markt|47.550|16.083|1816|0
+Großweikersdorf|48.471|15.983|1814|0
+Anif|47.750|13.067|1814|0
+Donnerskirchen|47.894|16.646|1810|0
+Georgenberg|47.633|13.150|1809|0
+Eggersdorf bei Graz|47.123|15.601|1808|0
+Lunz am See|47.861|15.030|1806|0
+Adlwang|47.992|14.217|1806|0
+Roppen|47.217|10.817|1800|0
+Matzen|48.400|16.700|1796|0
+Gosau|47.584|13.534|1792|0
+Uttendorf|47.283|12.567|1789|0
+Hönigsberg|47.580|15.648|1789|0
+Gschwandt|47.935|13.846|1782|0
+Grambach|47.015|15.504|1778|0
+Aigen im Mühlkreis|48.646|13.971|1778|0
+Moosbrunn|48.017|16.450|1777|0
+Schlierbach|47.936|14.120|1773|0
+Nickelsdorf|47.941|17.069|1772|0
+Ferschnitz|48.094|14.985|1770|0
+Eben im Pongau|47.400|13.400|1768|0
+Rehberg|48.431|15.587|1766|0
+Bad Deutsch-Altenburg|48.134|16.906|1765|0
+St Anton am Arlberg|47.127|10.264|1763|0
+Apetlon|47.744|16.830|1760|0
+Zell am Ziller|47.233|11.883|1758|0
+Saalbach|47.391|12.636|1755|0
+Pucking|48.189|14.188|1751|0
+Leonstein|47.897|14.231|1751|0
+Dürnkrut|48.473|16.851|1750|0
+Windhag|47.979|14.802|1748|0
+Sankt Pantaleon|48.211|14.568|1745|0
+Zwölfaxing|48.110|16.463|1744|0
+Sankt Stefan|46.807|14.852|1743|0
+Maria Lankowitz|47.062|15.065|1740|0
+Oggau|47.833|16.667|1739|0
+Untersiebenbrunn|48.250|16.733|1736|0
+Hall bei Admont|47.587|14.464|1736|0
+Sankt Paul im Levanttal|46.701|14.876|1735|0
+Matzendorf|47.891|16.214|1734|0
+Schwendau|47.198|11.859|1725|0
+Plankenau|47.327|13.193|1722|0
+Ybbsitz|47.947|14.892|1721|0
+Esch|47.840|13.092|1721|0
+Feistritz an der Drau|46.702|13.665|1720|0
+Seyring|48.333|16.483|1713|0
+Obersiebenbrunn|48.265|16.711|1708|0
+Kumberg|47.164|15.533|1707|0
+Günselsdorf|47.944|16.261|1707|0
+Aschbach Markt|48.072|14.754|1703|0
+Wallern im Burgenland|47.728|16.937|1702|0
+Obersdorf|48.367|16.517|1702|0
+Wolfsgraben|48.159|16.121|1700|0
+Schönwies|47.197|10.657|1697|0
+Gresten|47.985|15.026|1695|0
+Sankt Andrä vor dem Hagenthale|48.322|16.207|1692|0
+Reisenberg|47.994|16.520|1689|0
+Rudersdorf|47.050|16.117|1688|0
+Haslach an der Mühl|48.576|14.040|1688|0
+Hagenberg im Mühlkreis|48.368|14.517|1686|0
+Klausen-Leopoldsdorf|48.088|16.017|1681|0
+Schörfling|47.945|13.604|1680|0
+Neumarkt in Steiermark|47.074|14.427|1678|0
+Aschach an der Steyr|48.013|14.335|1678|0
+Rosental an der Kainach|47.052|15.122|1678|0
+Stainz|46.894|15.267|1677|0
+Fehring|46.940|16.008|1675|0
+Neufurth|48.079|14.812|1667|0
+Reith bei Kitzbühel|47.467|12.350|1662|0
+Gaweinstal|48.480|16.588|1660|0
+Schöndorf|48.002|13.659|1654|0
+Ziersdorf|48.530|15.927|1653|0
+Hadersdorf am Kamp|48.450|15.717|1653|0
+Ratzersdorf an der Traisen|48.226|15.666|1645|0
+Birkfeld|47.350|15.683|1634|0
+Aschau|47.267|11.900|1634|0
+Obernberg am Inn|48.321|13.334|1633|0
+Gaumberg|48.281|14.269|1628|0
+Kolsass|47.300|11.633|1626|0
+Tullnerbach-Lawies|48.189|16.091|1625|0
+Feldkirchen bei Graz|47.017|15.450|1625|0
+Traunkirchen|47.845|13.789|1624|0
+Gaaden|48.054|16.200|1624|0
+Pamhagen|47.701|16.908|1623|0
+Riedlingsdorf|47.350|16.133|1619|0
+Schalchen|48.119|13.157|1618|0
+Ramsau im Zillertal|47.204|11.875|1617|0
+Kronstorf|48.143|14.463|1617|0
+Wimpassing im Schwarzatale|47.703|16.033|1616|0
+Muntlix|47.283|9.659|1615|0
+Kematen an der Krems|48.111|14.194|1613|0
+Mariapfarr|47.150|13.750|1612|0
+Jois|47.962|16.796|1612|0
+Mittelberg|47.351|10.172|1610|0
+Glasenbach|47.767|13.083|1605|0
+Sillian|46.753|12.421|1604|0
+Losenstein|47.924|14.437|1604|0
+Furth bei Göttweig|48.374|15.614|1604|0
+Sautens|47.200|10.867|1601|0
+Neulengbach|48.197|15.902|1601|0
+Weitra|48.700|14.883|1599|0
+Anthering|47.883|13.017|1599|0
+Maria Neustift|47.933|14.600|1592|0
+Gramastetten|48.380|14.192|1592|0
+Mutters|47.233|11.383|1587|0
+Tiefgraben|47.874|13.306|1585|0
+Jochberg|47.379|12.418|1577|0
+Breitenau|47.734|16.143|1576|0
+Niederalm|47.729|13.062|1575|0
+Gamlitz|46.720|15.553|1572|0
+Fels am Wagram|48.433|15.817|1571|0
+Werfen|47.476|13.190|1570|0
+Hittisau|47.458|9.960|1569|0
+Lech|47.208|10.142|1568|0
+Ufer|48.248|14.500|1566|0
+Naarn im Machlande|48.226|14.608|1563|0
+Luftenberg an der Donau|48.275|14.413|1556|0
+Haiden|47.718|13.569|1556|0
+Sankt Lorenz|47.832|13.348|1554|0
+Prinzersdorf|48.200|15.517|1554|0
+Kirchschlag in der Buckligen Welt|47.500|16.283|1554|0
+Straß in Steiermark|46.727|15.624|1552|0
+Kainbach|47.083|15.517|1551|0
+Hellmonsödt|48.433|14.300|1551|0
+Wimpassing an der Leitha|47.917|16.433|1549|0
+Hof am Leithaberge|47.950|16.583|1549|0
+Pischelsdorf in der Steiermark|47.174|15.806|1545|0
+Hochpoint|48.161|14.038|1545|0
+Nauders|46.889|10.501|1542|0
+Hennersdorf|48.112|16.363|1541|0
+Weer|47.304|11.645|1539|0
+Obdach|47.067|14.683|1537|0
+Harland|48.162|15.638|1537|0
+Ernstbrunn|48.533|16.350|1536|0
+Zell-Arzberg|47.952|14.793|1536|0
+Vils|47.550|10.633|1535|0
+Hermagor|46.627|13.367|1535|0
+Tragwein|48.333|14.622|1534|0
+Ötztal-Bahnhof|47.233|10.850|1534|0
+Erpersdorf|48.342|15.917|1531|0
+Mureck|46.708|15.775|1529|0
+Neckenmarkt|47.600|16.547|1528|0
+Kühnsdorf|46.622|14.636|1521|0
+Götzendorf an der Leitha|48.017|16.583|1520|0
+Fuschl am See|47.800|13.300|1520|0
+Fürnitz|46.562|13.817|1520|0
+Hartmannsdorf|47.055|15.839|1519|0
+Brückl|46.752|14.537|1519|0
+Kaltenbach|47.708|13.611|1516|0
+Bad Gleichenberg|46.876|15.909|1516|0
+Wiesmath|47.617|16.283|1509|0
+Pettenbach|47.960|14.017|1506|0
+Mühldorf|47.897|13.950|1505|0
+Mariatal|47.448|11.872|1505|0
+Sierndorf|48.430|16.167|1502|0
+Nöstlbach|48.167|14.246|1499|0
+Kötschach|46.682|13.007|1498|0
+Stams|47.276|10.983|1495|0
+Kemeten|47.249|16.152|1493|0
+Berg|48.293|14.248|1491|0
+Passail|47.283|15.517|1488|0
+Hausleiten|48.383|16.100|1488|0
+Pöls|47.217|14.583|1485|0
+Schlitters|47.380|11.839|1481|0
+Sankt Marien|48.148|14.278|1481|0
+Grünbach am Schneeberg|47.797|15.988|1480|0
+Groß-Engersdorf|48.359|16.566|1478|0
+Peuerbach|48.345|13.772|1475|0
+Waldprechting|47.900|13.117|1474|0
+Alland|48.058|16.079|1470|0
+Schönau an der Triesting|47.935|16.254|1467|0
+Lingenau|47.450|9.922|1466|0
+Sankt Gallenkirch|47.021|9.973|1465|0
+Adnet|47.697|13.131|1464|0
+Lengfelden|47.850|13.050|1463|0
+Heiligenkreuz am Waasen|46.956|15.588|1462|0
+Obermieming|47.300|10.983|1458|0
+Schweinbach|48.340|14.422|1454|0
+Sankt Oswald bei Freistadt|48.500|14.583|1454|0
+Sulzberg|47.522|9.914|1450|0
+Scheffau am Wilden Kaiser|47.529|12.251|1449|0
+Olbendorf|47.183|16.200|1449|0
+Schalchham|47.998|13.672|1448|0
+Markersdorf an der Pielach|48.183|15.500|1444|0
+Türnitz|47.931|15.493|1439|0
+Tattendorf|47.950|16.300|1439|0
+Sankt Leonhard am Forst|48.142|15.285|1438|0
+Tristach|46.816|12.790|1437|0
+Wolfau|47.250|16.100|1436|0
+Sankt Marein im Mürztal|47.467|15.367|1436|0
+Prottes|48.387|16.739|1436|0
+Spital am Pyhrn|47.665|14.340|1435|0
+Abtissendorf|46.996|15.456|1433|0
+Raab|48.352|13.647|1429|0
+Wagrain|48.005|13.672|1429|0
+Hutten|48.179|15.986|1428|0
+Tillmitsch|46.812|15.517|1426|0
+Maria-Anzbach|48.190|15.932|1424|0
+Munderfing|48.070|13.182|1423|0
+Eibiswald|46.687|15.247|1423|0
+Breitenwang|47.487|10.734|1423|0
+Litschau|48.944|15.045|1421|0
+Birgitz|47.235|11.299|1419|0
+Angern an der March|48.378|16.828|1418|0
+Langenlebarn-Oberaigen|48.330|16.111|1418|0
+Achau|48.080|16.386|1415|0
+Lengenfeld|48.472|15.599|1412|0
+Langen|47.517|9.817|1405|0
+Scharnitz|47.389|11.265|1403|0
+Finkenstein|46.562|13.871|1402|0
+Neukirchen am Großvenediger|47.250|12.276|1400|0
+Grinzens|47.229|11.253|1399|0
+Grins|47.140|10.514|1398|0
+Müllendorf|47.839|16.463|1397|0
+Bleiburg/Pliberk|46.590|14.799|1395|0
+Vigaun|47.667|13.133|1393|0
+Strobl|47.717|13.483|1393|0
+Semriach|47.217|15.400|1392|0
+Schützen am Gebirge|47.852|16.623|1392|0
+Göllersdorf|48.494|16.119|1391|0
+Dietach|48.090|14.416|1389|0
+Stoob|47.528|16.478|1386|0
+Horitschon|47.587|16.547|1385|0
+Alkoven|48.288|14.107|1385|0
+Allentsteig|48.697|15.328|1383|0
+Wartberg an der Krems|47.989|14.119|1382|0
+Anger|47.156|13.106|1380|0
+Sankt Ulrich bei Steyr|48.021|14.437|1379|0
+Bad Zell|48.349|14.669|1378|0
+Neumarkt im Hausruckkreis|48.273|13.728|1377|0
+Zeiselmauer|48.329|16.176|1376|0
+Sankt Andrä am Zicksee|47.784|16.942|1371|0
+Hippach|47.204|11.865|1371|0
+Reith bei Seefeld|47.300|11.200|1370|0
+Ried im Traunkreis|48.026|14.075|1368|0
+Bad Radkersburg|46.688|15.988|1368|0
+Mitterberghütten|47.400|13.217|1368|0
+Hatting|47.279|11.168|1368|0
+Kremsdorf|48.200|14.262|1364|0
+Schwanberg|46.758|15.208|1363|0
+Niederstraß|48.014|13.730|1363|0
+Gries am Brenner|47.038|11.481|1361|0
+Rufling|48.278|14.217|1359|0
+Sankt Magdalen|46.617|13.883|1358|0
+Stetten|48.367|16.383|1357|0
+Seeham|47.967|13.077|1354|0
+Lembach im Mühlkreis|48.495|13.895|1354|0
+Hirschegg|47.348|10.171|1354|0
+Karlstetten|48.259|15.565|1353|0
+Langenstein|48.252|14.477|1351|0
+Viechtwang|47.915|13.963|1349|0
+Hallwang|47.850|13.083|1348|0
+Bockfließ|48.360|16.604|1348|0
+Schwarzau am Steinfeld|47.732|16.171|1345|0
+Sankt Aegyd am Neuwalde|47.854|15.570|1341|0
+Medraz|47.143|11.343|1340|0
+Ladendorf|48.533|16.483|1339|0
+Sankt Georgen am Ybbsfelde|48.129|14.954|1338|0
+Pinggau|47.442|16.067|1338|0
+Steinfeld|46.758|13.249|1337|0
+Strass|48.467|15.733|1336|0
+Lannach|46.946|15.337|1334|0
+Au|47.700|13.067|1334|0
+Ebenthal|46.608|14.364|1333|0
+Sellrain|47.217|11.217|1333|0
+Gattendorf|48.017|16.983|1332|0
+Brunn an der Schneebergbahn|47.824|16.159|1324|0
+Winklarn|48.091|14.848|1323|0
+Hinterleiten|48.165|15.967|1323|0
+Vorau|47.405|15.888|1321|0
+Langenrohr|48.305|16.010|1320|0
+Mühlbach am Hochkönig|47.377|13.129|1318|0
+Sankt Lambrecht|47.067|14.300|1316|0
+Obsteig|47.300|10.933|1316|0
+Winden am See|47.950|16.750|1315|0
+Gaspoltshofen|48.143|13.736|1313|0
+Grafenwörth|48.408|15.778|1312|0
+Petzenkirchen|48.147|15.155|1311|0
+Ried in der Riedmark|48.271|14.528|1306|0
+Persenbeug|48.187|15.088|1303|0
+Mellau|47.350|9.881|1301|0
+Eching|47.973|12.888|1300|0
+Waizenkirchen|48.330|13.858|1298|0
+Velm|48.033|16.433|1295|0
+Hof|47.350|13.317|1295|0
+Mittertreffling|48.339|14.365|1293|0
+Obergäu|47.590|13.176|1292|0
+Katsdorf|48.318|14.474|1289|0
+Scharnstein|47.904|13.961|1287|0
+Markt Allhau|47.283|16.083|1287|0
+Flaurling|47.291|11.123|1285|0
+Döbriach|46.780|13.657|1285|0
+Stadl-Hausruck|48.083|13.852|1284|0
+Berndorf bei Salzburg|47.995|13.061|1284|0
+Baumkirchen|47.300|11.567|1284|0
+Winzendorf|47.812|16.113|1282|0
+Dietachdorf|48.084|14.429|1280|0
+Ried im Zillertal|47.300|11.867|1280|0
+Weißkirchen in Steiermark|47.150|14.733|1279|0
+Trins|47.083|11.417|1277|0
+Neutillmitsch|46.817|15.533|1277|0
+Kirchberg am Wagram|48.432|15.897|1277|0
+Reichenau an der Rax|47.695|15.846|1276|0
+Sankt Andrä|46.768|14.820|1271|0
+Königswiesen|48.405|14.838|1271|0
+Kirchberg an der Pielach|48.027|15.429|1271|0
+Hohenweiler|47.583|9.783|1271|0
+Spitz|48.366|15.414|1270|0
+Hofkirchen im Traunkreis|48.143|14.378|1266|0
+See|47.083|10.467|1265|0
+Stinatz|47.203|16.133|1263|0
+Vorderthiersee|47.583|12.100|1262|0
+Ried im Oberinntal|47.050|10.650|1261|0
+Mauterndorf|47.135|13.679|1261|0
+Straßburg-Stadt|46.894|14.329|1255|0
+Sattledt|48.074|14.055|1255|0
+Mariazell|47.773|15.316|1254|0
+Ertl|47.977|14.631|1252|0
+Sieggraben|47.651|16.380|1248|0
+Neudau|47.176|16.102|1246|0
+Petronell-Carnuntum|48.113|16.866|1245|0
+Groß-Schweinbarth|48.415|16.632|1245|0
+Vitis|48.760|15.183|1244|0
+Oslip|47.829|16.620|1243|0
+Oberpremstätten|46.974|15.404|1243|0
+Pinsdorf|47.930|13.771|1240|0
+Zillingdorf|47.850|16.333|1239|0
+Bad Pirawarth|48.452|16.598|1238|0
+Plainfeld|47.833|13.183|1237|0
+Niederschöckl|47.150|15.500|1237|0
+Ortgraben|47.450|16.050|1236|0
+Höflein|48.067|16.783|1234|0
+Ischgl|47.013|10.292|1233|0
+Weissenbach am Lech|47.442|10.641|1231|0
+Stallhofen|47.050|15.217|1231|0
+Sankt Ruprecht an der Raab|47.153|15.663|1231|0
+Pichl|47.283|12.850|1230|0
+Loipersbach im Burgenland|47.697|16.479|1229|0
+Kilb|48.101|15.409|1229|0
+Zell an der Pram|48.316|13.629|1228|0
+Großlobming|47.183|14.800|1228|0
+Laussa|47.950|14.450|1227|0
+Angerberg|47.506|12.031|1225|0
+Finkenberg|47.153|11.822|1221|0
+Mötz|47.283|10.950|1219|0
+Bergern|48.168|14.112|1214|0
+Strengen|47.126|10.462|1213|0
+Rosenau am Sonntagberg|48.008|14.739|1213|0
+Krottendorf bei Ligist|47.017|15.217|1211|0
+Neumarkt an der Ybbs|48.141|15.058|1207|0
+Launsdorf|46.771|14.452|1207|0
+Wartberg ob der Aist|48.348|14.508|1206|0
+Pama|48.050|17.033|1204|0
+Deutsch Kaltenbrunn|47.095|16.131|1203|0
+Utschtal|47.400|15.200|1202|0
+Oehling|48.100|14.800|1200|0
+Höfen|47.467|10.683|1200|0
+Rohrbach an der Gölsen|48.047|15.742|1199|0
+Drassburg|47.746|16.487|1199|0
+Hochfilzen|47.467|12.617|1196|0
+Taugl|47.647|13.203|1196|0
+Dörfl|48.012|13.655|1195|0
+Leithaprodersdorf|47.933|16.479|1193|0
+Ilz|47.086|15.927|1192|0
+Schachen bei Vorau|47.380|15.858|1190|0
+Mariahof|47.100|14.400|1188|0
+Abtenau|47.564|13.346|1188|0
+Ampflwang|48.083|13.567|1187|0
+Tadten|47.767|16.983|1186|0
+Himmelreich|47.800|12.983|1186|0
+Lofer|47.585|12.693|1185|0
+Greinsfurth|48.108|14.844|1185|0
+Mautern in Steiermark|47.400|14.833|1184|0
+Sigless|47.775|16.395|1183|0
+Altlichtenberg|48.360|14.258|1182|0
+Neubau|48.219|14.193|1182|0
+Litzelsdorf|47.208|16.172|1181|0
+Batschuns|47.276|9.672|1181|0
+Pyhra|48.159|15.686|1179|0
+Muckendorf an der Donau|48.332|16.155|1178|0
+Neu-Feffernitz|46.688|13.679|1178|0
+Göttelsberg|47.217|15.600|1177|0
+Möllbrücke|46.836|13.373|1176|0
+Grosssulz|46.946|15.490|1176|0
+Diesseits|48.292|13.435|1176|0
+Pill|47.324|11.680|1174|0
+Gugging|48.314|16.249|1173|0
+Klingenbach|47.752|16.541|1172|0
+Albersdorf|47.122|15.698|1172|0
+Bergham|48.282|14.231|1171|0
+Mitterpullendorf|47.493|16.521|1169|0
+Wilfersdorf|48.583|16.633|1168|0
+Neumarkt im Mühlkreis|48.428|14.484|1167|0
+Lackenbach|47.590|16.465|1167|0
+Prambachkirchen|48.317|13.904|1164|0
+Wimsbach|48.067|13.900|1164|0
+Frohsdorf|47.733|16.250|1163|0
+Altenfelden|48.486|13.970|1163|0
+Oeynhausen|47.985|16.292|1159|0
+Brandenberg|47.491|11.895|1158|0
+Abwinden|48.259|14.426|1158|0
+Pillichsdorf|48.350|16.533|1157|0
+Krumegg|47.021|15.631|1156|0
+Reitberg|47.853|13.157|1156|0
+Waldneukirchen|47.999|14.259|1154|0
+Oberwölbling|48.317|15.592|1151|0
+Gneixendorf|48.438|15.618|1150|0
+Itter|47.467|12.133|1150|0
+Kaindorf|47.225|15.911|1149|0
+Ysper|48.289|15.061|1149|0
+Rauris|47.227|12.995|1146|0
+Proleb|47.400|15.133|1146|0
+Margarethen am Moos|48.033|16.600|1145|0
+Farrach|47.183|14.733|1145|0
+Zellerndorf|48.697|15.958|1144|0
+Weißenbach bei Liezen|47.567|14.217|1144|0
+Haag am Hausruck|48.184|13.644|1144|0
+Stuhlfelden|47.288|12.528|1143|0
+Rohr im Kremstal|48.069|14.193|1142|0
+Pettneu|47.146|10.337|1141|0
+Hofstetten|48.097|15.511|1141|0
+Erpfendorf|47.583|12.467|1141|0
+Ulrichskirchen|48.400|16.483|1137|0
+Laab im Walde|48.155|16.174|1137|0
+Aurolzmünster|48.248|13.455|1137|0
+Krumnussbaum|48.209|15.162|1135|0
+Serfaus|47.040|10.603|1134|0
+Oberneukirchen|48.464|14.223|1134|0
+Langenegg|47.469|9.897|1133|0
+Vogau|46.732|15.608|1133|0
+Weikendorf|48.344|16.767|1132|0
+Niederbreitenbach|47.533|12.083|1132|0
+Hartheim|48.281|14.114|1131|0
+Aurach|47.412|12.427|1130|0
+Schenkenfelden|48.503|14.362|1129|0
+Hochtregist|47.100|15.133|1129|0
+Hitzendorf|47.033|15.300|1129|0
+Sankt Jakob-Breitenau|47.392|15.430|1127|0
+Großdorf|47.434|9.915|1125|0
+Eberndorf|46.591|14.644|1124|0
+Ulrichsberg|48.675|13.910|1121|0
+Groß-Gerungs|48.574|14.958|1121|0
+Hartkirchen|48.363|14.004|1120|0
+Scheffau am Tennengebirge|47.588|13.220|1119|0
+Neusiedl an der Zaya|48.599|16.780|1119|0
+Zell-Markt|47.959|14.783|1119|0
+Mitterhofen|47.383|12.800|1118|0
+Ledenitzen|46.566|13.961|1118|0
+Virgen|47.002|12.457|1117|0
+Sarleinsbach|48.545|13.905|1115|0
+Ehrenhausen|46.724|15.587|1115|0
+Sankt Margarethen an der Raab|47.050|15.750|1114|0
+Sankt Gilgen|47.767|13.367|1113|0
+Sankt Martin im Mühlkreis|48.416|14.038|1111|0
+Inzersdorf im Kremstal|47.928|14.081|1111|0
+Oberschützen|47.351|16.207|1110|0
+Bodensdorf|46.691|13.971|1109|0
+Ellbögen|47.167|11.450|1109|0
+Großebersdorf|48.364|16.471|1108|0
+Michelhausen|48.291|15.939|1107|0
+Bizau|47.369|9.928|1107|0
+Barwies|47.300|10.967|1107|0
+Wilfleinsdorf|48.017|16.717|1106|0
+Parschlug|47.481|15.286|1104|0
+Hinterglemm|47.377|12.596|1104|0
+Reichraming|47.883|14.450|1103|0
+Neusiedl|47.888|15.963|1103|0
+Pfaffenhofen|47.300|11.083|1102|0
+Schönberg im Stubaital|47.183|11.417|1101|0
+Rabensburg|48.650|16.900|1100|0
+Gutau|48.417|14.613|1097|0
+Grossraming|47.883|14.550|1097|0
+Lans|47.238|11.431|1096|0
+Gniebing|46.963|15.856|1095|0
+Neutal|47.545|16.446|1094|0
+Maria Saal|46.681|14.349|1094|0
+Treibach|46.867|14.467|1093|0
+Payerbach|47.692|15.863|1093|0
+Ohlsdorf|47.961|13.791|1093|0
+Habach|47.818|13.163|1092|0
+Gaschurn|46.986|10.027|1091|0
+Dölsach|46.828|12.845|1090|0
+Tulfes|47.258|11.533|1089|0
+Ruprechtshofen|48.136|15.277|1089|0
+Enzersfeld|48.363|16.424|1089|0
+Freidorf an der Laßnitz|46.817|15.250|1087|0
+Sankt Peter-Freienstein|47.383|15.017|1086|0
+Riefensberg|47.501|9.958|1086|0
+Landegg|47.900|16.400|1085|0
+Niederneukirchen|48.161|14.340|1083|0
+St. Martin of Tennengebirge|47.465|13.378|1083|0
+Neudorf bei Staatz|48.721|16.491|1082|0
+Weisskirchen an der Traun|48.162|14.124|1081|0
+Rain|46.605|14.386|1081|0
+Übelbach|47.225|15.236|1078|0
+Edelschrott|47.022|15.053|1077|0
+Fiecht|47.350|11.700|1076|0
+Lermoos|47.404|10.881|1075|0
+Kobersdorf|47.596|16.392|1074|0
+Ranggen|47.257|11.211|1072|0
+Gailitz|46.561|13.704|1072|0
+Schleedorf|47.950|13.150|1069|0
+Heiligenblut|47.040|12.843|1069|0
+Tannheim|47.499|10.516|1067|0
+Weikersdorf am Steinfelde|47.806|16.144|1066|0
+Heiligeneich|48.300|15.894|1066|0
+Eberstalzell|48.044|13.983|1065|0
+Audorf|48.218|14.279|1064|0
+Falkenburg|47.500|14.083|1063|0
+Irrsdorf|47.967|13.283|1062|0
+Ardagger Stift|48.150|14.833|1061|0
+Reichenfels|47.007|14.744|1060|0
+Öblarn|47.459|13.990|1059|0
+Oberhart|48.185|14.055|1059|0
+Lockenhaus|47.408|16.416|1058|0
+Brunn|46.729|15.300|1056|0
+Köstendorf|47.950|13.200|1055|0
+Wagram|48.238|14.230|1054|0
+Neuhofen an der Ybbs|48.058|14.855|1054|0
+Altenberg bei Linz|48.373|14.350|1054|0
+Sooss|47.985|16.217|1050|0
+Walserfeld|47.792|12.980|1050|0
+Hinterberg|47.361|15.070|1050|0
+Faak am See|46.568|13.910|1049|0
+Asparn an der Zaya|48.583|16.500|1048|0
+Pettnau|47.292|11.160|1047|0
+Grafendorf bei Hartberg|47.340|15.991|1047|0
+Lehen|47.871|13.017|1046|0
+Vordernberg|47.488|14.994|1045|0
+Bad Waltersdorf|47.170|16.009|1045|0
+Niederau|47.450|12.083|1043|0
+Mitterndorf im Steirischen Salzkammergut|47.556|13.932|1043|0
+Krumbach|47.483|9.936|1042|0
+Münzbach|48.267|14.710|1041|0
+Burgau|47.143|16.096|1040|0
+Zwentendorf|48.345|15.910|1039|0
+Neue Heimat|48.246|13.042|1037|0
+Prellenkirchen|48.074|16.952|1036|0
+Puchlkirchen am Trattberg|48.045|13.572|1036|0
+Kleinsöding|47.000|15.283|1035|0
+Hoheneich|48.772|15.029|1035|0
+Hetzendorf|47.183|14.683|1035|0
+Unternberg|47.113|13.743|1035|0
+Stephanshart|48.150|14.817|1034|0
+Wolfsthal|48.133|17.000|1032|0
+Maria Alm am Steinernen Meer|47.406|12.901|1032|0
+Schleinbach|48.420|16.478|1031|0
+Moosburg|46.657|14.175|1030|0
+Maria Ellend|48.100|16.683|1030|0
+Klein Sankt Paul|46.836|14.541|1030|0
+Doren|47.493|9.880|1029|0
+Waiern|46.730|14.082|1028|0
+Zagersdorf|47.765|16.514|1027|0
+Natternbach|48.397|13.750|1027|0
+Höf|47.134|15.491|1027|0
+Sachsenburg|46.829|13.355|1026|0
+Tillmitsch Links der Laßnitz|46.810|15.524|1026|0
+Sankt Martin am Ybbsfelde|48.164|15.021|1025|0
+Heimschuh|46.760|15.493|1025|0
+Selzthal|47.550|14.312|1023|0
+Stollhofen|48.352|15.760|1022|0
+Sankt Stefan ob Leoben|47.317|14.978|1022|0
+Spatenhof|46.962|15.361|1021|0
+Untereisenfeld|48.168|14.041|1021|0
+Roitham|48.024|13.822|1017|0
+Pulkau|48.705|15.860|1017|0
+Aflenz Kurort|47.542|15.239|1017|0
+Plesching|48.321|14.338|1016|0
+Senftenberg|48.452|15.545|1015|0
+Feistritz im Rosental|46.517|14.167|1015|0
+Patsch|47.205|11.415|1014|0
+Bairisch Kölldorf|46.867|15.933|1014|0
+Schönering|48.298|14.161|1013|0
+Raffelstetten|48.238|14.403|1013|0
+Greifenburg|46.750|13.180|1012|0
+Bad Aussee|47.610|13.782|1012|0
+Föderlach I|46.600|13.961|1012|0
+Thumersbach|47.330|12.817|1010|0
+Spannberg|48.464|16.736|1010|0
+Offenhausen|48.150|13.833|1010|0
+Gleinstätten|46.754|15.370|1010|0
+Würflach|47.776|16.055|1009|0
+Hirm|47.787|16.455|1009|0
+Fiss|47.057|10.617|1009|0
+Angath|47.508|12.065|1008|0
+Niederdorf|46.617|14.400|1006|0
+Kapfing|47.333|11.850|1006|0
+Sammersdorf|48.181|14.167|1005|0
+Ausserbraz|47.149|9.901|1005|0
+Walchen|47.288|12.687|1003|0
+Ottnang am Hausruck|48.096|13.658|1003|0
+Dickerldorf|48.177|14.057|1003|0
+Mehrnbach|48.208|13.435|1002|0
+Maria Rain|46.554|14.296|1002|0
