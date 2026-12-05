@@ -752,7 +752,7 @@ V.start=()=>`<div class="pad grow start-c" style="display:flex;flex-direction:co
   <button class="btn press" data-act="new">Start a trip</button>
   <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span class="faint small" style="flex-basis:100%">Or try one:</span><button class="sug press" data-act="ex" data-v="vn">Vietnam &amp; Thailand</button><button class="sug press" data-act="ex" data-v="kj">Korea &amp; Japan</button></div>
   ${S.trip&&S.trip.stops.length?`<button class="link" data-act="go" data-v="trip">Back to ${esc(S.trip.name)}</button>`:''}</div>
-  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.14 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
+  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.15 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
 V.where=()=>{const t=T();return `<div class="pad row">${back('start')}${steps(1)}</div>
   <div class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
   <h1>Where are you going?</h1>
@@ -1449,8 +1449,8 @@ const A={
   n:e=>{const s=T().stops[+e.i];if(+e.v>0&&N()-placed()<=0){toast('No nights left. Take one from another stop, or change your dates.',false);return}snap();if(s.n+ +e.v<1){T().stops.splice(+e.i,1);save();render();toast('Removed '+s.name)}else{s.n+= +e.v;save();render()}},
   addcity:e=>{closeSheet();if(MAPFS)MFI=T().stops.length;addCity(e.v)},
   pin:e=>{const st=timeline().filter(x=>x.name===e.v||(findCity(x.name)||{}).n===e.v);if(!st.length)return;
-    if(st.length===1){swipeAt=0;A.openstop({i:st[0].i});return}
-    openSheet(`<h2>${esc(e.v)}</h2><p class="small mute" style="margin:4px 0 16px">You stay here ${st.length} times. Which one?</p><div style="display:flex;flex-direction:column;gap:8px">${st.map(x=>`<button class="btn ghost press" data-act="openstop" data-i="${x.i}">Stop ${x.i+1} · ${rng(x.a,x.b)}</button>`).join('')}<button class="link" data-act="addcity" data-v="${esc(e.v)}" style="margin-top:6px">Add ${esc(e.v)} again as the next stop</button></div>`)},
+    const plan=S.screen==='stops';if(st.length===1){if(plan){removeStop(st[0].i);return}swipeAt=0;A.openstop({i:st[0].i});return}
+    openSheet(`<h2>${esc(e.v)}</h2><p class="small mute" style="margin:4px 0 16px">You stay here ${st.length} times. ${plan?'Which one should go?':'Which one?'}</p><div style="display:flex;flex-direction:column;gap:8px">${st.map(x=>`<button class="btn ghost press" data-act="${plan?'pinrm':'openstop'}" data-i="${x.i}"${plan?' style="color:#FF8A8A"':''}>${plan?'Remove stop':'Stop'} ${x.i+1} · ${rng(x.a,x.b)}</button>`).join('')}<button class="link" data-act="addcity" data-v="${esc(e.v)}" style="margin-top:6px">Add ${esc(e.v)} again as the next stop</button></div>`)},
   edit:e=>{const i=+e.i,s=T().stops[i],c=findCity(s.name);
     const near=c?C.filter(x=>x!==c&&x.c===c.c&&hav(x,c)<350).sort((a,b)=>hav(a,c)-hav(b,c)).slice(0,5):[];
     openSheet(`<h2>Change ${esc(s.name)}</h2><p class="small mute" style="margin:4px 0 16px">Keeps the ${pl(s.n,'night')} and the dates.</p>
@@ -1467,9 +1467,10 @@ const A={
   keeporder:()=>{S.keepOrder=T().stops.map(s=>s.name).join('>');save();render()},
   move:e=>{const t=T(),i=+e.i,j=i+ +e.v;if(j<0||j>=t.stops.length)return;snap();const [x]=t.stops.splice(i,1);t.stops.splice(j,0,x);closeSheet();save();render();toast('Moved '+x.name)},
   zoomout:()=>{zoom=null;render()},
-  mfpin:e=>{const st=timeline(),z=st[+e.i],cur=st[MFI];if(z&&cur&&cur.name===z.name){MAPFS=false;swipeAt=0;A.openstop({i:MFI});return}mfFocus(+e.i,true)},
+  mfpin:e=>{const st=timeline(),z=st[+e.i],cur=st[MFI];if(z&&cur&&cur.name===z.name){A.mfrm({i:MFI});return}mfFocus(+e.i,true)},
   mfagain:e=>{MFI=T().stops.length;addCity(e.v)},
   mfmove:e=>{const i=+e.i,j=i+ +e.v;if(j<0||j>=T().stops.length)return;MFI=j;A.move({i:e.i,v:e.v})},
+  pinrm:e=>{closeSheet();removeStop(+e.i)},
   mfrm:e=>{const i=+e.i;MFI=Math.max(0,Math.min(i,T().stops.length-2));removeStop(i)},
   mfstep:e=>mfFocus(MFI+(+e.v),true),
   mfopen:e=>{if(+e.i!==MFI){mfFocus(+e.i,true);return}MAPFS=false;A.openstop({i:e.i})},
