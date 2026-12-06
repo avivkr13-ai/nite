@@ -254,6 +254,7 @@ button:hover .waysbtn,button:active .waysbtn{background:rgba(77,163,255,.2)}
 .logo{display:block;width:auto;color:#EEF2FF}
 #tabs .brand .logo{height:30px}
 .logo.hero{height:48px}.start-c>.btn{align-self:stretch}.start-c>p{max-width:34ch}
+.fig.gl>svg{pointer-events:none;transform-origin:0 0}.fig.gl>svg [data-act]{pointer-events:auto}.glmap{z-index:0}.glmap canvas{outline:none}.glcred{position:absolute;left:6px;bottom:4px;z-index:3;font-size:9px;line-height:1;color:rgba(238,242,255,.45);text-decoration:none;pointer-events:auto}#mapfs .glcred{bottom:auto;top:calc(max(260px,100% - 220px) - 14px)}
 </style>
 </head>
 <body>
@@ -513,11 +514,836 @@ Sydney|AU|-33.87|151.21|סידני
 Melbourne|AU|-37.81|144.96|
 Cairns|AU|-16.92|145.77|
 Queenstown|NZ|-45.03|168.66|
-Auckland|NZ|-36.85|174.76|`.split('\n').map(l=>{const [n,c,la,lo,al]=l.split('|');return {n,c,la:+la,lo:+lo,al:(al||'').split(',').filter(Boolean).map(s=>s.trim().toLowerCase())}});
+Auckland|NZ|-36.85|174.76|
+Andorra la Vella|AD|42.51|1.52|
+Canillo|AD|42.57|1.60|
+Encamp|AD|42.53|1.58|
+Ordino|AD|42.56|1.53|
+Kabul|AF|34.53|69.17|
+Herat|AF|34.35|62.20|
+Bamyan|AF|34.82|67.83|
+Kandahar|AF|31.61|65.71|
+Tirana|AL|41.33|19.82|
+Shkodër|AL|42.07|19.51|
+Berat|AL|40.71|19.95|
+Gjirokastër|AL|40.08|20.14|
+Sarandë|AL|39.88|20.00|
+Ksamil|AL|39.77|20.00|
+Himarë|AL|40.10|19.75|
+Vlorë|AL|40.47|19.48|
+Durrës|AL|41.32|19.45|
+Korçë|AL|40.62|20.78|
+Përmet|AL|40.23|20.35|
+Yerevan|AM|40.18|44.51|
+Dilijan|AM|40.74|44.85|
+Gyumri|AM|40.79|43.84|
+Sevan|AM|40.55|44.94|
+Goris|AM|39.51|46.34|
+Jermuk|AM|39.84|45.67|
+Vagharshapat|AM|40.17|44.30|
+Luanda|AO|-8.84|13.23|
+Benguela|AO|-12.58|13.40|
+Lubango|AO|-14.92|13.49|
+Namibe|AO|-15.20|12.15|
+Huambo|AO|-12.78|15.74|
+Baku|AZ|40.38|49.89|
+Sheki|AZ|41.19|47.17|
+Quba|AZ|41.36|48.51|
+Lankaran|AZ|38.75|48.85|
+Ganja|AZ|40.68|46.36|
+Shamakhi|AZ|40.63|48.64|
+Sarajevo|BA|43.85|18.36|
+Mostar|BA|43.34|17.81|
+Banja Luka|BA|44.78|17.19|
+Trebinje|BA|42.71|18.34|
+Jajce|BA|44.34|17.27|
+Konjic|BA|43.65|17.96|
+Bihać|BA|44.82|15.87|
+Bridgetown|BB|13.11|-59.62|
+Holetown|BB|13.19|-59.64|
+Oistins|BB|13.07|-59.55|
+Speightstown|BB|13.25|-59.64|
+Bathsheba|BB|13.21|-59.53|
+Dhaka|BD|23.71|90.41|
+Chittagong|BD|22.34|91.83|
+Sylhet|BD|24.90|91.87|
+Khulna|BD|22.81|89.56|
+Rajshahi|BD|24.37|88.60|
+Brussels|BE|50.85|4.35|
+Leuven|BE|50.88|4.70|
+Dinant|BE|50.26|4.91|
+Mechelen|BE|51.03|4.48|
+Namur|BE|50.47|4.87|
+Ouagadougou|BF|12.37|-1.53|
+Bobo-Dioulasso|BF|11.18|-4.30|
+Banfora|BF|10.63|-4.77|
+Sofia|BG|42.70|23.32|
+Plovdiv|BG|42.15|24.75|
+Varna|BG|43.22|27.92|
+Burgas|BG|42.51|27.47|
+Nesebar|BG|42.66|27.74|
+Sozopol|BG|42.42|27.70|
+Bansko|BG|41.84|23.49|
+Rila|BG|42.13|23.13|
+Koprivshtitsa|BG|42.63|24.35|
+Manama|BH|26.23|50.59|
+Muharraq|BH|26.26|50.61|al muharraq
+Bujumbura|BI|-3.38|29.36|
+Gitega|BI|-3.43|29.93|
+Cotonou|BJ|6.37|2.42|
+Porto-Novo|BJ|6.50|2.60|
+Ouidah|BJ|6.36|2.08|
+Abomey|BJ|7.18|1.99|
+Grand-Popo|BJ|6.28|1.82|
+Bandar Seri Begawan|BN|4.89|114.94|
+Kuala Belait|BN|4.58|114.23|
+Bangar|BN|4.71|115.07|
+Nassau|BS|25.06|-77.34|
+Freeport|BS|26.53|-78.70|
+Marsh Harbour|BS|26.54|-77.06|
+George Town|BS|23.52|-75.79|
+Thimphu|BT|27.47|89.64|
+Paro|BT|27.43|89.41|
+Punakha|BT|27.59|89.88|
+Wangdue Phodrang|BT|27.49|89.90|
+Phuntsholing|BT|26.85|89.39|
+Gaborone|BW|-24.66|25.91|
+Maun|BW|-19.98|23.42|
+Kasane|BW|-17.80|25.16|
+Francistown|BW|-21.17|27.51|
+Ghanzi|BW|-21.70|21.65|
+Minsk|BY|53.90|27.57|
+Brest|BY|52.10|23.69|
+Vitebsk|BY|55.19|30.20|
+Toronto|CA|43.70|-79.42|
+Montreal|CA|45.51|-73.59|
+Vancouver|CA|49.25|-123.12|
+Quebec|CA|46.81|-71.22|
+Ottawa|CA|45.41|-75.70|
+Calgary|CA|51.05|-114.08|
+Banff|CA|51.18|-115.57|
+Jasper|CA|52.88|-118.08|
+Whistler|CA|50.12|-122.95|
+Victoria|CA|48.44|-123.35|
+Halifax|CA|44.65|-63.57|
+Niagara Falls|CA|43.10|-79.07|
+Tofino|CA|49.15|-125.91|
+Kinshasa|CD|-4.33|15.31|
+Goma|CD|-1.67|29.23|
+Lubumbashi|CD|-11.66|27.48|
+Bukavu|CD|-2.49|28.84|
+Bangui|CF|4.36|18.55|
+Brazzaville|CG|-4.27|15.28|
+Pointe-Noire|CG|-4.78|11.86|
+Abidjan|CI|5.35|-4.00|
+Yamoussoukro|CI|6.82|-5.28|
+Grand-Bassam|CI|5.21|-3.74|
+San-Pédro|CI|4.75|-6.64|
+Man|CI|7.41|-7.55|
+Yaoundé|CM|3.87|11.52|
+Douala|CM|4.05|9.70|
+Kribi|CM|2.94|9.91|
+Limbe|CM|4.02|9.21|
+Buea|CM|4.15|9.24|
+Bamenda|CM|5.96|10.15|
+Praia|CV|14.93|-23.51|
+Mindelo|CV|16.89|-24.98|
+Santa Maria|CV|16.60|-22.91|
+Sal Rei|CV|16.18|-22.92|
+Espargos|CV|16.75|-22.95|
+Ponta do Sol|CV|17.20|-25.09|
+Nicosia|CY|35.17|33.36|
+Limassol|CY|34.68|33.04|
+Paphos|CY|34.78|32.42|
+Larnaca|CY|34.92|33.62|
+Ayia Napa|CY|34.98|34.00|
+Protaras|CY|35.01|34.06|
+Polis|CY|35.03|32.42|
+Djibouti|DJ|11.59|43.15|
+Obock|DJ|11.97|43.29|
+Copenhagen|DK|55.68|12.57|
+Odense|DK|55.40|10.39|
+Aalborg|DK|57.05|9.92|
+Skagen|DK|57.72|10.58|
+Roskilde|DK|55.64|12.08|
+Helsingør|DK|56.04|12.61|
+Ribe|DK|55.33|8.77|
+Billund|DK|55.73|9.11|
+Roseau|DM|15.30|-61.39|
+Portsmouth|DM|15.58|-61.47|
+Santo Domingo|DO|18.47|-69.89|
+Punta Cana|DO|18.58|-68.40|
+Puerto Plata|DO|19.79|-70.69|
+Las Terrenas|DO|19.31|-69.54|
+Samaná|DO|19.21|-69.34|
+La Romana|DO|18.43|-68.97|
+Cabarete|DO|19.75|-70.41|
+Jarabacoa|DO|19.12|-70.64|
+Algiers|DZ|36.73|3.09|
+Oran|DZ|35.70|-0.64|
+Constantine|DZ|36.37|6.62|
+Tlemcen|DZ|34.88|-1.31|
+Ghardaïa|DZ|32.49|3.67|
+Tamanrasset|DZ|22.79|5.52|
+Annaba|DZ|36.90|7.77|
+Béjaïa|DZ|36.76|5.08|
+Tallinn|EE|59.44|24.75|
+Tartu|EE|58.38|26.73|
+Pärnu|EE|58.39|24.50|
+Haapsalu|EE|58.94|23.54|
+Kuressaare|EE|58.25|22.50|
+Narva|EE|59.38|28.19|
+Viljandi|EE|58.36|25.59|
+Asmara|ER|15.34|38.93|
+Massawa|ER|15.61|39.48|
+Keren|ER|15.78|38.45|
+Addis Ababa|ET|9.03|38.75|
+Lalibela|ET|12.03|39.05|
+Gondar|ET|12.60|37.47|
+Bahir Dar|ET|11.59|37.39|
+Mekele|ET|13.50|39.48|
+Harar|ET|9.31|42.12|
+Arba Minch|ET|6.03|37.55|
+Helsinki|FI|60.17|24.93|
+Turku|FI|60.45|22.27|
+Tampere|FI|61.50|23.79|
+Rovaniemi|FI|66.50|25.72|
+Porvoo|FI|60.39|25.66|
+Oulu|FI|65.01|25.47|
+Savonlinna|FI|61.87|28.88|
+Inari|FI|68.91|27.03|
+Suva|FJ|-18.14|178.44|
+Nadi|FJ|-17.80|177.42|
+Lautoka|FJ|-17.62|177.45|
+Levuka|FJ|-18.07|179.32|
+Kolonia|FM|6.96|158.21|
+Weno|FM|7.45|151.84|
+Libreville|GA|0.39|9.45|
+Port-Gentil|GA|-0.72|8.78|
+Lambaréné|GA|-0.70|10.24|
+Gouyave|GD|12.16|-61.73|
+Grenville|GD|12.12|-61.62|
+Accra|GH|5.56|-0.20|
+Kumasi|GH|6.69|-1.62|
+Cape Coast|GH|5.11|-1.25|
+Elmina|GH|5.08|-1.35|
+Tamale|GH|9.40|-0.84|
+Ho|GH|6.60|0.47|
+Banjul|GM|13.45|-16.58|
+Serekunda|GM|13.44|-16.68|
+Bakau|GM|13.48|-16.68|
+Brikama|GM|13.27|-16.65|
+Conakry|GN|9.54|-13.68|
+Kindia|GN|10.06|-12.87|
+Labé|GN|11.32|-12.28|
+Kankan|GN|10.38|-9.31|
+Malabo|GQ|3.76|8.78|
+Bata|GQ|1.86|9.77|
+Bissau|GW|11.86|-15.60|
+Bubaque|GW|11.28|-15.83|
+Cacheu|GW|12.27|-16.16|
+Georgetown|GY|6.80|-58.16|
+Linden|GY|6.01|-58.31|
+Port-au-Prince|HT|18.54|-72.34|
+Jacmel|HT|18.23|-72.53|
+Les Cayes|HT|18.19|-73.75|
+Dublin|IE|53.33|-6.25|
+Cork|IE|51.90|-8.47|
+Dingle|IE|52.14|-10.27|
+Kilkenny|IE|52.65|-7.25|
+Westport|IE|53.80|-9.52|
+Kinsale|IE|51.71|-8.53|
+Baghdad|IQ|33.34|44.40|
+Erbil|IQ|36.18|44.01|
+Sulaymaniyah|IQ|35.56|45.43|as sulaymaniyah
+Najaf|IQ|32.03|44.35|
+Karbala|IQ|32.62|44.02|
+Tehran|IR|35.69|51.42|
+Isfahan|IR|32.65|51.67|
+Shiraz|IR|29.61|52.53|
+Yazd|IR|31.90|54.37|
+Tabriz|IR|38.08|46.29|
+Mashhad|IR|36.32|59.57|
+Kerman|IR|30.28|57.08|
+Qeshm|IR|26.95|56.27|
+Kingston|JM|18.00|-76.79|
+Montego Bay|JM|18.47|-77.92|
+Negril|JM|18.27|-78.35|
+Ocho Rios|JM|18.41|-77.10|
+Port Antonio|JM|18.18|-76.45|
+Nairobi|KE|-1.28|36.82|
+Mombasa|KE|-4.05|39.66|
+Malindi|KE|-3.22|40.12|
+Lamu|KE|-2.27|40.90|
+Naivasha|KE|-0.71|36.43|
+Nakuru|KE|-0.31|36.07|
+Kisumu|KE|-0.10|34.76|
+Nanyuki|KE|0.01|37.07|
+Bishkek|KG|42.87|74.59|
+Karakol|KG|42.49|78.39|
+Osh|KG|40.53|72.80|
+Cholpon-Ata|KG|42.65|77.08|
+Naryn|KG|41.43|75.99|
+Jalal-Abad|KG|40.93|73.00|
+Tarawa|KI|1.33|172.98|
+Betio|KI|1.36|172.92|betio village
+Moroni|KM|-11.70|43.26|
+Fomboni|KM|-12.29|43.74|
+Basseterre|KN|17.30|-62.73|
+Charlestown|KN|17.13|-62.62|
+Pyongyang|KP|39.03|125.75|
+Kaesong|KP|37.97|126.55|
+Wonsan|KP|39.15|127.44|
+Kuwait City|KW|29.37|47.98|
+Almaty|KZ|43.26|76.93|
+Shymkent|KZ|42.30|69.60|
+Aktau|KZ|43.65|51.17|
+Ust-Kamenogorsk|KZ|49.97|82.61|
+Beirut|LB|33.89|35.50|
+Tripoli|LB|34.43|35.84|
+Baalbek|LB|34.01|36.22|
+Batroun|LB|34.26|35.66|
+Tyre|LB|33.27|35.19|
+Sidon|LB|33.56|35.37|
+Jounieh|LB|33.98|35.62|
+Castries|LC|14.00|-61.01|
+Soufrière|LC|13.86|-61.06|
+Gros Islet|LC|14.07|-60.95|
+Vieux Fort|LC|13.72|-60.95|
+Vaduz|LI|47.14|9.52|
+Schaan|LI|47.16|9.51|
+Triesenberg|LI|47.12|9.54|
+Monrovia|LR|6.30|-10.80|
+Robertsport|LR|6.75|-11.37|
+Buchanan|LR|5.88|-10.05|
+Maseru|LS|-29.32|27.48|
+Vilnius|LT|54.69|25.28|
+Kaunas|LT|54.90|23.91|
+Klaipėda|LT|55.71|21.14|
+Trakai|LT|54.64|24.93|
+Nida|LT|55.31|21.00|
+Palanga|LT|55.92|21.07|
+Šiauliai|LT|55.93|23.32|
+Luxembourg|LU|49.61|6.13|
+Vianden|LU|49.94|6.21|
+Echternach|LU|49.81|6.42|
+Clervaux|LU|50.05|6.03|
+Riga|LV|56.95|24.11|
+Jūrmala|LV|56.97|23.77|
+Sigulda|LV|57.15|24.86|
+Cēsis|LV|57.31|25.27|
+Liepāja|LV|56.51|21.01|
+Kuldīga|LV|56.97|21.96|
+Daugavpils|LV|55.88|26.53|
+Tripoli, Libya|LY|32.89|13.19|tripoli
+Benghazi|LY|32.12|20.07|
+Misratah|LY|32.38|15.09|
+Monaco|MC|43.73|7.42|
+Monte-Carlo|MC|43.74|7.43|
+Chişinău|MD|47.01|28.86|
+Bălţi|MD|47.76|27.93|
+Orhei|MD|47.38|28.82|
+Soroca|MD|48.16|28.29|
+Tiraspol|MD|46.84|29.63|
+Cricova|MD|47.14|28.86|
+Podgorica|ME|42.44|19.26|
+Kotor|ME|42.42|18.77|
+Budva|ME|42.29|18.84|
+Herceg Novi|ME|42.45|18.54|
+Tivat|ME|42.44|18.69|
+Ulcinj|ME|41.93|19.22|
+Bar|ME|42.09|19.10|
+Žabljak|ME|43.15|19.12|
+Cetinje|ME|42.39|18.91|
+Kolašin|ME|42.82|19.52|
+Petrovac na Moru|ME|42.21|18.94|
+Antananarivo|MG|-18.91|47.54|
+Toliara|MG|-23.35|43.67|
+Morondava|MG|-20.29|44.32|
+Antsirabe|MG|-19.87|47.03|
+Fianarantsoa|MG|-21.45|47.09|
+Toamasina|MG|-18.15|49.40|
+Majuro|MH|7.09|171.38|
+Skopje|MK|42.00|21.43|
+Ohrid|MK|41.12|20.80|
+Bitola|MK|41.03|21.34|
+Struga|MK|41.18|20.68|
+Kruševo|MK|41.37|21.25|
+Kratovo|MK|42.08|22.18|
+Tetovo|MK|42.01|20.97|
+Bamako|ML|12.65|-8.00|
+Ségou|ML|13.43|-6.22|
+Mopti|ML|14.48|-4.18|
+Djenné|ML|13.91|-4.55|
+Timbuktu|ML|16.77|-3.01|
+Yangon|MM|16.80|96.16|
+Mandalay|MM|21.98|96.08|
+Nyaungshwe|MM|20.66|96.93|
+Hpa-An|MM|16.89|97.64|
+Mawlamyine|MM|16.49|97.63|
+Kharkhorin|MN|47.19|102.81|
+Khovd|MN|48.01|91.64|
+Ölgii|MN|48.97|89.96|
+Nouakchott|MR|18.09|-15.98|
+Nouadhibou|MR|20.94|-17.04|
+Atar|MR|20.52|-13.05|
+Chinguetti|MR|20.46|-12.36|
+Valletta|MT|35.90|14.52|
+Sliema|MT|35.91|14.50|
+Mellieħa|MT|35.96|14.36|
+Victoria (Gozo)|MT|36.04|14.24|victoria
+Marsaxlokk|MT|35.84|14.54|
+Port Louis|MU|-20.16|57.50|
+Grand Baie|MU|-20.02|57.58|
+Flic en Flac|MU|-20.27|57.36|
+Mahébourg|MU|-20.41|57.70|
+Curepipe|MU|-20.32|57.53|
+Malé|MV|4.17|73.51|
+Maafushi|MV|3.94|73.49|
+Hulhumalé|MV|4.21|73.54|
+Lilongwe|MW|-13.97|33.79|
+Blantyre|MW|-15.79|35.01|
+Zomba|MW|-15.39|35.32|
+Mzuzu|MW|-11.47|34.02|
+Nkhata Bay|MW|-11.61|34.29|
+Monkey Bay|MW|-14.08|34.92|
+Maputo|MZ|-25.97|32.58|
+Inhambane|MZ|-23.86|35.38|
+Pemba|MZ|-12.97|40.52|
+Ilha de Moçambique|MZ|-15.03|40.74|
+Beira|MZ|-19.84|34.84|
+Windhoek|NA|-22.56|17.08|
+Swakopmund|NA|-22.68|14.53|
+Walvis Bay|NA|-22.96|14.51|
+Lüderitz|NA|-26.65|15.15|
+Outjo|NA|-20.12|16.15|
+Tsumeb|NA|-19.23|17.72|
+Katima Mulilo|NA|-17.50|24.27|
+Niamey|NE|13.51|2.11|
+Agadez|NE|16.97|7.99|
+Zinder|NE|13.81|8.99|
+Lagos, Nigeria|NG|6.45|3.40|lagos
+Abuja|NG|9.06|7.50|
+Calabar|NG|4.96|8.33|
+Ibadan|NG|7.38|3.91|
+Kano|NG|12.00|8.52|
+Port Harcourt|NG|4.78|7.01|
+Enugu|NG|6.44|7.50|
+Oslo|NO|59.91|10.75|
+Bergen|NO|60.39|5.32|
+Tromsø|NO|69.65|18.95|
+Stavanger|NO|58.97|5.73|
+Ålesund|NO|62.47|6.16|
+Trondheim|NO|63.43|10.39|
+Svolvær|NO|68.23|14.57|
+Kristiansand|NO|58.15|8.00|
+Muscat|OM|23.58|58.41|
+Nizwa|OM|22.93|57.53|
+Salalah|OM|17.02|54.09|
+Sur|OM|22.57|59.53|
+Khasab|OM|26.18|56.25|
+Sohar|OM|24.35|56.71|
+Port Moresby|PG|-9.48|147.15|
+Lae|PG|-6.72|147.00|
+Mount Hagen|PG|-5.86|144.23|
+Madang|PG|-5.22|145.79|
+Kokopo|PG|-4.34|152.27|
+Alotau|PG|-10.31|150.46|
+Islamabad|PK|33.72|73.04|
+Lahore|PK|31.56|74.35|
+Karachi|PK|24.86|67.01|
+Peshawar|PK|34.01|71.58|
+Gilgit|PK|35.92|74.31|
+Skardu|PK|35.30|75.63|
+Murree|PK|33.91|73.39|
+Multan|PK|30.20|71.48|
+Warsaw|PL|52.23|21.01|
+Kraków|PL|50.06|19.94|
+Gdańsk|PL|54.35|18.65|
+Wrocław|PL|51.10|17.03|
+Poznań|PL|52.41|16.93|
+Zakopane|PL|49.30|19.95|
+Toruń|PL|53.01|18.60|
+Łódź|PL|51.77|19.47|
+Lublin|PL|51.25|22.57|
+Sopot|PL|54.44|18.56|
+Malbork|PL|54.04|19.03|
+San Juan|PR|18.47|-66.11|
+Rincón|PR|18.34|-67.25|
+Ponce|PR|18.01|-66.62|
+Fajardo|PR|18.33|-65.65|
+Isabela|PR|18.50|-67.02|
+Culebra|PR|18.30|-65.30|
+Vieques|PR|18.43|-65.83|
+Luquillo|PR|18.37|-65.72|
+Koror|PW|7.34|134.47|
+Asunción|PY|-25.29|-57.65|
+Encarnación|PY|-27.33|-55.87|
+Ciudad del Este|PY|-25.51|-54.61|
+San Bernardino|PY|-25.31|-57.30|
+Concepción|PY|-23.40|-57.43|
+Doha|QA|25.29|51.53|
+Al Wakrah|QA|25.17|51.60|
+Bucharest|RO|44.43|26.11|
+Brașov|RO|45.65|25.61|
+Sibiu|RO|45.80|24.15|
+Cluj-Napoca|RO|46.77|23.60|
+Sighișoara|RO|46.22|24.79|
+Timișoara|RO|45.75|21.23|
+Constanța|RO|44.18|28.63|
+Iași|RO|47.17|27.60|
+Sinaia|RO|45.35|25.55|
+Bran|RO|45.52|25.35|
+Sighetu Marmației|RO|47.93|23.89|
+Oradea|RO|47.05|21.92|
+Belgrade|RS|44.80|20.46|
+Novi Sad|RS|45.25|19.84|
+Niš|RS|43.33|21.90|
+Subotica|RS|46.10|19.67|
+Zlatibor|RS|43.73|19.70|
+Užice|RS|43.86|19.85|
+Sremski Karlovci|RS|45.20|19.93|
+Moscow|RU|55.75|37.62|
+Saint Petersburg|RU|59.94|30.31|
+Kazan|RU|55.79|49.12|
+Sochi|RU|43.60|39.73|
+Irkutsk|RU|52.30|104.30|
+Listvyanka|RU|51.85|104.87|
+Yekaterinburg|RU|56.85|60.61|
+Vladivostok|RU|43.11|131.87|
+Murmansk|RU|68.98|33.09|
+Kaliningrad|RU|54.71|20.51|
+Novosibirsk|RU|55.04|82.94|
+Kigali|RW|-1.95|30.06|
+Musanze|RW|-1.50|29.64|
+Gisenyi|RW|-1.70|29.26|
+Kibuye|RW|-2.06|29.35|
+Riyadh|SA|24.69|46.72|
+Jeddah|SA|21.49|39.19|
+Mecca|SA|21.43|39.83|
+Medina|SA|24.47|39.61|
+Abha|SA|18.22|42.51|
+Dammam|SA|26.43|50.10|
+Honiara|SB|-9.43|159.95|
+Gizo|SB|-8.10|156.84|
+Auki|SB|-8.77|160.70|
+Victoria (Mahé)|SC|-4.62|55.45|victoria
+Beau Vallon|SC|-4.62|55.43|
+Anse Royale|SC|-4.73|55.52|
+Khartoum|SD|15.55|32.53|
+Omdurman|SD|15.64|32.48|
+Port Sudan|SD|19.62|37.22|
+Stockholm|SE|59.33|18.07|
+Malmö|SE|55.61|13.00|
+Uppsala|SE|59.86|17.64|
+Kiruna|SE|67.86|20.23|
+Visby|SE|57.64|18.30|
+Lund|SE|55.71|13.19|
+Åre|SE|63.40|13.08|
+Luleå|SE|65.58|22.16|
+Ljubljana|SI|46.05|14.51|
+Bled|SI|46.37|14.11|
+Piran|SI|45.53|13.57|
+Kranjska Gora|SI|46.46|13.78|
+Bovec|SI|46.34|13.55|
+Maribor|SI|46.55|15.65|
+Postojna|SI|45.77|14.21|
+Koper|SI|45.55|13.73|
+Kobarid|SI|46.25|13.58|
+Bratislava|SK|48.15|17.11|
+Košice|SK|48.71|21.26|
+Banská Štiavnica|SK|48.45|18.91|
+Poprad|SK|49.06|20.30|
+Žilina|SK|49.22|18.74|
+Bardejov|SK|49.29|21.27|
+Levoča|SK|49.02|20.59|
+Freetown|SL|8.49|-13.24|
+Bo|SL|7.96|-11.74|
+Makeni|SL|8.89|-12.04|
+Kenema|SL|7.88|-11.19|
+San Marino|SM|43.94|12.45|
+Serravalle|SM|43.97|12.48|
+Borgo Maggiore|SM|43.94|12.45|
+Dakar|SN|14.69|-17.44|
+Saint-Louis|SN|16.02|-16.49|
+Ziguinchor|SN|12.57|-16.27|
+Touba|SN|14.85|-15.88|
+Mogadishu|SO|2.04|45.34|
+Berbera|SO|10.44|45.01|
+Kismayo|SO|-0.36|42.55|
+Paramaribo|SR|5.87|-55.17|
+Nieuw-Nickerie|SR|5.93|-56.97|
+Brokopondo|SR|5.06|-54.98|
+Juba|SS|4.85|31.58|
+Wau|SS|7.70|27.99|
+Malakal|SS|9.53|31.66|
+São Tomé|ST|0.34|6.73|
+Santo António|ST|1.64|7.42|
+Damascus|SY|33.51|36.29|
+Aleppo|SY|36.20|37.16|
+Homs|SY|34.73|36.72|
+Latakia|SY|35.53|35.79|
+Mbabane|SZ|-26.32|31.13|
+Manzini|SZ|-26.50|31.38|
+Lobamba|SZ|-26.47|31.20|
+Piggs Peak|SZ|-25.96|31.25|
+N'Djamena|TD|12.11|15.04|
+Abéché|TD|13.83|20.83|
+Moundou|TD|8.57|16.08|
+Lomé|TG|6.13|1.22|
+Kpalimé|TG|6.90|0.63|
+Atakpamé|TG|7.53|1.13|
+Kara|TG|9.55|1.19|
+Aného|TG|6.23|1.59|
+Dushanbe|TJ|38.54|68.78|
+Khujand|TJ|40.28|69.62|
+Panjakent|TJ|39.49|67.61|
+Murghob|TJ|38.17|73.97|
+Istaravshan|TJ|39.91|69.00|
+Dili|TL|-8.56|125.57|
+Ashgabat|TM|37.95|58.38|
+Mary|TM|37.59|61.83|
+Türkmenabat|TM|39.07|63.58|
+Daşoguz|TM|41.84|59.97|
+Balkanabat|TM|39.51|54.37|
+Tunis|TN|36.82|10.17|
+Sidi Bou Said|TN|36.87|10.34|
+Carthage|TN|36.86|10.33|
+Sousse|TN|35.83|10.64|
+Hammamet|TN|36.40|10.62|
+Tozeur|TN|33.92|8.13|
+Kairouan|TN|35.68|10.10|
+Monastir|TN|35.78|10.83|
+Mahdia|TN|35.51|11.06|
+El Jem|TN|35.30|10.72|
+Douz|TN|33.47|9.02|
+Tataouine|TN|32.93|10.45|
+Neiafu|TO|-18.65|-173.98|
+Pangai|TO|-19.82|-174.35|
+Port of Spain|TT|10.67|-61.52|
+Scarborough|TT|11.18|-60.73|
+San Fernando|TT|10.28|-61.47|
+Funafuti|TV|-8.52|179.19|
+Dar es Salaam|TZ|-6.82|39.27|
+Zanzibar|TZ|-6.16|39.20|
+Arusha|TZ|-3.37|36.68|
+Moshi|TZ|-3.35|37.33|
+Nungwi|TZ|-5.73|39.30|
+Mto wa Mbu|TZ|-3.35|35.85|
+Mwanza|TZ|-2.52|32.90|
+Kyiv|UA|50.45|30.52|
+Lviv|UA|49.84|24.02|
+Kharkiv|UA|49.98|36.25|
+Chernivtsi|UA|48.29|25.94|
+Kamianets-Podilskyi|UA|48.68|26.59|
+Dnipro|UA|48.46|35.04|
+Yaremche|UA|48.45|24.55|
+Kampala|UG|0.32|32.58|
+Entebbe|UG|0.06|32.48|
+Jinja|UG|0.44|33.20|
+Fort Portal|UG|0.66|30.27|
+Kabale|UG|-1.25|29.99|
+Kasese|UG|0.18|30.08|
+Kisoro|UG|-1.28|29.68|
+Gulu|UG|2.77|32.30|
+Mbarara|UG|-0.60|30.65|
+Montevideo|UY|-34.90|-56.19|
+Punta del Este|UY|-34.95|-54.93|
+Colonia del Sacramento|UY|-34.46|-57.84|
+La Paloma|UY|-34.66|-54.16|
+Salto|UY|-31.38|-57.97|
+Piriápolis|UY|-34.86|-55.27|
+Tashkent|UZ|41.27|69.22|
+Samarkand|UZ|39.65|66.96|
+Bukhara|UZ|39.77|64.43|
+Fergana|UZ|40.38|71.78|
+Nukus|UZ|42.45|59.61|
+Shahrisabz|UZ|39.06|66.83|
+Vatican City|VA|41.90|12.45|
+Kingstown|VC|13.15|-61.23|
+Caracas|VE|10.49|-66.88|
+Mérida, Venezuela|VE|8.59|-71.16|mérida
+Ciudad Bolívar|VE|8.13|-63.54|
+Puerto La Cruz|VE|10.21|-64.63|
+Porlamar|VE|10.96|-63.87|
+Coro|VE|11.40|-69.67|
+Santa Elena de Uairén|VE|4.60|-61.11|
+Port Vila|VU|-17.74|168.31|
+Luganville|VU|-15.52|167.16|
+Apia|WS|-13.83|-171.77|
+Sana'a|YE|15.36|44.21|
+Aden|YE|12.78|45.04|
+Mukalla|YE|14.54|49.12|
+Hadibu|YE|12.65|54.02|
+Cape Town|ZA|-33.93|18.42|
+Johannesburg|ZA|-26.20|28.04|
+Durban|ZA|-29.86|31.03|
+Stellenbosch|ZA|-33.94|18.87|
+Knysna|ZA|-34.04|23.05|
+Plettenberg Bay|ZA|-34.05|23.37|
+Hermanus|ZA|-34.42|19.23|
+Port Elizabeth|ZA|-33.96|25.61|
+Oudtshoorn|ZA|-33.60|22.20|
+Pretoria|ZA|-25.75|28.19|
+Mossel Bay|ZA|-34.18|22.15|
+Lusaka|ZM|-15.41|28.29|
+Livingstone|ZM|-17.84|25.85|
+Kitwe|ZM|-12.80|28.21|
+Ndola|ZM|-12.96|28.64|
+Siavonga|ZM|-16.54|28.71|
+Harare|ZW|-17.83|31.05|
+Victoria Falls|ZW|-17.93|25.83|
+Bulawayo|ZW|-20.15|28.58|
+Mutare|ZW|-18.97|32.67|
+Kariba|ZW|-16.52|28.80|
+Masvingo|ZW|-20.06|30.83|
+Hwange|ZW|-18.36|26.50|
+Kochkor|KG|42.21|75.75|
+Odesa|UA|46.48|30.73|odessa
+Soldeu|AD|42.58|1.67|
+Mazar-i-Sharif|AF|36.71|67.11|mazar e sharif
+St. John's|AG|17.12|-61.85|saint johns
+English Harbour|AG|17.00|-61.76|
+Jolly Harbour|AG|17.07|-61.89|
+Theth|AL|42.40|19.77|
+Dhërmi|AL|40.15|19.64|dhermi
+Valbonë|AL|42.45|19.89|valbona
+Tatev|AM|39.38|46.25|
+Gabala|AZ|40.98|47.85|qabala
+Počitelj|BA|43.13|17.73|pocitelj
+Cox's Bazar|BD|21.43|92.01|coxs bazar
+Srimangal|BD|24.31|91.73|sreemangal
+Bruges|BE|51.21|3.22|brugge
+Ghent|BE|51.05|3.72|gent
+Antwerp|BE|51.22|4.40|antwerpen
+Veliko Tarnovo|BG|43.08|25.63|veliko turnovo
+Bumthang|BT|27.55|90.75|jakar
+Grodno|BY|53.68|23.83|hrodna
+Gomel|BY|52.43|30.98|homel
+Assinie|CI|5.13|-3.28|assinie mafia
+Platres|CY|34.89|32.86|
+Tadjoura|DJ|11.79|42.88|
+Aarhus|DK|56.16|10.20|arhus
+Bayahibe|DO|18.37|-68.84|
+Aksum|ET|14.12|38.72|axum
+Levi|FI|67.80|24.81|
+Saariselkä|FI|68.42|27.41|saariselka
+Savusavu|FJ|-16.78|179.33|
+Sigatoka|FJ|-18.14|177.51|
+St. George's|GD|12.05|-61.75|saint georges
+Busua|GH|4.80|-1.94|
+Kololi|GM|13.45|-16.72|
+Cap-Haïtien|HT|19.76|-72.20|cap haitien
+Galway|IE|53.27|-9.05|
+Killarney|IE|52.06|-9.51|
+Limerick|IE|52.66|-8.63|
+Doolin|IE|53.02|-9.38|
+Basra|IQ|30.51|47.81|al basrah
+Duhok|IQ|36.87|42.99|dohuk
+Kashan|IR|33.98|51.44|
+Treasure Beach|JM|17.88|-77.76|
+Diani Beach|KE|-4.28|39.59|diani
+Watamu|KE|-3.35|40.02|
+Astana|KZ|51.17|71.45|nur sultan
+Turkistan|KZ|43.30|68.27|turkestan
+Byblos|LB|34.12|35.65|jbeil
+Rodney Bay|LC|14.08|-60.95|
+Malealea|LS|-29.83|27.60|
+Semonkong|LS|-29.85|28.05|
+Perast|ME|42.49|18.70|
+Nosy Be|MG|-13.33|48.27|hell ville
+Diego Suarez|MG|-12.28|49.29|antsiranana
+Andasibe|MG|-18.93|48.42|
+Bagan|MM|21.17|94.86|nyaung u
+Inle Lake|MM|20.66|96.93|nyaungshwe
+Kalaw|MM|20.63|96.56|
+Ngapali|MM|18.40|94.32|
+Ulaanbaatar|MN|47.92|106.92|ulan bator
+Terelj|MN|47.98|107.46|
+St. Julian's|MT|35.92|14.49|saint julians
+Mdina|MT|35.89|14.40|
+Birgu|MT|35.89|14.52|vittoriosa
+Bugibba|MT|35.95|14.42|
+Le Morne|MU|-20.45|57.32|
+Belle Mare|MU|-20.19|57.77|
+Thulusdhoo|MV|4.37|73.65|
+Dhigurah|MV|3.53|72.92|
+Ukulhas|MV|4.21|72.86|
+Fulidhoo|MV|3.68|73.42|
+Cape Maclear|MW|-14.02|34.84|
+Tofo|MZ|-23.85|35.55|
+Vilankulo|MZ|-22.00|35.31|vilanculos
+Ponta do Ouro|MZ|-26.84|32.89|
+Sesriem|NA|-24.49|15.80|sossusvlei
+Flåm|NO|60.86|7.11|flam
+Geiranger|NO|62.10|7.21|
+Reine|NO|67.93|13.09|lofoten
+Bahla|OM|22.96|57.30|
+Hunza|PK|36.32|74.65|karimabad
+Al Khor|QA|25.68|51.50|
+Lusail|QA|25.42|51.49|
+Kopaonik|RS|43.29|20.81|
+Suzdal|RU|56.42|40.45|
+Huye|RW|-2.60|29.74|butare
+AlUla|SA|26.61|37.92|al ula
+Taif|SA|21.27|40.42|
+Al Khobar|SA|26.22|50.20|khobar
+La Digue|SC|-4.36|55.84|
+Karima|SD|18.55|31.85|
+Gothenburg|SE|57.71|11.97|goteborg
+Abisko|SE|68.35|18.83|
+Jukkasjärvi|SE|67.85|20.59|ice hotel
+Bohinj|SI|46.28|13.88|
+Starý Smokovec|SK|49.14|20.22|high tatras
+Saly|SN|14.45|-17.00|
+Cap Skirring|SN|12.39|-16.75|
+Mbour|SN|14.42|-16.96|
+Hargeisa|SO|9.56|44.06|
+Palmyra|SY|34.55|38.27|tadmur
+Tartus|SY|34.89|35.89|
+Hama|SY|35.13|36.75|
+Ezulwini|SZ|-26.38|31.17|
+Khorog|TJ|37.49|71.55|
+Baucau|TL|-8.47|126.45|
+Atauro|TL|-8.27|125.58|
+Maubisse|TL|-8.84|125.60|
+Darvaza|TM|40.25|58.44|door to hell
+Djerba|TN|33.88|10.86|houmt souk
+Nuku'alofa|TO|-21.14|-175.20|nukualofa
+Crown Point|TT|11.15|-60.84|
+Castara|TT|11.28|-60.70|
+Stone Town|TZ|-6.16|39.19|zanzibar
+Paje|TZ|-6.27|39.53|
+Karatu|TZ|-3.34|35.67|ngorongoro
+Kendwa|TZ|-5.75|39.30|
+Uzhhorod|UA|48.62|22.29|uzhgorod
+Cabo Polonio|UY|-34.40|-53.78|
+Punta del Diablo|UY|-34.04|-53.54|
+José Ignacio|UY|-34.84|-54.63|jose ignacio
+Khiva|UZ|41.38|60.36|xiva
+Termez|UZ|37.22|67.28|
+Kokand|UZ|40.53|70.94|qoqon
+Margilan|UZ|40.47|71.72|margilon
+Bequia|VC|13.01|-61.24|port elizabeth
+Union Island|VC|12.60|-61.43|clifton
+Canaima|VE|6.24|-62.85|angel falls
+Los Roques|VE|11.86|-66.75|
+Choroní|VE|10.49|-67.61|choroni
+Salelologa|WS|-13.73|-172.21|savaii
+Lalomanu|WS|-14.07|-171.42|
+Seiyun|YE|15.94|48.79|
+Socotra|YE|12.65|54.02|hadibu
+Franschhoek|ZA|-33.91|19.12|
+Hoedspruit|ZA|-24.35|30.95|
+Hazyview|ZA|-25.04|31.13|kruger
+Graskop|ZA|-24.93|30.84|
+Jeffreys Bay|ZA|-34.05|24.91|
+Mfuwe|ZM|-13.08|31.80|south luangwa
+`.split('\n').map(l=>{const [n,c,la,lo,al]=l.split('|');return {n,c,la:+la,lo:+lo,al:(al||'').split(',').filter(Boolean).map(s=>s.trim().toLowerCase())}});
 const CNHE={SV:'אל סלבדור',GT:'גואטמלה',MX:'מקסיקו',US:'ארהב ארצות הברית',AE:'איחוד האמירויות',HN:'הונדורס',NI:'ניקרגואה',BZ:'בליז',CR:'קוסטה ריקה',PA:'פנמה',CO:'קולומביה',PE:'פרו',BO:'בוליביה',AR:'ארגנטינה',CL:'צ׳ילה',BR:'ברזיל',EC:'אקוודור',VN:'ויאטנם וייטנאם',TH:'תאילנד',LA:'לאוס',KH:'קמבודיה',JP:'יפן',KR:'קוריאה',IN:'הודו',NP:'נפאל',PH:'פיליפינים',ID:'אינדונזיה',CN:'סין',CU:'קובה',GR:'יוון',IT:'איטליה',ES:'ספרד',PT:'פורטוגל',TR:'טורקיה',GE:'גאורגיה',LK:'סרי לנקה',MY:'מלזיה',SG:'סינגפור',AU:'אוסטרליה',NZ:'ניו זילנד'};
 const SUG={SV:[['San Salvador',2],['El Tunco',3],['Santa Ana',2],['Suchitoto',2]],HN:[['Copán Ruinas',2],['Roatán',4],['Utila',3]],NI:[['León',3],['Granada',3],['Ometepe',3],['San Juan del Sur',4]],BZ:[['Caye Caulker',4],['San Ignacio',3]],GT:[['Antigua',4],['Lake Atitlán',4],['Flores',3]],CU:[['Havana',4],['Viñales',3],['Trinidad',3]],VN:[['Hanoi',3],['Ha Long Bay',2],['Hoi An',3],['Da Lat',2],['Ho Chi Minh City',3],['Phu Quoc',3]],TH:[['Bangkok',4],['Chiang Mai',4],['Pai',3],['Krabi',3],['Koh Lanta',3],['Koh Phangan',4]],LA:[['Luang Prabang',4],['Vang Vieng',3],['Vientiane',2]],KH:[['Siem Reap',3],['Phnom Penh',2],['Kampot',2],['Koh Rong',3]],PH:[['Manila',1],['El Nido',4],['Coron',3],['Siargao',4]],ID:[['Bali',7],['Nusa Penida',2],['Gili Islands',3]],JP:[['Tokyo',5],['Hakone',1],['Kyoto',4],['Osaka',3],['Hiroshima',2]],KR:[['Seoul',5],['Gyeongju',2],['Busan',3]],CN:[['Beijing',4],["Xi'an",2],['Chengdu',3],['Shanghai',3]],IN:[['Delhi',2],['Rishikesh',4],['Dharamshala',4],['Manali',4],['Goa',5]],NP:[['Kathmandu',3],['Pokhara',5]],LK:[['Colombo',1],['Kandy',2],['Ella',3]],PE:[['Lima',2],['Cusco',6],['Arequipa',3]],BO:[['La Paz',3],['Uyuni',3]],AR:[['Buenos Aires',5],['Bariloche',5],['El Calafate',3],['Ushuaia',3]],CL:[['Santiago',3],['San Pedro de Atacama',4]],CO:[['Bogotá',2],['Medellín',5],['Cartagena',4]],MX:[['Mexico City',5],['Oaxaca',4],['San Cristóbal',3],['Tulum',4],['Bacalar',3],['Isla Mujeres',3]],CR:[['La Fortuna',3],['Monteverde',2],['Santa Teresa',5]],IT:[['Rome',4],['Florence',3],['Venice',2]],GR:[['Athens',3],['Naxos',4],['Santorini',3]],ES:[['Barcelona',4],['Madrid',3],['Seville',3]],PT:[['Lisbon',4],['Porto',3]]};
 const EXTRA={TH:['Koh Tao','Phuket','Koh Phi Phi','Chiang Rai','Koh Samui'],VN:['Sapa','Ninh Binh','Mui Ne','Hue'],JP:['Nara','Kanazawa','Fukuoka'],KR:['Jeju'],LA:['Pakse'],KH:[],ID:['Lombok','Yogyakarta'],PH:['Cebu','Bohol','Boracay'],IN:['Agra','Jaipur','Udaipur','Varanasi','Kasol','Hampi'],PE:['Huacachina','Puno'],BO:['Sucre'],AR:['El Chaltén','Mendoza','Salta','Iguazú'],CL:['Puerto Natales','Pucón'],CO:['Salento','Santa Marta'],MX:['Playa del Carmen','Cancún'],CR:[]};
-const keyPoints=cs=>[...new Set(cs.flatMap(c=>[...(SUG[c]||[]).map(x=>x[0]),...(EXTRA[c]||[])]).concat(cs.filter(c=>!SUG[c]).flatMap(c=>C.filter(x=>x.c===c).slice(0,8).map(x=>x.n))))].map(findCity).filter(Boolean);
+const keyPoints=cs=>[...new Set(cs.flatMap(c=>[...(SUG[c]||[]).map(x=>x[0]),...(EXTRA[c]||[])]).concat(cs.filter(c=>!SUG[c]).flatMap(c=>C.filter(x=>x.c===c&&!x.x).slice(0,12).map(x=>x.n))))].map(findCity).filter(Boolean);
 const OVR={'Pattaya>Koh Samet':'Bus to Ban Phe pier, then ferry · about 2 h','Koh Samet>Koh Chang':'Minivan with both ferries · about 5 h','Trat>Koh Chang':'Ferry · about 45 min','Koh Chang>Koh Kood':'Speedboat · about 2 h','Koh Chang>Koh Mak':'Speedboat · about 1 h','Koh Mak>Koh Kood':'Speedboat · about 1 h','Koh Phi Phi>Phuket':'Ferry · about 2 h','Krabi>Phuket':'Bus · about 3 h','Koh Lanta>Krabi':'Minivan and ferry · about 2 h 30','Koh Lanta>Phuket':'Minivan and ferry · about 4 h','Koh Yao Noi>Phuket':'Boat · about 45 min','Koh Yao Noi>Krabi':'Boat · about 1 h','Bangkok>Koh Tao':'Overnight bus or train, then ferry · about 10 h','Koh Tao>Koh Phangan':'Ferry · about 1 h 30','Koh Phangan>Koh Samui':'Ferry · about 30 min','Koh Tao>Koh Samui':'Ferry · about 2 h','Koh Samui>Bangkok':'Flight · about 1 h 10','Koh Phangan>Bangkok':'Ferry to Samui, then fly · about 3 h','Koh Tao>Bangkok':'Ferry, then overnight bus or train · about 10 h','Phuket>Bangkok':'Flight · about 1 h 25','Krabi>Bangkok':'Flight · about 1 h 20','Koh Phi Phi>Bangkok':'Ferry to Krabi or Phuket, then fly · about 4 h','Koh Lanta>Bangkok':'Minivan to Krabi, then fly · about 4 h','Ho Chi Minh City>Nha Trang':'Flight · about 1 h, or train · 8 h','Ho Chi Minh City>Bangkok':'Flight · about 1 h 30','Ho Chi Minh City>Phu Quoc':'Flight · about 1 h','Ho Chi Minh City>Mui Ne':'Bus · about 4 h','Nha Trang>Da Lat':'Bus · about 4 h','Hanoi>Ha Long Bay':'Bus · about 2 h 30','Hanoi>Ninh Binh':'Bus or train · about 2 h','Hanoi>Sapa':'Bus or night train · about 6 h','Hoi An>Da Nang':'Taxi · about 45 min','Bangkok>Chiang Mai':'Flight · about 1 h 15, or night train','Chiang Mai>Pai':'Minivan · about 3 h','Bangkok>Siem Reap':'Flight · about 1 h, or bus · 8 h','Ho Chi Minh City>Da Lat':'Flight · about 55 min','Da Lat>Mui Ne':'Bus · about 4 h','Mui Ne>Phu Quoc':'Bus to Ho Chi Minh City, then fly · about 7 h','Phu Quoc>Chiang Mai':'No direct flight · fly via Bangkok','Phu Quoc>Bangkok':'Flight · about 1 h 30','Chiang Mai>Bangkok':'Flight · about 1 h 15','Bangkok>Krabi':'Flight · about 1 h 20','Krabi>Koh Phi Phi':'Ferry · about 1 h 30','Koh Phi Phi>Koh Lanta':'Ferry · about 1 h 30','Koh Lanta>Koh Yao Noi':'Boat and taxi · about 3 h','Koh Yao Noi>Bangkok':'Boat to Phuket, then fly · about 4 h','Seoul>Busan':'KTX train · about 2 h 40','Busan>Fukuoka':'Flight · about 1 h, or ferry','Fukuoka>Osaka':'Shinkansen · about 2 h 30','Osaka>Kyoto':'Train · about 30 min','Kyoto>Tokyo':'Shinkansen · about 2 h 15','Tokyo>Kyoto':'Shinkansen · about 2 h 15','Bangkok>Chiang Mai':'Flight · about 1 h 15'};
 const ISL=new Set(['PH','ID','GR','MV','FJ']);
 const ISLAND={'Koh Phi Phi':0,'Koh Lanta':0,'Koh Yao Noi':0,'Koh Samui':1,'Koh Phangan':0,'Koh Tao':0,'Koh Chang':0,'Koh Samet':0,'Koh Kood':0,'Koh Mak':0,'Phu Quoc':1,'Koh Rong':0,'Langkawi':1,'Gili Islands':0,'Nusa Penida':0,'Lombok':1,'Bali':1,'Jeju':1,'Okinawa':1,'Santorini':1,'Naxos':1,'Crete':1,'Galápagos':1,'Bocas del Toro':1,'San Blas':0,'Isla Mujeres':0,'Holbox':0,'Caye Caulker':0,'Roatán':1,'Utila':0,'Ometepe':0};
@@ -538,6 +1364,18 @@ const sd=s=>{const d=D(s);return d.getUTCDate()+' '+MO[d.getUTCMonth()]};
 const fd=s=>{const d=D(s);return WD[d.getUTCDay()]+' '+d.getUTCDate()+' '+MO[d.getUTCMonth()]};
 const pl=(n,w)=>n+' '+w+(n===1?'':'s');
 const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[’'`.-]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+
+// ---------- 3.0.18: every city (GeoNames, population > 1000) per country, loaded on demand. Search finds all; the map adds only travel hubs (towns with an airport), and only when zoomed in ----------
+const CLOAD={};
+function loadCities(cs){const need=[...new Set(cs)].filter(c=>c&&!(c in CLOAD));if(!need.length)return;
+  need.forEach(c=>{CLOAD[c]=fetch('cities/'+c+'.txt').then(r=>r.ok?r.text():'').then(txt=>{const have=new Set(C.filter(x=>x.c===c).map(x=>norm(x.n)));
+    for(const l of txt.split('\n')){const [n,la,lo,pp,hh]=l.split('|');if(!n||have.has(norm(n)))continue;have.add(norm(n));C.push({n,c,la:+la,lo:+lo,al:[],x:1,p:+pp||0,h:hh==='1'})}
+    // 3.0.23: a country we have no hand-picked places for gets its main places on the map: biggest towns with an airport first, then the biggest towns, up to 10
+    if(C.filter(x=>x.c===c&&!x.x).length<4){const all=C.filter(x=>x.c===c&&x.x).sort((a,b)=>b.p-a.p),pick=[...all.filter(x=>x.h).slice(0,6)];
+      for(const x of all){if(pick.length>=10)break;if(!pick.includes(x)&&x.p>=15000)pick.push(x)}pick.forEach(x=>x.x=0)}
+    }).catch(()=>{})});
+  Promise.all(need.map(c=>CLOAD[c])).then(()=>{if($('plist'))pickList(($('pq')||{}).value||'');render()})}
+function tripCountries(){const t=T();if(!t)return [];return [...new Set([...(t.countries||[]),...t.stops.map(s=>(findCity(s.name)||{}).c).filter(Boolean),...t.stops.map(s=>s.cc).filter(Boolean)])]}
 const findCity=q=>{q=norm(q);if(!q)return null;const f=x=>C.find(c=>norm(c.n)===x||c.al.some(a=>norm(a)===x));const r=f(q);if(r)return r;const w=q.split(' ');for(let k=w.length-1;k>0;k--){const x=f(w.slice(0,k).join(' '));if(x)return x}return null};
 const hav=(a,b)=>{const r=Math.PI/180,x=Math.sin((b.la-a.la)*r/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin((b.lo-a.lo)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const dur=h=>{if(h<1)return 'about '+Math.max(10,Math.round(h*6)*10)+' min';const H=Math.floor(h),m=h<3?Math.round((h-H)*6)*10:(h-H>=.5?30:0);return 'about '+(m===60?H+1+' h':H+' h'+(m?' '+m:''))};
@@ -552,6 +1390,21 @@ function gwHop(A,B,rev){const g=GW[B.n];if(!g)return null;const ap={la:g[1],lo:g
   if(near){const t=lanta?'Minivan with ferry · '+dur(land):(land>.6?'Bus to '+fer+', then ferry':'Ferry from '+g[0])+' · '+dur(land+fh);return {t:rev?t.replace('Bus to '+fer+', then ferry','Ferry, then bus').replace('Ferry from','Ferry to'):t,m:'boat',est:true}}
   const fl=hav(A,ap)/750+.6,tot=fl+1+land+fh,mid=lanta?'minivan':land>.6?'bus and ferry':'ferry';
   return {t:rev?(lanta?'Minivan to Krabi, then fly':land>.6?'Ferry and bus to '+g[0]+', then fly':'Ferry to '+g[0]+', then fly')+' · '+dur(tot):'Fly to '+g[0]+', then '+mid+' · '+dur(tot),m:'plane',est:true}}
+
+// ---------- 3.0.19: ways that pass through a town (no night there) ----------
+const VIAR=[
+ {p:['Bangkok','Surat Thani','Koh Phangan'],o:[{title:'Night train + bus and ferry',tag:'Saves a night',night:1,legs:[['train','Night train · about 11 h'],['boat','Bus + ferry · about 4 h']]},{title:'Fly to Surat Thani, then bus and ferry',tag:'Often cheaper',legs:[['plane','Flight · about 1 h 10'],['boat','Joint bus + ferry ticket · about 4 h']]}]},
+ {p:['Bangkok','Surat Thani','Koh Samui'],o:[{title:'Night train + bus and ferry',tag:'Saves a night',night:1,legs:[['train','Night train · about 11 h'],['boat','Bus + ferry · about 3 h']]},{title:'Fly to Surat Thani, then bus and ferry',tag:'Often cheaper',legs:[['plane','Flight · about 1 h 10'],['boat','Joint bus + ferry ticket · about 3 h']]}]},
+ {p:['Bangkok','Chumphon','Koh Tao'],o:[{title:'Night train + fast boat',tag:'Saves a night',night:1,legs:[['train','Night train · about 8 h'],['boat','Fast boat · about 2 h']]},{title:'Fly to Chumphon, then boat',tag:'Often cheaper',legs:[['plane','Flight · about 1 h'],['boat','Bus + fast boat · about 3 h']]}]},
+ {p:['Bangkok','Surat Thani','Krabi'],o:[{title:'Night train + bus',tag:'Saves a night',night:1,legs:[['train','Night train · about 11 h'],['bus','Bus · about 3 h']]}]},
+ {p:['Hanoi','Lao Cai','Sapa'],o:[{title:'Night train + bus',tag:'Saves a night',night:1,legs:[['train','Night train · about 8 h'],['bus','Bus up the mountain · about 1 h']]}]},
+ {p:['Bangkok','Trat','Koh Chang'],o:[{title:'Bus to Trat, then ferry',tag:'Often cheaper',legs:[['bus','Bus · about 5 h'],['boat','Ferry · about 45 min']]}]}];
+const cn=n=>(findCity(n)||{n}).n;
+function viaFor(a,b){if(!a||!b)return null;const an=cn(a.name),bn=cn(b.name);for(const e of VIAR){if(e.p[0]===an&&e.p[2]===bn)return {e,rev:false};if(e.p[2]===an&&e.p[0]===bn)return {e,rev:true}}return null}
+function viaLegs(v,o){const P=v.rev?[...v.e.p].reverse():v.e.p,L=v.rev?[...o.legs].reverse():o.legs;return L.map((l,k)=>({m:l[0],d:l[1],from:P[k],to:P[k+1]}))}
+function wayOf(i){const st=timeline(),s=T().stops[i];if(!s||!s.way||!i)return null;const v=viaFor(st[i-1],st[i]);if(!v||v.e.p.join('>')!==s.way.k)return null;const o=v.e.o[s.way.o];if(!o)return null;return {o,via:v.e.p[1],legs:viaLegs(v,o),night:!!o.night}}
+const nightOut=i=>{const w=wayOf(i+1);return !!(w&&w.night)};
+function legState(i){const s=T().stops[i];if(!s.legs)s.legs=[{},{}];return s.legs}
 function hop(a,b){
   let k=a.name+'>'+b.name;const fa=findCity(a.name),fb=findCity(b.name);
   if(!OVR[k]&&fa&&fb){for(const x of [fa.n+'>'+fb.n,fb.n+'>'+fa.n,b.name+'>'+a.name])if(OVR[x]){k=x;break}}
@@ -616,30 +1469,99 @@ const ISO={704:'VN',764:'TH',418:'LA',116:'KH',458:'MY',702:'SG',360:'ID',608:'P
 const LPT={VN:[[113.2,13.4],[105.6,21.4]],TH:[101.6,15.9],LA:[102.8,19.6],KH:[104.9,12.9],MM:[96.2,21.5],MY:[102.1,4.3],ID:[113.8,-0.8],PH:[123.3,11.6],JP:[138.6,36.6],KR:[127.9,36.6],CN:[104,33],IN:[78.5,22.5],NP:[84,28.3],LK:[80.7,7.6],TW:[121,23.7],MX:[-102.5,24],GT:[-90.3,15.6],CR:[-84.2,10],PA:[-80.6,8.6],CO:[-73.5,4],EC:[-78.4,-1.5],PE:[-75,-9.5],BO:[-64.8,-17],CL:[-70.4,-26],AR:[-65,-35],BR:[-52,-10],IT:[12.6,43],ES:[-3.7,40],PT:[-8,39.6],FR:[2.4,46.6],DE:[10.4,51.1],GR:[22,39.4],TR:[35.2,39],US:[-99,39],AU:[134,-25],NZ:[172.5,-41.8]};
 const CNX={MM:'Myanmar',BD:'Bangladesh',KP:'North Korea',RU:'Russia',MN:'Mongolia',PK:'Pakistan',AF:'Afghanistan',IR:'Iran',BN:'Brunei',TL:'Timor-Leste',PG:'Papua New Guinea',SV:'El Salvador',HN:'Honduras',NI:'Nicaragua',BZ:'Belize',VE:'Venezuela',PY:'Paraguay',UY:'Uruguay',GY:'Guyana',SR:'Suriname'};
 fetch('countries.json').then(r=>r.json()).then(w=>{W=w.map(c=>{const rings=c.r.map(r=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,sx=0,sy=0;for(let i=0;i<r.length;i+=2){const x=r[i]/20,y=r[i+1]/20;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);sx+=x;sy+=y}return {r,x0,x1,y0,y1,cx:sx/(r.length/2),cy:sy/(r.length/2),a:(x1-x0)*(y1-y0)}});const big=rings.reduce((a,b)=>b.a>a.a?b:a);return {a2:ISO[+c.id]||'',rings,big}});if(['trip','stops'].includes(S.screen)){const y=$('view').scrollTop;render();$('view').scrollTop=y}}).catch(()=>{});
+
+// ---------- 3.0.4: real base map (MapLibre + OpenFreeMap tiles) under the route ----------
+const MERC=la=>Math.log(Math.tan(Math.PI/4+Math.max(-85,Math.min(85,la))*Math.PI/360))*180/Math.PI;
+const IMERC=m=>(2*Math.atan(Math.exp(m*Math.PI/180))-Math.PI/2)*180/Math.PI;
+let GLLIB=null,GLLOAD=null;const GLMAPS={};window.__nitegl=GLMAPS;
+const glReady=()=>!!GLLIB&&navigator.onLine;
+const LAB=['coalesce',['get','name:en'],['get','name_en'],['get','name']];
+const GLSTYLE={version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+  sources:{o:{type:'vector',url:'https://tiles.openfreemap.org/planet'}},
+  layers:[
+    {id:'bg',type:'background',paint:{'background-color':'#1F2C51'}},
+    {id:'park',type:'fill',source:'o','source-layer':'park',paint:{'fill-color':'#22345A','fill-opacity':.6}},
+    {id:'water',type:'fill',source:'o','source-layer':'water',paint:{'fill-color':'#14203F'}},
+    {id:'river',type:'line',source:'o','source-layer':'waterway',minzoom:6,paint:{'line-color':'#14203F','line-width':['interpolate',['linear'],['zoom'],6,.5,12,2]}},
+    {id:'road',type:'line',source:'o','source-layer':'transportation',minzoom:5,filter:['in',['get','class'],['literal',['motorway','trunk','primary']]],paint:{'line-color':'#2B3C66','line-width':['interpolate',['linear'],['zoom'],5,.4,10,1.4,14,3]}},
+    {id:'road2',type:'line',source:'o','source-layer':'transportation',minzoom:11,filter:['in',['get','class'],['literal',['secondary','tertiary','minor']]],paint:{'line-color':'#28385F','line-width':['interpolate',['linear'],['zoom'],11,.4,15,2]}},
+    {id:'border',type:'line',source:'o','source-layer':'boundary',filter:['all',['==',['get','admin_level'],2],['!=',['get','maritime'],1]],paint:{'line-color':['interpolate',['linear'],['zoom'],4,'#4A5D93',7,'#7FA6E8'],'line-width':['interpolate',['linear'],['zoom'],2,.6,8,1.6]}},
+    {id:'country',type:'symbol',source:'o','source-layer':'place',maxzoom:7,filter:['==',['get','class'],'country'],layout:{'text-field':LAB,'text-font':['Noto Sans Bold'],'text-size':12,'text-transform':'uppercase','text-letter-spacing':.08},paint:{'text-color':'#EEF2FF','text-opacity':.35,'text-halo-color':'#16223C','text-halo-width':1}}]};
+function glLoad(){if(GLLIB||GLLOAD||!navigator.onLine)return;GLLOAD=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='vendor/maplibre/maplibre-gl.css';document.head.appendChild(l);
+  const sc=document.createElement('script');sc.src='vendor/maplibre/maplibre-gl.js';sc.onload=()=>{GLLIB=window.maplibregl;ok()};sc.onerror=no;document.head.appendChild(sc)}).then(()=>{render()}).catch(()=>{GLLOAD=null})}
+const GEO={};
+async function glTrip(m){if(!S.trip)return;const cs=countriesInTrip(),mine=[...new Set([...T().countries,...cs])],multi=cs.length>1;
+  const feats=[];for(const c of mine){if(!(c in GEO))GEO[c]=fetch('geo/'+c+'.json').then(r=>r.ok?r.json():null).catch(()=>null);const f=await GEO[c];if(!f)continue;
+    const i=cs.indexOf(c);feats.push({...f,properties:{c,col:multi&&i>=0?CCOL[i%CCOL.length]:'#4DA3FF',dim:S.focus&&S.focus!==c?1:0}})}
+  const data={type:'FeatureCollection',features:feats};
+  const put=()=>{const src=m.getSource('trip');if(src){src.setData(data);return}
+    m.addSource('trip',{type:'geojson',data});
+    // fill sits under the water layer, so coasts and lakes come from the real map, not from the rougher country shape
+    m.addLayer({id:'tripfill',type:'fill',source:'trip',paint:{'fill-color':['get','col'],'fill-opacity':['interpolate',['linear'],['zoom'],4,['case',['==',['get','dim'],1],.06,.2],8,['case',['==',['get','dim'],1],.03,.12],11,0]}},'water');
+    // our outline only when zoomed out; closer in, the map's own exact border line takes over
+    m.addLayer({id:'tripline',type:'line',source:'trip',paint:{'line-color':['get','col'],'line-opacity':['interpolate',['linear'],['zoom'],3,['case',['==',['get','dim'],1],.25,.7],5.5,0],'line-width':1.2}},'border')};
+  if(m.isStyleLoaded())put();else m.once('load',put)}
+function glAlign(svg,m){if(!svg||!svg.dataset.box||!svg.clientWidth)return;const B=JSON.parse(svg.dataset.box),W2=svg.clientWidth,H2=svg.clientHeight,f=Math.min(W2/B.w,H2/B.h),bx=(W2-B.w*f)/2,by=(H2-B.h*f)/2;
+  const s=(512*Math.pow(2,m.getZoom())/360)/(B.sc*f),p=m.project([B.x0,B.y1]);
+  const tx=p.x-s*(bx+f*B.ox),ty=p.y-s*(by+f*B.oy);
+  svg.style.transform=Math.abs(s-1)<.002&&Math.abs(tx)<.5&&Math.abs(ty)<.5?'':`translate(${tx}px,${ty}px) scale(${s})`}
+function glRedraw(M){const svg=M.svg;if(!svg||!svg.isConnected||!svg.dataset.a)return;const m=M.m,b=m.getBounds();
+  zoom={x0:b.getWest(),x1:b.getEast(),y0:Math.max(-84,b.getSouth()),y1:Math.min(84,b.getNorth())};
+  const [w,h,o]=JSON.parse(svg.dataset.a),t=document.createElement('div');t.innerHTML=mapSVG(w,h,o);const n=t.firstElementChild;if(!n)return;
+  n.setAttribute('style',svg.getAttribute('style')||'');svg.replaceWith(n);M.svg=n;glAlign(n,m);if(MAPFS)mfFocus(MFI,false)}
+function glFit(svg,m){if(!svg.clientWidth||!svg.clientHeight)return;const B=JSON.parse(svg.dataset.box),W2=svg.clientWidth,H2=svg.clientHeight,f=Math.min(W2/B.w,H2/B.h),bx=(W2-B.w*f)/2,by=(H2-B.h*f)/2,vx=(W2/2-bx)/f,vy=(H2/2-by)/f;
+  m.jumpTo({center:[B.x0+(vx-B.ox)/B.sc,IMERC(MERC(B.y1)-(vy-B.oy)/B.sc)],zoom:Math.log2(B.sc*f*360/512)})}
+function glAttach(){if(!glReady())return;document.querySelectorAll('.fig').forEach(fig=>{const svg=fig.querySelector(':scope>svg');if(!svg||!svg.dataset.box||!fig.clientWidth||!svg.clientWidth)return;
+  const role=fig.id==='mapfs'?'fs':fig.closest('#side')?'side':fig.classList.contains('pz')?'view':'still',live=role!=='still';
+  let M=GLMAPS[role];if(!M){const d=document.createElement('div');d.className='glmap';
+    const m=new GLLIB.Map({container:d,style:GLSTYLE,interactive:live,dragRotate:false,pitchWithRotate:false,touchPitch:false,doubleClickZoom:live,attributionControl:false,fadeDuration:0,renderWorldCopies:false,minZoom:1,maxZoom:15});
+    if(live){m.touchZoomRotate.disableRotation();m.keyboard.disable()}
+    M=GLMAPS[role]={d,m,svg:null};
+    m.on('move',()=>{glAlign(M.svg,m);if(M.user&&!M.raf)M.raf=requestAnimationFrame(()=>{M.raf=0;glRedraw(M)})});
+    m.on('moveend',e=>{if(!e.originalEvent&&!M.user)return;M.user=false;const b=m.getBounds();
+      zoom={x0:b.getWest(),x1:b.getEast(),y0:Math.max(-84,b.getSouth()),y1:Math.min(84,b.getNorth())};swipeAt=Date.now();render()});
+    ['movestart','dragstart','zoomstart'].forEach(ev=>m.on(ev,e=>{if(e.originalEvent)M.user=true}));m.on('wheel',()=>{M.user=true})}
+  const {d,m}=M;M.svg=svg;fig.classList.add('gl');
+  const size=()=>{const sv=M.svg;if(!sv||!sv.isConnected||!sv.clientWidth)return;d.style.cssText=`position:absolute;left:${sv.offsetLeft}px;top:${sv.offsetTop}px;width:${sv.clientWidth}px;height:${sv.clientHeight}px`;m.resize();if(!zoom)glFit(sv,m);glAlign(sv,m)};
+  if(!M.ro){M.ro=new ResizeObserver(()=>size())}M.ro.disconnect();M.ro.observe(svg);M.ro.observe(fig);
+  d.style.cssText=`position:absolute;left:${svg.offsetLeft}px;top:${svg.offsetTop}px;width:${svg.clientWidth}px;height:${svg.clientHeight}px`;
+  requestAnimationFrame(()=>requestAnimationFrame(size));
+  if(d.parentNode!==fig||d.nextSibling!==svg)fig.insertBefore(d,svg);
+  if(!fig.querySelector('.glcred')){const c=document.createElement('a');c.className='glcred';c.href='https://www.openstreetmap.org/copyright';c.target='_blank';c.rel='noopener';c.textContent='© OpenStreetMap';fig.appendChild(c)}
+  m.resize();if(!zoom)glFit(svg,m);glAlign(svg,m);glTrip(m)});
+  for(const k in GLMAPS){const d=GLMAPS[k].d;if(d.parentNode&&!document.body.contains(d.parentNode))d.remove()}}
+addEventListener('online',()=>{glLoad();render()});addEventListener('offline',()=>render());
+const TXC=document.createElement('canvas').getContext('2d'),TXW={};
+function textW(t,size,wt){const k=t+'|'+size+'|'+wt;if(TXW[k])return TXW[k];TXC.font=wt+' '+size+'px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif';return TXW[k]=TXC.measureText(t).width}
+const rng=(a,b)=>{const A=D(a),B=D(b);return A.getUTCMonth()===B.getUTCMonth()?A.getUTCDate()+'–'+B.getUTCDate()+' '+MO[B.getUTCMonth()]:sd(a)+' – '+sd(b)};
 function mapSVG(w,h,opt={}){
   const pts=timeline().map(s=>({s,c:findCity(s.name)})).filter(p=>p.c);
   const Z=zoom;
-  const kp=!opt.suggest?[]:Z?C.filter(c=>T().countries.includes(c.c)&&c.lo>=Z.x0&&c.lo<=Z.x1&&c.la>=Z.y0&&c.la<=Z.y1&&!pts.some(p=>p.c===c)):keyPoints(T().countries).filter(c=>!pts.some(p=>p.c===c));
+  const span=Z?Z.x1-Z.x0:99;
+  const kp=!opt.suggest?[]:Z?C.filter(c=>T().countries.includes(c.c)&&(!c.x||(c.h&&span<=4))&&c.lo>=Z.x0&&c.lo<=Z.x1&&c.la>=Z.y0&&c.la<=Z.y1&&!pts.some(p=>p.c===c)):keyPoints(T().countries).filter(c=>!pts.some(p=>p.c===c));
   let core=pts;if(pts.length>=4){const med=k=>{const v=pts.map(p=>p.c[k]).sort((a,b)=>a-b);return v[v.length>>1]},m={la:med('la'),lo:med('lo')};const c2=pts.filter(p=>hav(m,p.c)<3500||p.s.n>=4);if(c2.length>=2)core=c2}
   let src=core.map(p=>p.c).concat(kp);
-  if(!src.length)src=C.filter(c=>T().countries.includes(c.c));
+  if(!src.length)src=C.filter(c=>T().countries.includes(c.c)&&!c.x);
   if(!src.length)return `<svg viewBox="0 0 ${w} ${h}"></svg>`;
   let x0=Math.min(...src.map(c=>c.lo)),x1=Math.max(...src.map(c=>c.lo)),y0=Math.min(...src.map(c=>c.la)),y1=Math.max(...src.map(c=>c.la));
   let k=Math.cos((y0+y1)/2*Math.PI/180);const pad=Math.max(1.2,(x1-x0)*.18,(y1-y0)*.18);
   if(Z){x0=Z.x0;x1=Z.x1;y0=Z.y0;y1=Z.y1;k=Math.cos((y0+y1)/2*Math.PI/180)}else{x0-=pad/k;x1+=pad/k;y0-=pad;y1+=pad}
-  const sc=Math.min(w/((x1-x0)*k),h/(y1-y0)),ox=(w-(x1-x0)*k*sc)/2,oy=(h-(y1-y0)*sc)/2;
-  const P=(lo,la)=>[ox+(lo-x0)*k*sc,oy+(y1-la)*sc];
-  lastBox={x0,y1,k,sc,ox,oy,w,h};
+  y0=Math.max(-84,y0);y1=Math.min(84,y1);const my1=MERC(y1),mh=my1-MERC(y0);
+  const sc=Math.min(w/(x1-x0),h/mh),ox=(w-(x1-x0)*sc)/2,oy=(h-mh*sc)/2;
+  const P=(lo,la)=>[ox+(lo-x0)*sc,oy+(my1-MERC(la))*sc];
+  lastBox={x0,y1,k:1,sc,ox,oy,w,h,merc:1};const GLON=glReady();const BIG=false;
   let land='';
   let names='';const mine=new Set([...T().countries,...pts.map(p=>p.c.c)]);
-  if(W){let land2='';for(const g of W){const on=mine.has(g.a2);let d='';for(const q of g.rings){if(q.x1<x0-1||q.x0>x1+1||q.y1<y0-1||q.y0>y1+1)continue;for(let i=0;i<q.r.length;i+=2){const [x,y]=P(q.r[i]/20,q.r[i+1]/20);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}d+='Z'}
-      if(!d)continue;const ci=countriesInTrip().indexOf(g.a2),tint=ci>=0&&countriesInTrip().length>1?CCOL[ci%CCOL.length]:null,fo=tint&&S.focus&&S.focus!==g.a2?.06:.16;const path=`<path d="${d}" fill="${on?'#34497F':'#202D52'}" stroke="${on?'#5B71AE':'#33446E'}" stroke-width="${on?1.2:.8}" stroke-linejoin="round"/>${tint?`<path d="${d}" fill="${tint}" fill-opacity="${fo}" stroke="none"/>`:''}`;if(on)land2+=path;else land+=path;
-      const B=g.big,lpr=LPT[g.a2],cands=lpr?(Array.isArray(lpr[0])?lpr:[lpr]):[[B.cx,B.cy]],okp=([X,Y])=>X>30&&X<w-30&&Y>16&&Y<h-12,pp=cands.map(c=>P(c[0],c[1])),[lx,ly]=pp.find(okp)||pp[0],vis=okp([lx,ly]),big=(B.x1-B.x0)*k*sc>70;
-      if(vis&&big&&(on||(B.x1-B.x0)*k*sc>110)){const nm=CN[g.a2]||CNX[g.a2];if(nm)names+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="${on?13:11}" font-weight="700" fill="#EEF2FF" fill-opacity="${on?.38:.2}" font-family="Figtree,sans-serif" pointer-events="none">${esc(nm)}</text>`}}
+  if(W&&!GLON){let land2='';for(const g of W){const on=mine.has(g.a2);let d='';for(const q of g.rings){if(q.x1<x0-1||q.x0>x1+1||q.y1<y0-1||q.y0>y1+1)continue;for(let i=0;i<q.r.length;i+=2){const [x,y]=P(q.r[i]/20,q.r[i+1]/20);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}d+='Z'}
+      if(!d)continue;const ci=countriesInTrip().indexOf(g.a2),tint=ci>=0&&countriesInTrip().length>1?CCOL[ci%CCOL.length]:null,fo=tint&&S.focus&&S.focus!==g.a2?.06:.16;const path=`<path d="${d}" fill="${GLON?'#4DA3FF':on?'#34497F':'#202D52'}"${GLON?' fill-opacity=".10"':''} stroke="${GLON?'#6FB3FF':on?'#5B71AE':'#33446E'}" stroke-width="${on?1.2:.8}" stroke-linejoin="round"/>${tint?`<path d="${d}" fill="${tint}" fill-opacity="${fo}" stroke="none"/>`:''}`;if(on)land2+=path;else land+=path;
+      const B=g.big,lpr=LPT[g.a2],cands=lpr?(Array.isArray(lpr[0])?lpr:[lpr]):[[B.cx,B.cy]],okp=([X,Y])=>X>30&&X<w-30&&Y>16&&Y<h-12,pp=cands.map(c=>P(c[0],c[1])),[lx,ly]=pp.find(okp)||pp[0],vis=okp([lx,ly]),big=(B.x1-B.x0)*sc>70;
+      if(!GLON&&vis&&big&&(on||(B.x1-B.x0)*sc>110)){const nm=CN[g.a2]||CNX[g.a2];if(nm)names+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="${on?13:11}" font-weight="700" fill="#EEF2FF" fill-opacity="${on?.38:.2}" font-family="-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif" pointer-events="none">${esc(nm)}</text>`}}
     land+=land2}
   let route='',pins='',labs=[];const prob=problem();
   pts.forEach((p,j)=>{const [x,y]=P(p.c.lo,p.c.la);p.x=x;p.y=y});
-  for(let j=1;j<pts.length;j++){const a=pts[j-1],b=pts[j];if(a.c===b.c)continue;const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,o=L*.16;route+=`<path d="M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${(mx-dy/L*o).toFixed(1)},${(my+dx/L*o).toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}" fill="none" stroke="#4DA3FF" stroke-width="2.6" stroke-linecap="round"/>`}
+  let vias='';for(let j=1;j<pts.length;j++){const a=pts[j-1],b=pts[j];if(a.c===b.c)continue;const W2=wayOf(b.s.i),VC=W2&&findCity(W2.via);if(VC){const [vx,vy]=P(VC.lo,VC.la),seg=(x1,y1,x2,y2)=>{const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,o=L*.12;return `<path d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${(mx-dy/L*o).toFixed(1)},${(my+dx/L*o).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="#4DA3FF" stroke-width="2.6" stroke-linecap="round"/>`};
+    route+=seg(a.x,a.y,vx,vy)+seg(vx,vy,b.x,b.y);vias+=`<circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="4.5" fill="#16223C" stroke="#4DA3FF" stroke-width="2"><title>${esc(W2.via)} · passing through</title></circle>`;continue}
+  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,o=L*.16;route+=`<path d="M${a.x.toFixed(1)},${a.y.toFixed(1)} Q${(mx-dy/L*o).toFixed(1)},${(my+dx/L*o).toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}" fill="none" stroke="#4DA3FF" stroke-width="2.6" stroke-linecap="round"/>`}
   const seen=new Map();
   pts.forEach(p=>{const key=p.c.n;if(seen.has(key)){seen.get(key).nums.push(p.s.i+1);return}seen.set(key,{p,nums:[p.s.i+1],names:[p.c.n]})});
   const all=[];for(const g of seen.values()){const near=all.find(o=>Math.hypot(o.p.x-g.p.x,o.p.y-g.p.y)<20);if(near){near.nums.push(...g.nums);near.names.push(...g.names);near.p={...near.p,x:(near.p.x+g.p.x)/2,y:(near.p.y+g.p.y)/2}}else all.push({...g,nums:[...g.nums],names:[...g.names]})}
@@ -647,26 +1569,28 @@ function mapSVG(w,h,opt={}){
   const kpp=kp.map(c=>{const [x,y]=P(c.lo,c.la);return {c,x,y}}).filter(q=>!all.some(o=>Math.hypot(o.p.x-q.x,o.p.y-q.y)<16));
   for(const {p,nums} of all){
     const ok=nums.every(n=>T().stops[n-1].booked);
-    pins+=`${opt.fs?`<g data-act="mfpin" data-i="${nums[0]-1}" style="cursor:pointer" role="button" aria-label="${esc(p.c.n)}"><circle class="mring" data-n=",${nums.join(',')}," cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="19" fill="rgba(77,163,255,.22)" stroke="#4DA3FF" stroke-width="2.5"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="18" fill="transparent"/>`:opt.suggest?`<g data-act="pin" data-v="${esc(p.c.n)}" style="cursor:pointer" role="button" aria-label="${esc(p.c.n)}: add it again"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="18" fill="transparent"/>`:''}${(()=>{const run=nums.every((n,j)=>!j||n===nums[j-1]+1),txt=nums.length===1?String(nums[0]):run?nums[0]+'–'+nums[nums.length-1]:nums.length===2?nums.join('·'):nums[0]+'·…',wd=Math.max(20,txt.length*6.4+10);return `<rect x="${(p.x-wd/2).toFixed(1)}" y="${(p.y-10).toFixed(1)}" width="${wd.toFixed(1)}" height="20" rx="10" fill="${ok?'#3DD9A4':'#fff'}" stroke="#16213B" stroke-width="2.5"/><text x="${p.x.toFixed(1)}" y="${(p.y+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#16213B" font-family="Figtree,sans-serif" pointer-events="none">${txt}</text>`})()}${opt.fs||opt.suggest?'</g>':''}`}
-  const hit=(x0,x1,y,self)=>all.some(o=>o.p!==self&&o.p.x+11>x0&&o.p.x-11<x1&&Math.abs(o.p.y-y)<14)||labs.some(l=>l.x1>x0&&l.x0<x1&&Math.abs(l.y-y)<13);
-  for(const {p,lab,nums} of all){const tw=lab.length*6.6+4,y=p.y+4;let x0,x1,anc;
+    pins+=`${opt.fs?`<g data-act="mfpin" data-i="${nums[0]-1}" style="cursor:pointer" role="button" aria-label="${esc(p.c.n)}"><circle class="mring" data-n=",${nums.join(',')}," cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="19" fill="rgba(77,163,255,.22)" stroke="#4DA3FF" stroke-width="2.5"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="18" fill="transparent"/>`:opt.suggest?`<g data-act="pin" data-v="${esc(p.c.n)}" style="cursor:pointer" role="button" aria-label="${esc(p.c.n)}: add it again"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="18" fill="transparent"/>`:''}${(()=>{const run=nums.every((n,j)=>!j||n===nums[j-1]+1),txt=nums.length===1?String(nums[0]):run?nums[0]+'–'+nums[nums.length-1]:nums.length===2?nums.join('·'):nums[0]+'·…',wd=Math.max(20,textW(txt,11,800)+12);return `<rect x="${(p.x-wd/2).toFixed(1)}" y="${(p.y-10).toFixed(1)}" width="${wd.toFixed(1)}" height="20" rx="10" fill="${ok?'#3DD9A4':'#fff'}" stroke="#16213B" stroke-width="2.5"/><text x="${p.x.toFixed(1)}" y="${(p.y+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#16213B" font-family="-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif" pointer-events="none">${txt}</text>`})()}${opt.fs||opt.suggest?'</g>':''}`}
+  const hit=(x0,x1,y,self)=>all.some(o=>o.p!==self&&o.p.x+11>x0&&o.p.x-11<x1&&Math.abs(o.p.y-y)<14)||labs.some(l=>l.x1>x0&&l.x0<x1&&Math.abs(l.y-y)<17);
+  for(const {p,lab,nums} of all){const tw=textW(lab,12,700)+6,y=p.y+4;let x0,x1,anc;
     const hw=nums.length>1?20:14;let ly=p.y;
     if(p.x+hw+tw<w&&!hit(p.x+hw-1,p.x+hw+tw,p.y,p)){x0=p.x+hw;x1=x0+tw;anc='start'}
     else if(p.x-hw-tw>0&&!hit(p.x-hw-tw,p.x-hw+1,p.y,p)){x1=p.x-hw;x0=x1-tw;anc='end'}
     else if(p.y-24>0&&!hit(p.x-tw/2,p.x+tw/2,p.y-20,null)){x0=p.x-tw/2;x1=p.x+tw/2;anc='middle';ly=p.y-20}
     else if(p.y+26<h&&!hit(p.x-tw/2,p.x+tw/2,p.y+20,null)){x0=p.x-tw/2;x1=p.x+tw/2;anc='middle';ly=p.y+20}
     else continue;
-    labs.push({x0,x1,y:ly});
-    texts+=`<text x="${(anc==='start'?x0:anc==='end'?x1:p.x).toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="${anc}" font-size="12" font-weight="700" fill="#EEF2FF" paint-order="stroke" stroke="#1A2847" stroke-width="4" font-family="Figtree,sans-serif">${esc(lab)}</text>`}
+    labs.push({x0,x1,y:ly});const tx=(anc==='start'?x0:anc==='end'?x1:p.x).toFixed(1);
+    texts+=`<text x="${tx}" y="${(ly+4).toFixed(1)}" text-anchor="${anc}" font-size="12" font-weight="700" fill="#EEF2FF" paint-order="stroke" stroke="#1A2847" stroke-width="4" font-family="-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif">${esc(lab)}</text>`;
+    if(BIG){const tl=timeline(),f=tl[nums[0]-1],ln=tl[nums[nums.length-1]-1],run=nums.every((n,j)=>!j||n===nums[j-1]+1);const y2=ly+14,own=labs[labs.length-1],busy=all.some(o=>o.p!==p&&o.p.x+12>x0&&o.p.x-12<x1&&Math.abs(o.p.y-y2)<13)||labs.some(l=>l!==own&&l.x1>x0&&l.x0<x1&&Math.abs(l.y-y2)<13);if(f&&ln&&!busy){const dt=run?rng(f.a,ln.b):rng(f.a,f.b)+' +'+(nums.length-1);
+      labs.push({x0,x1,y:ly+14});texts+=`<text x="${tx}" y="${(ly+18).toFixed(1)}" text-anchor="${anc}" font-size="11" font-weight="600" fill="#A9B4D6" paint-order="stroke" stroke="#1A2847" stroke-width="3.5" font-family="-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif">${dt}</text>`}}}
   pins+=texts;
   const cl=[];for(const q of kpp){const g=cl.find(g=>Math.hypot(g.x-q.x,g.y-q.y)<(Z?12:18));if(g){g.m.push(q.c);g.x=(g.x*(g.m.length-1)+q.x)/g.m.length;g.y=(g.y*(g.m.length-1)+q.y)/g.m.length}else cl.push({x:q.x,y:q.y,m:[q.c]})}
   for(const g of cl){const one=g.m.length===1,lab=one?g.m[0].n:g.m[0].n+' +'+(g.m.length-1);
     sug+=`<g data-act="${one?'addcity':'cluster'}" data-v="${esc(g.m.map(c=>c.n).join('|'))}" style="cursor:pointer" role="button" aria-label="${one?'Add '+esc(lab):esc(g.m.map(c=>c.n).join(', '))}"><circle cx="${g.x.toFixed(1)}" cy="${g.y.toFixed(1)}" r="16" fill="transparent"/>${one?`<circle cx="${g.x.toFixed(1)}" cy="${g.y.toFixed(1)}" r="5.5" fill="#1A2847" stroke="#A9B4D6" stroke-width="1.6"/>`:`<circle cx="${g.x.toFixed(1)}" cy="${g.y.toFixed(1)}" r="9" fill="none" stroke="#A9B4D6" stroke-opacity=".45" stroke-width="1.4"/><circle cx="${g.x.toFixed(1)}" cy="${g.y.toFixed(1)}" r="5.5" fill="#1A2847" stroke="#A9B4D6" stroke-width="1.6"/>`}</g>`;
-    const r=one?9:13,tw=lab.length*6+4;let x0,x1,anc;const H=(a,b)=>all.some(o=>o.p.x+11>a&&o.p.x-11<b&&Math.abs(o.p.y-g.y)<14)||cl.some(o=>o!==g&&o.x+7>a&&o.x-7<b&&Math.abs(o.y-g.y)<11)||labs.some(l=>l.x1>a&&l.x0<b&&Math.abs(l.y-g.y)<12);
+    const r=one?9:13,tw=textW(lab,11,600)+6;let x0,x1,anc;const H=(a,b)=>all.some(o=>o.p.x+11>a&&o.p.x-11<b&&Math.abs(o.p.y-g.y)<14)||cl.some(o=>o!==g&&o.x+7>a&&o.x-7<b&&Math.abs(o.y-g.y)<11)||labs.some(l=>l.x1>a&&l.x0<b&&Math.abs(l.y-g.y)<16);
     if(g.x+r+tw<w&&!H(g.x+r-1,g.x+r+tw)){x0=g.x+r;x1=x0+tw;anc='start'}else if(g.x-r-tw>0&&!H(g.x-r-tw,g.x-r+1)){x1=g.x-r;x0=x1-tw;anc='end'}else continue;
-    labs.push({x0,x1,y:g.y});sugT+=`<text x="${(anc==='start'?x0:x1).toFixed(1)}" y="${(g.y+4).toFixed(1)}" text-anchor="${anc}" font-size="11" font-weight="600" fill="#A9B4D6" paint-order="stroke" stroke="#1A2847" stroke-width="3.5" font-family="Figtree,sans-serif" pointer-events="none">${esc(lab)}</text>`}
-  pins=sug+pins+sugT;
-  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Route map"><rect width="${w}" height="${h}" fill="#18264A"/>${land}${names}${route}${pins}</svg>`;
+    labs.push({x0,x1,y:g.y});sugT+=`<text x="${(anc==='start'?x0:x1).toFixed(1)}" y="${(g.y+4).toFixed(1)}" text-anchor="${anc}" font-size="11" font-weight="600" fill="#A9B4D6" paint-order="stroke" stroke="#1A2847" stroke-width="3.5" font-family="-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif" pointer-events="none">${esc(lab)}</text>`}
+  pins=vias+sug+pins+sugT;
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Route map" data-box='${JSON.stringify(lastBox)}' data-a='${esc(JSON.stringify([w,h,opt]))}'>${GLON?'':`<rect width="${w}" height="${h}" fill="#18264A"/>`}${land}${names}${route}${pins}</svg>`;
 }
 
 // ---------- screens ----------
@@ -682,7 +1606,7 @@ V.start=()=>`<div class="pad grow start-c" style="display:flex;flex-direction:co
   <button class="btn press" data-act="new">Start a trip</button>
   <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span class="faint small" style="flex-basis:100%">Or try one:</span><button class="sug press" data-act="ex" data-v="vn">Vietnam &amp; Thailand</button><button class="sug press" data-act="ex" data-v="kj">Korea &amp; Japan</button></div>
   ${S.trip&&S.trip.stops.length?`<button class="link" data-act="go" data-v="trip">Back to ${esc(S.trip.name)}</button>`:''}</div>
-  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.3 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
+  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.23 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
 V.where=()=>{const t=T();return `<div class="pad row">${back('start')}${steps(1)}</div>
   <div class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
   <h1>Where are you going?</h1>
@@ -724,7 +1648,7 @@ const demo=`<div class="demo" role="img" aria-label="Example: Seoul 5 nights, th
 function stopRow(s){const p=findCity(s.name),open=openStop===s.i;return `<div class="swipe" data-i="${s.i}"><div class="del" aria-hidden="true">Remove</div><div class="stop${open?' open':''}"><button class="handle" data-drag="${s.i}" aria-label="Drag to reorder ${esc(s.name)}"><svg width="10" height="16" viewBox="0 0 12 18" fill="#5D6A92" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg></button>
   <span style="width:10px;height:10px;border-radius:5px;background:${s.col||'#4DA3FF'};flex:none;margin:0 4px"></span>
   <div class="grow" data-act="expand" data-i="${s.i}" role="button" tabindex="0" aria-expanded="${open}" aria-label="${esc(s.name)}, ${pl(s.n,'night')}" style="cursor:pointer"><b style="font-size:16px">${esc(s.name)}</b>${p?'':'<div class="tiny faint">Not on the map yet</div>'}</div>
-  ${open?`<div class="step"><button data-act="n" data-i="${s.i}" data-v="-1" aria-label="One night less in ${esc(s.name)}">${s.n===1?'×':'−'}</button><span class="num">${s.n}</span><button data-act="n" data-i="${s.i}" data-v="1" aria-label="One more night in ${esc(s.name)}" ${N()-placed()<=0?'aria-disabled="true" style="opacity:.35"':''}>+</button></div>`:`<button data-act="expand" data-i="${s.i}" style="background:none;border:0;cursor:pointer;text-align:right;min-width:52px;min-height:44px" aria-label="Change nights in ${esc(s.name)}"><span class="num" style="font-size:20px;font-weight:600">${s.n}</span> <span class="tiny faint">${s.n===1?'night':'nights'}</span><span style="display:block;font-size:12px;font-weight:500;color:#A9B4D6;white-space:nowrap">${dr(s.a,s.b)}</span></button>`}
+  ${open?`<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="step"><button data-act="n" data-i="${s.i}" data-v="-1" aria-label="One night less in ${esc(s.name)}">${s.n===1?'×':'−'}</button><span class="num">${s.n}</span><button data-act="n" data-i="${s.i}" data-v="1" aria-label="One more night in ${esc(s.name)}" ${N()-placed()<=0?'aria-disabled="true" style="opacity:.35"':''}>+</button></div>${s.a?`<span class="tiny mute">${rng(s.a,s.b)}</span>`:''}</div>`:`<button data-act="expand" data-i="${s.i}" style="background:none;border:0;cursor:pointer;text-align:right;min-width:52px;min-height:44px" aria-label="Change nights in ${esc(s.name)}"><span class="num" style="font-size:20px;font-weight:600">${s.n}</span> <span class="tiny faint">${s.n===1?'night':'nights'}</span><span style="display:block;font-size:12px;font-weight:500;color:#A9B4D6;white-space:nowrap">${dr(s.a,s.b)}</span></button>`}
   ${open?`<div class="row" style="flex-basis:100%;gap:8px;padding:8px 0 2px 48px"><button class="btn sm ghost press" style="height:36px" data-act="edit" data-i="${s.i}">Change place</button><button class="btn sm press" style="height:36px;background:none;border:1px solid var(--line2);color:#FF8A8A" data-act="rm" data-i="${s.i}">Remove</button></div>`:''}</div></div>`}
 
 // ---------- smart transfer tips (experiment) ----------
@@ -747,11 +1671,13 @@ function wayTags(list){const hs=list.map(x=>x.hh),fin=hs.filter(v=>v!=null),min=
   let fi=-1;if(min!=null){fi=hs.indexOf(min);tags[fi].push('Fastest')}
   if(fi>=0&&list[fi].chg){const e=list.findIndex((x,k)=>k!==fi&&!x.chg&&!x.alt);if(e>=0)tags[e].push('Easiest')}
   list.forEach((x,k)=>{if(x.alt)tags[k].push(x.alt)});return tags}
-function tipFor(a,b){const A=findCity(a.name),B=findCity(b.name),an=A?A.n:a.name,bn=B?B.n:b.name;
+function tipFor(a,b){if(viaFor(a,b))return null;const A=findCity(a.name),B=findCity(b.name),an=A?A.n:a.name,bn=B?B.n:b.name;
   return TIPS.find(x=>(x.t===bn&&x.f.includes(an))||(x.both&&x.f.includes(bn)&&x.t===an))||null}
 const BULB='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>';
 function tipLine(a,b){const x=tipFor(a,b);if(!x)return '';return `<div class="tipw" style="margin:-4px 0 4px 35px;padding:0 0 8px 20px;border-left:2px dotted #3C5088"><button data-act="tipx" aria-expanded="false" class="press" style="display:flex;align-items:center;gap:6px;border:0;background:rgba(255,177,92,.12);color:#FFB15C;border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left">${BULB}<span>Or: ${esc(x.title)} · ${esc(x.gain)}</span></button><p class="small mute tipd" hidden style="margin:8px 0 0;line-height:1.4">${esc(x.d)} <span class="faint">Book it in Book › Ways.</span></p></div>`}
-function hopRow(a,b,coach){const h=hop(a,b);if(!h)return '';return `<div class="hop" title="${h.est?'Estimate from the distance':''}">${ico(h.m,'#7F8BB3',16)}<span>${nob(h.t)}${h.est?' *':''}</span></div>${coach?`<div class="coach" role="note"><b>How to get from ${esc(a.name)} to ${esc(b.name)}.</b> A * means it’s a guess from the distance. <button class="link" style="min-height:28px;padding:0 0 0 4px;color:#2E7BFF" data-act="tip">OK</button></div>`:''}`}
+function hopRow(a,b,coach){const h=hop(a,b);if(!h)return '';const w=b&&b.i?wayOf(b.i):null;
+  if(w)return w.legs.map((l,k)=>`${k?`<div class="hop" style="color:#EEF2FF;font-style:normal;gap:8px"><span style="width:11px;height:11px;border-radius:6px;border:2px solid #4DA3FF;background:var(--bg);flex:none;margin-left:-26px;margin-right:9px"></span><b style="font-size:13px">${esc(l.from)}</b><span class="tiny faint">passing through</span></div>`:''}<div class="hop">${ico(l.m,'#7F8BB3',16)}<span>${nob(l.d)}${!k&&w.night?' · overnight':''}</span></div>`).join('');
+  return `<div class="hop" title="${h.est?'Estimate from the distance':''}">${ico(h.m,'#7F8BB3',16)}<span>${nob(h.t)}${h.est?' *':''}</span></div>${coach?`<div class="coach" role="note"><b>How to get from ${esc(a.name)} to ${esc(b.name)}.</b> A * means it’s a guess from the distance. <button class="link" style="min-height:28px;padding:0 0 0 4px;color:#2E7BFF" data-act="tip">OK</button></div>`:''}`}
 V.stops=()=>{const t=T(),st=timeline(),n=N(),p=placed(),left=n-p;
   const multiC=countriesInTrip().length>1;
   const nOf=cc=>st.filter(x=>x.cc===cc).reduce((a,x)=>a+x.n,0);
@@ -780,12 +1706,12 @@ function pickList(q){q=q.trim().toLowerCase();const t=T(),inTrip=n=>t.stops.some
   const chip=n=>`<button class="sug pk" data-act="pick" data-v="${esc(n)}" aria-pressed="false">${esc(n)}${n==='Ho Chi Minh City'?' <span class="faint">(Saigon)</span>':''}${inTrip(n)?' · in trip':''}</button>`;
   const group=(title,names)=>names.length?`<p class="tiny faint" style="margin:16px 0 8px;font-weight:600">${esc(title)}</p><div class="row" style="flex-wrap:wrap;gap:8px">${names.map(chip).join('')}</div>`:'';
   let html='';
-  if(q){const nq=norm(q),m=C.filter(c=>norm(c.n).includes(nq)||c.al.some(a=>norm(a).includes(nq))).slice(0,14);html=group('Results',m.map(c=>c.n));
+  if(q){const nq=norm(q),sc=c=>{const n=norm(c.n);return (n===nq?0:n.startsWith(nq)?1:2)*10+(c.x?1:0)},m=C.filter(c=>norm(c.n).includes(nq)||c.al.some(a=>norm(a).includes(nq))).sort((a,b)=>sc(a)-sc(b)||(b.p||1e9)-(a.p||1e9)).slice(0,14);html=group('Results',m.map(c=>c.n));
     if(!m.length)html+=`<div class="row" style="margin-top:8px"><button class="sug pk" data-act="pick" data-v="${esc(q.replace(/\b\w/g,x=>x.toUpperCase()))}" aria-pressed="false">+ “${esc(q)}” · not on our map yet</button></div>`;
     if(!m.length&&findCity(q)===null&&!q)html='';}
   else{const cs=t.countries.length?t.countries:[...new Set(t.stops.map(s=>(findCity(s.name)||{}).c).filter(Boolean))];
     if(pickFocus.length)html+=group('Around here',pickFocus);
-    html+=cs.map(c=>group(CN[c],C.filter(x=>x.c===c&&!pickFocus.includes(x.n)).map(x=>x.n))).join('');
+    html+=cs.map(c=>group(CN[c],C.filter(x=>x.c===c&&!x.x&&!pickFocus.includes(x.n)).map(x=>x.n))).join('');
     if(!cs.length)html='<p class="small mute">Search for any city above.</p>'}
   $('plist').innerHTML=html;paintPicks()}
 function paintPicks(){document.querySelectorAll('.pk').forEach(b=>{const on=browseSel.includes(b.dataset.v);b.setAttribute('aria-pressed',on);b.style.background=on?'#2B4A85':'none';b.style.color=on?'var(--ink)':'';b.style.borderColor=on?'var(--sky)':''});
@@ -825,13 +1751,14 @@ V.trip=()=>{const t=T(),st=timeline(),bk=st.filter(s=>s.booked).length;
   return `<div class="pad" style="display:flex;flex-direction:column;gap:12px">
   <div><h1 style="font-size:28px">Book your trip</h1><p class="small mute" style="margin:8px 0 0">${esc(t.name)} · ${bk?`${bk} of ${st.length} stays booked`:'Nothing booked yet'}</p></div>
   ${bookSeg()}
-  ${(S.bview||'all')==='all'?`${nextStep()}<div>${routeHTML()}</div>`:`${S.bview==='stays'?staysList(st):movesList(st)}<p class="tiny faint" style="margin:4px 0 0;text-align:center">Saved on this phone. Works with no signal.</p>`}</div>`};
-function bookSeg(){const bv=S.bview||'all';return `<div role="tablist" style="display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line2)">${[['all','All'],['stays','Stays'],['moves','Getting around']].map(([k,l])=>`<button role="tab" data-act="bview" data-v="${k}" aria-selected="${bv===k}" style="flex:${k==='moves'?1.5:1};height:40px;border-radius:12px;border:0;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap;${bv===k?'background:#2B4A85;color:var(--ink)':'background:none;color:#7F8BB3'}">${l}</button>`).join('')}</div>`}
+  ${(S.bview||'all')==='all'?`${nextStep()}<div>${routeHTML()}</div>`:S.bview==='extra'?extrasHTML(st):`${S.bview==='stays'?staysList(st):movesList(st)}<p class="tiny faint" style="margin:4px 0 0;text-align:center">Saved on this phone. Works with no signal.</p>`}</div>`};
+function bookSeg(){const bv=S.bview||'all';return `<div role="tablist" style="display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line2)">${[['all','All'],['stays','Stays'],['moves','Transport'],['extra','Extras']].map(([k,l])=>`<button role="tab" data-act="bview" data-v="${k}" aria-selected="${bv===k}" style="flex:${k==='moves'?1.25:1};min-width:0;padding:0 4px;height:40px;border-radius:12px;border:0;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap;${bv===k?'background:#2B4A85;color:var(--ink)':'background:none;color:#7F8BB3'}">${l}</button>`).join('')}</div>`}
 V.cal=()=>{const t=T(),st=timeline(),map={},cross={},multi=countriesInTrip().length>1,evd={};st.forEach(z=>eventsFor(z).forEach(({e,days})=>days.forEach(d=>{if(evd[d]!=='heads')evd[d]=e.t;evd[d+'n']=(evd[d+'n']?evd[d+'n']+', ':'')+e.n})));st.forEach((s,j)=>{for(let k=0;k<s.n;k++)map[add(s.a,k)]=s;if(multi&&j>0&&st[j-1].cc!==s.cc)cross[s.a]=s.cc});const end=[t.home,st.length?st[st.length-1].b:t.home].sort().pop();
   let out='',d=D(t.land);d.setUTCDate(1);const stop=D(end);
   while(d<=stop){const y=d.getUTCFullYear(),m=d.getUTCMonth(),first=new Date(Date.UTC(y,m,1)).getUTCDay(),days=new Date(Date.UTC(y,m+1,0)).getUTCDate();let cells='<span></span>'.repeat(first);
     for(let k=1;k<=days;k++){const s=iso(new Date(Date.UTC(y,m,k))),x=map[s],inTrip=s>=t.land&&s<t.home;let sty='color:#5D6A92';
       if(x&&s>=t.home)sty='background:repeating-linear-gradient(45deg,#FFB15C33 0 4px,transparent 4px 8px);color:var(--warn);box-shadow:inset 0 0 0 1.5px var(--warn)';
+      else if(x&&nightOut(x.i)&&s===add(x.b,-1))sty=`background:repeating-linear-gradient(135deg,${x.col} 0 5px,#2B3C66 5px 10px);color:#16213B;flex-direction:column;line-height:1.05`;
       else if(x)sty=`background:${x.col};color:#16213B;flex-direction:column;line-height:1.05`;else if(inTrip)sty='box-shadow:inset 0 0 0 1.5px var(--warn);color:var(--warn)';
       const first=x&&x.a===s&&s<t.home;
       {const before=cells.length;cells+=first&&!cross[s]?`<span style="${sty}" title="${esc(x.name)}">${k}<b style="font-size:8.5px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 2px">${esc(shortN(x.name))}</b></span>`:cross[s]?`<span style="${sty};flex-direction:column;line-height:1;box-shadow:0 0 0 2px #EEF2FF" title="${esc(x.name)}: into ${esc(CN[cross[s]]||'')}">${k}<b style="font-size:8.5px;margin-top:1px">→${esc(shortN(x.name))}</b></span>`:`<span style="${sty}" title="${x?esc(x.name):''}">${k}</span>`;if(x&&s<t.home)cells=cells.slice(0,before)+cells.slice(before).replace('<span ','<span data-act="openstop" data-i="'+x.i+'" ');if(evd[s]){const g=EVTAG[evd[s]];cells=cells.slice(0,-7)+`<i aria-label="${esc(evd[s+'n'])}" title="${esc(evd[s+'n'])}" style="position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:4px;background:${g[1]};box-shadow:0 0 0 2px #16213B"></i></span>`}}}
@@ -894,7 +1821,7 @@ function compareHTML(a,b,dt,m){const fly=m==='plane',ground=m!=='plane';const sl
   if(ground)R.push(['12Go',m==='boat'?'Ferries and boat + bus combos':m==='train'?'Trains, with seat types':'Buses and minivans',bookURL('bus',a.name,b.name,dt)]);if(m==='pin'){R.push(['Google Flights','If you want to fly','https://www.google.com/travel/flights?q='+encodeURIComponent('Flights from '+a.name+' to '+b.name+' on '+dt)])}
   R.push(['Rome2rio','Every way, with rough prices','https://www.rome2rio.com/map/'+encodeURIComponent(a.name)+'/'+encodeURIComponent(b.name)]);
   return `<div style="border-radius:16px;border:1px solid var(--line2);padding:4px 16px 8px"><div class="row" style="gap:8px;padding:12px 0 4px"><b class="grow">Compare prices${fly?' · Flights':m==='boat'?' · Ferries':m==='train'?' · Trains':m==='bus'?' · Buses':''}</b><span class="tiny faint">${R.length} sites</span></div>${R.map(([n,d,u])=>`<a href="${u}" target="_blank" rel="noopener" class="press row" style="gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none"><span class="grow"><b style="display:block;font-size:15px">${n}</b><span class="tiny mute">${d}</span></span><span style="color:var(--sky);font-weight:600;font-size:14px">Open ›</span></a>`).join('')}<p class="tiny faint" style="margin:4px 0 0">Each one opens with your route and date filled in.</p></div>`}
-function ticketSheet(i){const st=timeline(),b=st[i],a=st[i-1];if(!a||!b)return;const k=T().stops[i].tk||{};
+function ticketSheet(i,l){const st=timeline();let b=st[i],a=st[i-1];if(!a||!b)return;const W=l!=null?wayOf(i):null;if(W&&W.legs[l]){a={name:W.legs[l].from};b={name:W.legs[l].to,a:l===0&&W.night?add(st[i].a,-1):st[i].a}}else l=null;const k=(l!=null?legState(i)[l].tk:T().stops[i].tk)||{};
   openSheet(`<h2>Your ticket: ${esc(a.name)} → ${esc(b.name)}</h2><p class="small mute" style="margin:4px 0 16px">${fd(b.a)}</p>
   <form id="tForm" style="display:flex;flex-direction:column;gap:12px" novalidate>
   <label class="small" style="display:flex;flex-direction:column;gap:6px;font-weight:600">Flight, bus or ferry <span class="tiny faint" style="font-weight:500">Number or company</span><input name="w" value="${esc(k.w||'')}" placeholder="e.g. VN 1234, Lomprayah…" autocomplete="off" style="height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:16px"></label>
@@ -902,13 +1829,14 @@ function ticketSheet(i){const st=timeline(),b=st[i],a=st[i-1];if(!a||!b)return;c
   <label class="small" style="display:flex;flex-direction:column;gap:6px;font-weight:600">Booking code <span class="tiny faint" style="font-weight:500">Optional</span><input name="c" value="${esc(k.c||'')}" placeholder="e.g. X7K2QP…" autocomplete="off" spellcheck="false" style="height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:16px"></label>
   <label class="small" style="display:flex;flex-direction:column;gap:6px;font-weight:600">Link to the ticket <span class="tiny faint" style="font-weight:500">Optional</span><input name="u" value="${esc(k.u||'')}" placeholder="Paste the link…" autocomplete="off" style="height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:16px"></label>
   <button class="btn press" type="submit">Save</button>
-  ${T().stops[i].tb?`<button class="link" type="button" data-act="xunbook" data-i="${i}" style="color:#FF8A8A">Mark as not booked</button>`:`<button class="link" type="button" data-act="xbook" data-i="${i}">Skip, just mark it booked</button>`}</form>`);
-  $('tForm').onsubmit=ev=>{ev.preventDefault();const fd=new FormData(ev.target),g=n=>String(fd.get(n)||'').trim();snap();const s=T().stops[i];s.tk={w:g('w'),t:g('t'),c:g('c'),u:g('u')};s.tb=true;save();closeSheet();render();toast('Saved your ticket',false)}}
+  ${(l!=null?legState(i)[l].tb:T().stops[i].tb)?`<button class="link" type="button" data-act="xunbook" data-i="${i}"${l!=null?` data-l="${l}"`:''} style="color:#FF8A8A">Mark as not booked</button>`:`<button class="link" type="button" data-act="xbook" data-i="${i}"${l!=null?` data-l="${l}"`:''}>Skip, just mark it booked</button>`}</form>`);
+  $('tForm').onsubmit=ev=>{ev.preventDefault();const fd=new FormData(ev.target),g=n=>String(fd.get(n)||'').trim();snap();const s=T().stops[i];const tk={w:g('w'),t:g('t'),c:g('c'),u:g('u')};if(l!=null){const LS=legState(i);LS[l].tk=tk;LS[l].tb=true;s.tb=LS.every(x=>x.tb)}else{s.tk=tk;s.tb=true}save();closeSheet();render();toast('Saved your ticket',false)}}
 function xferSheet(i){const st=timeline(),b=st[i],a=st[i-1];if(!a||!b)return;$('sheet').classList.add('tall');XF={a,b,dt:b.a};const o=xferOptions(a,b),src=T().stops[i],qa=encodeURIComponent(a.name),qb=encodeURIComponent(b.name),dt=b.a;
   o.forEach(x=>{const L=x.legs.join(' ');x.hh=/if there is one/i.test(L)?null:(x.h!=null?x.h:ph(L));x.chg=x.legs.length>1||/then|via|change|\+/i.test(x.title+' '+L)});const TG=wayTags(o);
   const card=(x,k)=>`<button data-act="waysel" data-m="${x.m}" aria-pressed="${!k}" class="press wopt" style="width:100%;text-align:left;color:var(--ink);cursor:pointer;font:inherit;border-radius:16px;${k?'border:1px solid var(--line2);background:var(--card2)':'border:1px solid var(--sky);background:#22305A'};padding:12px 16px"><div class="row" style="gap:8px">${ico(x.m,'#A9B4D6',18)}<b class="grow">${esc(x.title)}</b>${TG[k].map(tagH).join('')}</div>${x.legs.map(l=>`<div class="small mute" style="margin:8px 0 0 28px">${nob(l)}</div>`).join('')}${x.h&&x.legs.length>1?`<div class="tiny faint" style="margin:8px 0 0 28px">${hrs(x.h).replace(/^a/,'A')} door to door, with the change</div>`:''}</button>`;
   const anyFly=o.some(x=>x.m==='plane');
   openSheet(`<h2>${esc(a.name)} → ${esc(b.name)}</h2><p class="small mute" style="margin:4px 0 16px">You move on ${fd(dt)}. ${src.tb?'':ADV[o[0].m]||''}</p>${src.tb?(()=>{const k=src.tk||{};return `<div style="border-radius:16px;border:1px solid rgba(61,217,164,.4);background:rgba(61,217,164,.08);padding:12px 16px;margin-bottom:16px"><div class="row" style="gap:8px"><b class="grow">${k.w?esc(k.w):'Booked'}${k.t?' · '+esc(k.t):''}</b><span class="tag" style="background:rgba(61,217,164,.16);color:var(--ok)">Booked</span></div>${k.c?`<p class="small" style="margin:6px 0 0;color:#C9D2EE">Booking code <b style="user-select:all">${esc(k.c)}</b></p>`:''}${/^https?:\/\//.test(k.u||'')?`<a href="${esc(k.u)}" target="_blank" rel="noopener" class="small" style="display:inline-block;margin-top:6px;color:var(--sky);font-weight:600">Open the ticket ›</a>`:''}</div>`})():''}
+  ${(()=>{const v=viaFor(a,b);if(!v)return '';const cur=wayOf(i);return `<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px">${v.e.o.map((x,k)=>{const on=cur&&cur.o===x,L=viaLegs(v,x);return `<button data-act="waypick" data-i="${i}" data-o="${k}" aria-pressed="${!!on}" class="press" style="width:100%;text-align:left;color:var(--ink);cursor:pointer;font:inherit;border-radius:16px;${on?'border:2px solid var(--sky);background:#22305A;padding:11px 15px':'border:1px solid var(--line2);background:var(--card2);padding:12px 16px'}"><div class="row" style="gap:8px">${ico(L[0].m,'#A9B4D6',18)}<b class="grow">${esc(x.title)}</b>${x.tag?tagH(x.tag):''}</div><div class="small" style="margin:8px 0 0 28px;color:#C9D2EE;display:flex;flex-wrap:wrap;align-items:center;gap:6px">${esc(L[0].d)}<span style="border:1px solid #4DA3FF;color:#4DA3FF;border-radius:10px;padding:0 7px;font-size:12px">${esc(L[0].to)}</span>${esc(L[1].d)}</div>${x.night?'<div class="tiny faint" style="margin:6px 0 0 28px">You sleep on the train · 2 tickets to book</div>':'<div class="tiny faint" style="margin:6px 0 0 28px">2 tickets to book</div>'}</button>`}).join('')}${cur?`<button class="link" data-act="waypick" data-i="${i}" data-o="-1" style="align-self:flex-start">Use the usual way instead</button>`:''}</div>`})()}
   <div id="estBox" style="display:${src.ai&&src.ai.k==='v2:'+a.name+'>'+b.name?'none':'flex'};flex-direction:column;gap:8px;max-height:46vh;overflow:auto">${o.map(card).join('')}</div>
   ${(()=>{const x=tipFor(a,b);if(!x)return '';return `<button data-act="waysel" data-m="${x.m}" aria-pressed="false" class="press wopt" style="width:100%;text-align:left;color:var(--ink);cursor:pointer;font:inherit;border-radius:16px;border:1px solid var(--line2);background:var(--card2);padding:12px 16px;margin-top:8px"><div class="row" style="gap:8px">${ico(x.m,'#A9B4D6',18)}<b class="grow">${nob(x.title)}</b>${tagH(x.tag)}</div><div class="small" style="margin:8px 0 0 28px;color:#C9D2EE">${nob(x.slow)}</div><div class="small mute" style="margin:4px 0 0 28px">${nob(x.d)}</div></button>`})()}
   <div id="aiBox" style="margin-top:12px">${src.ai&&src.ai.k==='v2:'+a.name+'>'+b.name?aiHTML(src.ai.d,a.name,b.name,dt):''}</div>
@@ -932,17 +1860,47 @@ V.book=()=>{const t=T(),st=timeline();if(!st.length)return `<div class="pad"><h1
   <div><p class="tiny faint" style="margin:0 0 8px">Getting there and where you sleep. Dashed means still to book.</p>${rows}</div>
   </div>`};
 
+// ---------- 3.0.21: eSIM card in Book. Travelpayouts partner links (project Nite). One link per provider for now; per-country deep links need the links API (server side) ----------
+const ESIM=[{n:'Airalo',u:'https://airalo.tpo.lv/0bt3tJ1l'},{n:'Saily',u:'https://saily.tpo.lv/9SaEzm8q'},{n:'Yesim',u:'https://yesim.tpo.lv/mATwgFnR'}];
+const REGION={asia:'VN TH LA KH MY SG ID PH JP KR CN TW HK IN NP LK MM BN BD BT MV TL MN'.split(' '),europe:'AL AD AT BA BE BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS SE SI SK SM UA VA TR GE'.split(' '),latam:'MX GT BZ HN SV NI CR PA CO EC PE BO CL AR UY PY BR VE GY SR CU DO HT JM PR'.split(' '),
+  africa:'MA DZ TN EG ZA KE TZ UG RW ET GH NG SN NA BW ZM ZW MZ MG MU'.split(' '),mideast:'AE OM QA BH KW SA JO IL LB IQ'.split(' ')};
+const RNAME={asia:'Asia',europe:'Europe',latam:'Latin America',africa:'Africa',mideast:'Middle East'};
+function esimCard(st){const runs={};st.forEach(z=>{if(!z.cc)return;const r=runs[z.cc];if(!r)runs[z.cc]={a:z.a,b:z.b};else{if(z.a<r.a)r.a=z.a;if(z.b>r.b)r.b=z.b}});
+  const ccs=Object.keys(runs);if(!ccs.length)return '';
+  const reg=Object.keys(REGION).find(k=>ccs.filter(c=>REGION[k].includes(c)).length>1);
+  const btn=p=>`<a href="${p.u}" target="_blank" rel="sponsored noopener" class="press" style="flex:1;height:38px;border-radius:12px;background:var(--card2);border:1px solid var(--line2);color:var(--ink);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none">${p.n}<span aria-hidden="true" style="color:var(--faint);font-size:12px">↗</span></a>`;
+  const rowsE=ccs.map(c=>`<div style="border-top:1px solid var(--line);padding-top:12px;margin-top:12px"><div class="row" style="gap:8px;margin-bottom:8px">${fl(c,13)}<b class="grow" style="font-size:15px">${esc(CN[c]||c)}</b><span class="tiny mute">${sd(runs[c].a)} – ${sd(runs[c].b)}</span></div><div class="row" style="gap:6px">${ESIM.map(btn).join('')}</div></div>`).join('');
+  return `<div style="border-radius:20px;background:var(--card);border:1px solid var(--line2);padding:16px">
+  <div class="row" style="gap:10px"><span style="width:34px;height:34px;border-radius:10px;background:rgba(46,123,255,.18);display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M9 11h6v6H9z"/></svg></span><span class="grow"><b style="display:block;font-size:17px">Data abroad · eSIM</b><span class="tiny mute">Set it up before you fly. Pick the country on their site.</span></span></div>
+  ${rowsE}
+  ${reg?`<p class="small" style="margin:12px 0 0;padding:9px 12px;border-radius:12px;background:rgba(61,217,164,.1);color:var(--ok)">More than one country in ${RNAME[reg]}? A regional plan may cost less.</p>`:''}
+  </div>`}
+// ---------- 3.0.22: Extras tab in Book: eSIM, airport pickup, luggage storage ----------
+const XCARD='border-radius:20px;background:var(--card);border:1px solid var(--line2);padding:16px';
+const xIcon=p=>`<span style="width:34px;height:34px;border-radius:10px;background:rgba(46,123,255,.18);display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg></span>`;
+const xBtn=p=>`<a href="${p.u}" target="_blank" rel="sponsored noopener" class="press" style="flex:1;height:38px;border-radius:12px;background:var(--card2);border:1px solid var(--line2);color:var(--ink);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none">${p.n}<span aria-hidden="true" style="color:var(--faint);font-size:12px">↗</span></a>`;
+const xHead=(ic,t,sub)=>`<div class="row" style="gap:10px">${xIcon(ic)}<span class="grow"><b style="display:block;font-size:17px">${t}</b><span class="tiny mute">${sub}</span></span></div>`;
+function extrasHTML(st){const first=st[0],last=st[st.length-1];
+  const pick=`<div style="${XCARD}">${xHead('<path d="M5 17h14M6 17l1.5-5h9L18 17"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/><path d="M9 12l1-3h4l1 3"/>','Airport pickup',`Land and ride straight to ${esc(first.name)}. Book ahead, pay a fixed price.`)}<div class="row" style="gap:6px;margin-top:12px">${[{n:'Kiwitaxi',u:'https://kiwitaxi.tpo.lv/O1pLRcdp'},{n:'Welcome Pickups',u:'https://tpo.lv/uUsAOZql'}].map(xBtn).join('')}</div></div>`;
+  const bag=`<div style="${XCARD}">${xHead('<rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V4h6v3M10 11v5M14 11v5"/>','Luggage storage',`Checked out but flying later? Leave your bags in ${esc(last.name)} and walk around free.`)}<div class="row" style="gap:6px;margin-top:12px">${xBtn({n:'Radical Storage',u:'https://radicalstorage.tpo.lv/XRKKo2tH'})}</div></div>`;
+  return `<div style="display:flex;flex-direction:column;gap:12px"><p class="tiny faint" style="margin:0;text-align:center">Booking through these links supports NITE (we earn a commission)</p>${esimCard(st)}${pick}${bag}</div>`}
+
 
 // ---------- bookings: stays and getting around (experiment v89) ----------
 const BKC='border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;';
 const bkDone='background:var(--card);border:1px solid var(--line2);',bkTodo='background:none;border:1.5px dashed #3C5088;';
 const miniBtn=(act,i,lab,main)=>`<button class="press" data-act="${act}" data-i="${i}" style="flex:1;height:38px;border-radius:12px;cursor:pointer;font-weight:600;font-size:14px;${main?'background:var(--blue);color:#fff;border:0':'background:var(--card2);color:var(--ink);border:1px solid var(--line2)'}">${lab}</button>`;
-function staysList(st){return `<div style="display:flex;flex-direction:column;gap:10px">${st.map((z,i)=>{const H=T().stops[i].hotel,top=`<div class="row" style="gap:10px"><span style="width:9px;height:9px;border-radius:5px;background:${z.col};flex:none"></span><b class="grow" style="font-size:16px">${esc(z.name)}</b><span class="tiny mute" style="white-space:nowrap">${sd(z.a)} – ${sd(z.b)} · ${pl(z.n,'night')}</span></div>`;
+function staysList(st){return `<div style="display:flex;flex-direction:column;gap:10px">${st.map((z,i)=>{const H=T().stops[i].hotel,top=`<div class="row" style="gap:10px"><span style="width:9px;height:9px;border-radius:5px;background:${z.col};flex:none"></span><b class="grow" style="font-size:16px">${esc(z.name)}</b><span class="tiny mute" style="white-space:nowrap">${nightOut(i)?`${sd(z.a)} – ${sd(add(z.b,-1))} · ${pl(Math.max(0,z.n-1),'night')}`:`${sd(z.a)} – ${sd(z.b)} · ${pl(z.n,'night')}`}</span></div>${nightOut(i)?`<span class="tiny faint" style="margin-left:19px">Your last night here is on the night train</span>`:''}`;
   if(!z.booked)return `<div style="${BKC}${bkTodo}">${top}<span class="small" style="color:var(--warn);margin-left:19px">Not booked yet</span><div class="row" style="gap:8px;margin-top:6px">${miniBtn('stay',i,'Find a stay')}${miniBtn('hotel',i,'Already booked')}</div></div>`;
   const ph=photoSrc(z.name,1080),pbg=ph?`background:linear-gradient(180deg,rgba(8,14,32,0) 0%,rgba(8,14,32,.1) 70px,rgba(12,20,42,.88) 150px,rgba(14,22,46,.97) 100%),url('${ph}') center 30%/cover no-repeat;border:1px solid rgba(255,255,255,.1);padding-top:120px;justify-content:flex-end;box-shadow:0 10px 28px rgba(0,0,0,.3);text-shadow:0 1px 2px rgba(0,0,0,.35);`:bkDone,cr=ph?`<span style="position:absolute;top:10px;right:12px;font-size:10px;opacity:.75">${photoCredit(z.name)}</span>`:'';
   if(!H)return `<div style="${BKC}${pbg}position:relative">${cr}${top}<span class="small" style="color:var(--ok);margin-left:19px">Booked</span><button class="link" data-act="hotel" data-i="${i}" style="align-self:flex-start;margin-left:19px;padding:0;min-height:32px">Add the address and confirmation</button></div>`;
   return `<div style="${BKC}${pbg}position:relative">${cr}${top}<div style="margin-left:19px"><b style="display:block;font-size:${ph?20:15}px;letter-spacing:-.01em;margin-top:${ph?2:0}px">${esc(H.n)}</b>${H.a?`<span class="small" style="display:block;margin-top:2px;color:#C9D2EE;white-space:pre-line;user-select:all">${esc(H.a)}</span>`:''}${H.c?`<span class="small mute" style="display:block;margin-top:2px">Confirmation <b style="color:#C9D2EE;user-select:all;font-variant-numeric:tabular-nums">${esc(H.c)}</b></span>`:''}</div><div class="row" style="gap:8px;margin-top:6px">${miniBtn('driver',i,'Show to driver',1)}${miniBtn('hotel',i,'Edit')}</div></div>`}).join('')}</div>`}
+const miniL=(act,i,l,lab,main)=>miniBtn(act,i,lab,main).replace('data-i="'+i+'"','data-i="'+i+'" data-l="'+l+'"');
 function movesList(st){const out=[];st.forEach((z,i)=>{if(!i)return;const a=st[i-1],h=hop(a,z);if(!h)return;const s=T().stops[i],k=s.tk||{};
+  const W=wayOf(i);if(W){const LS=legState(i);W.legs.forEach((l,n)=>{const ks=LS[n].tk||{},dt=n===0&&W.night?add(z.a,-1):z.a,za={name:l.to,a:dt},aa={name:l.from},hl={t:l.d,m:l.m};
+      const top=`<div class="row" style="gap:10px">${ico(l.m,LS[n].tb?'#3DD9A4':'#A9B4D6',18)}<b class="grow" style="font-size:16px">${esc(l.from)} → ${esc(l.to)}</b><span class="tiny mute" style="white-space:nowrap">${sd(dt)}${n===0&&W.night?' · night':''}</span></div>`;
+      if(!LS[n].tb)out.push(`<div style="${BKC}${bkTodo}">${top}<span class="small mute" style="margin-left:28px">${nob(l.d)} · part ${n+1} of 2</span><span class="small" style="color:var(--warn);margin-left:28px">Not booked yet</span><div class="row" style="gap:8px;margin-top:6px">${miniBtn('xfer',i,'See ways')}${miniL('ticket',i,n,'Already booked')}</div></div>`);
+      else out.push(passCard(aa,za,i,hl,ks,n))});return}
   const top=`<div class="row" style="gap:10px">${ico(h.m,s.tb?'#3DD9A4':'#A9B4D6',18)}<b class="grow" style="font-size:16px">${esc(a.name)} → ${esc(z.name)}</b><span class="tiny mute" style="white-space:nowrap">${sd(z.a)}${s.tb&&k.t?' · '+esc(k.t):''}</span></div>`;
   if(!s.tb)out.push(`<div style="${BKC}${bkTodo}">${top}<span class="small mute" style="margin-left:28px">${nob(h.t)}</span><span class="small" style="color:var(--warn);margin-left:28px">Not booked yet</span><div class="row" style="gap:8px;margin-top:6px">${miniBtn('xfer',i,'See ways')}${miniBtn('ticket',i,'Already booked')}</div></div>`);
   else out.push(passCard(a,z,i,h,k));if(0)out.push(`<div style="${BKC}${bkDone}">${top}<div style="margin-left:28px">${k.w?`<b style="display:block;font-size:15px">${esc(k.w)}</b>`:`<span class="small" style="color:var(--ok)">Booked</span>`}${k.c?`<span class="small mute" style="display:block;margin-top:2px">Booking code <b style="color:#C9D2EE;user-select:all">${esc(k.c)}</b></span>`:''}</div><div class="row" style="gap:8px;margin-top:6px">${/^https?:\/\//.test(k.u||'')?`<a href="${esc(k.u)}" target="_blank" rel="noopener" class="press" style="flex:1;height:40px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;text-decoration:none">Open ticket</a>`:''}${miniBtn('ticket',i,k.w||k.c?'Edit':'Add details')}</div></div>`)});
@@ -951,7 +1909,7 @@ function movesList(st){const out=[];st.forEach((z,i)=>{if(!i)return;const a=st[i
 // ---------- 2.0.2: a booked move shows as a boarding pass ----------
 const IATA={'Ho Chi Minh City':'SGN','Hanoi':'HAN','Da Nang':'DAD','Hoi An':'DAD','Da Lat':'DLI','Phu Quoc':'PQC','Nha Trang':'CXR','Hue':'HUI','Bangkok':'BKK','Chiang Mai':'CNX','Chiang Rai':'CEI','Phuket':'HKT','Krabi':'KBV','Koh Samui':'USM','Surat Thani':'URT','Luang Prabang':'LPQ','Vientiane':'VTE','Siem Reap':'SAI','Phnom Penh':'PNH','Manila':'MNL','El Nido':'ENI','Coron':'USU','Siargao':'IAO','Cebu':'CEB','Bali':'DPS','Singapore':'SIN','Kuala Lumpur':'KUL','Tokyo':'HND','Osaka':'KIX','Fukuoka':'FUK','Hiroshima':'HIJ','Sapporo':'CTS','Seoul':'ICN','Busan':'PUS','Jeju':'CJU','Beijing':'PEK','Shanghai':'PVG','Chengdu':'TFU',"Xi'an":'XIY','Delhi':'DEL','Goa':'GOI','Kathmandu':'KTM','Pokhara':'PKR','Colombo':'CMB','Lima':'LIM','Cusco':'CUZ','La Paz':'LPB','Buenos Aires':'EZE','Bariloche':'BRC','El Calafate':'FTE','Ushuaia':'USH','Santiago':'SCL','Bogotá':'BOG','Medellín':'MDE','Cartagena':'CTG','Mexico City':'MEX','Oaxaca':'OAX','Cancún':'CUN','Havana':'HAV','Rome':'FCO','Florence':'FLR','Venice':'VCE','Athens':'ATH','Santorini':'JTR','Naxos':'JNX','Barcelona':'BCN','Madrid':'MAD','Seville':'SVQ','Lisbon':'LIS','Porto':'OPO'};
 function addTime(t,h){const m=String(t||'').match(/^(\d{1,2}):(\d{2})/);if(!m||h==null)return '';let x=(+m[1])*60+(+m[2])+Math.round(h*60);x=((x%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
-function passCard(a,z,i,h,k){const fly=h.m==='plane',A=fly&&IATA[a.name],B=fly&&IATA[z.name],hh=ph(h.t),arr=addTime(k.t,hh);
+function passCard(a,z,i,h,k,l){const LD=l!=null?` data-l="${l}"`:'';const fly=h.m==='plane',A=fly&&IATA[a.name],B=fly&&IATA[z.name],hh=ph(h.t),arr=addTime(k.t,hh);
   const end=(code,name,time,right)=>`<div style="min-width:0;${right?'text-align:right':''}">${code?`<p style="margin:0;font-family:var(--display);font-weight:800;font-size:38px;line-height:1;letter-spacing:-.02em">${code}</p><p style="margin:4px 0 0;font-size:13px;color:#5B6789;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</p><p style="margin:2px 0 0;font-size:14px;font-weight:700;color:#081128;font-variant-numeric:tabular-nums">${time||'&nbsp;'}</p>`:`<p style="margin:0;font-family:var(--display);font-weight:750;font-size:21px;line-height:1.15;letter-spacing:-.015em">${esc(name)}</p><p style="margin:4px 0 0;font-size:14px;font-weight:700;color:#081128;font-variant-numeric:tabular-nums">${time||'&nbsp;'}</p>`}</div>`;
   const mid=fly?`<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#2E7BFF" style="transform:rotate(90deg)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>`:ico(h.m,'#2E7BFF',22);
   const b2=(lab,act,main)=>`<button class="press" data-act="${act}" data-i="${i}" style="height:46px;border-radius:13px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:13px;${main?'background:#2E7BFF;color:#fff':'background:#EEF2FA;color:#081128'}">${lab}</button>`;
@@ -960,7 +1918,7 @@ function passCard(a,z,i,h,k){const fly=h.m==='plane',A=fly&&IATA[a.name],B=fly&&
   <div style="padding:14px 16px 12px;display:flex;flex-direction:column;gap:10px"><p style="margin:0;font-size:12.5px;font-weight:700;color:#5B6789">${fd(z.a)}${k.w?' · '+esc(k.w):''}${k.c?` · <span style="user-select:all">${esc(k.c)}</span>`:''}</p>
   <div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px">${end(A,a.name,k.t?esc(k.t):'')}${mid}${end(B,z.name,arr?(k.t?'about ':'')+arr:'',1)}</div></div>
   <div style="position:relative;border-top:2px dashed #D5DBEA;margin:0 14px"><span style="position:absolute;left:-26px;top:-12px;width:22px;height:22px;border-radius:11px;background:var(--bg)"></span><span style="position:absolute;right:-26px;top:-12px;width:22px;height:22px;border-radius:11px;background:var(--bg)"></span></div>
-  <div style="padding:10px 16px 12px"><button class="press" data-act="ticket" data-i="${i}" style="width:100%;height:42px;border-radius:12px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:13px;background:#EEF2FA;color:#081128">Edit</button></div></div>`}
+  <div style="padding:10px 16px 12px"><button class="press" data-act="ticket" data-i="${i}"${LD} style="width:100%;height:42px;border-radius:12px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:13px;background:#EEF2FA;color:#081128">Edit</button></div></div>`}
 // ---------- photos ----------
 const IMG={'Ho Chi Minh City':'sgn','Da Lat':'dalat','Mui Ne':'muine','Phu Quoc':'pqc','Chiang Mai':'cnx','Bangkok':'bkk','Krabi':'krabi','Kyoto':'kyoto','Osaka':'osaka','Tokyo':'tokyo','Seoul':'seoul','Busan':'busan','Fukuoka':'fukuoka'};
 const UNS={
@@ -1244,12 +2202,12 @@ function render(){
   const scr=S.screen;
   $('view').innerHTML=(V[scr]||V.start)();if(scr===lastScr)$('view').scrollTop=keep;lastScr=scr;
   const tb=$('tabs');
-  const TABS=[['stops','Plan','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],['trip','Book','<path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 18h18M3 14h18M7 9V6"/>'],['share','Share','<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6"/>']];
+  const TABS=[['stops','Plan','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],['trip','Book','<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/>'],['share','Share','<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6"/>']];
   const showTabs=S.planned&&['stops','trip','share','stop'].includes(S.screen);tb.hidden=!showTabs;
   tb.innerHTML='';if(showTabs)tb.innerHTML=`<span class="brand" aria-hidden="true">${LOGO}</span>`+TABS.map(([k,l,p])=>`<button data-act="go" data-v="${k}" ${S.screen===k||(k==='trip'&&S.screen==='stop')?'aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7F8BB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${l}</button>`).join('')+`<button data-act="acct"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7F8BB3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</button>`;
   $('app').classList.toggle('pre',!S.planned);
   const sd_=$('side');if(isDesk()&&S.trip&&S.trip.land&&S.screen!=='start'){sd_.innerHTML=sideHTML()}else sd_.innerHTML=isDesk()?`<div style="position:absolute;inset:0;background:url(img/krabi-lg.jpg) center/cover no-repeat"></div><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,33,59,.9),rgba(22,33,59,.15) 45%)"></div>`:'';
-  bindInputs();
+  bindInputs();glLoad();glAttach();if(S.trip)loadCities(tripCountries());
 }
 function ac(inp,box,items,pick){const q=inp.value.trim().toLowerCase();if(!q){box.innerHTML='';return}
   const r=items(q).slice(0,6);box.innerHTML=r.length?`<div class="list">${r.map((x,i)=>`<button data-k="${i}">${x.html}</button>`).join('')}</div>`:'';
@@ -1286,13 +2244,13 @@ function bindMF(){const car=$('mfcar');if(!car)return;let t=null;
   requestAnimationFrame(()=>{const c=car.children[MFI];if(c)car.scrollLeft=c.offsetLeft-car.offsetLeft-(car.clientWidth-c.offsetWidth)/2;mfFocus(MFI,false)})}
 
 const resetBtn='<button class="zreset" data-act="zoomout" aria-label="Show the whole trip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EEF2FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
-function bindMap(){const fig=(MAPFS&&document.querySelector('#mapfs'))||(isDesk()&&document.querySelector('#side .fig.pz'))||document.querySelector('#view .fig.pz');if(!fig)return;const svg=fig.querySelector('svg');if(!svg)return;
+function bindMap(){const fig=(MAPFS&&document.querySelector('#mapfs'))||(isDesk()&&document.querySelector('#side .fig.pz'))||document.querySelector('#view .fig.pz');if(!fig)return;if(glReady())return;const svg=fig.querySelector('svg');if(!svg)return;
   const pts=new Map();let tx=0,ty=0,sc=1,start=null,moved=false;
-  const apply=()=>{svg.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`};
-  const commit=()=>{if(!lastBox||(!moved&&sc===1))return;const r={width:svg.clientWidth||fig.clientWidth,height:svg.clientHeight||fig.clientHeight},B=lastBox,f=Math.min(r.width/B.w,r.height/B.h),bx=(r.width-B.w*f)/2,by=(r.height-B.h*f)/2;
-    const toGeo=(px,py)=>{const ux=(px-tx)/sc,uy=(py-ty)/sc,vx=(ux-bx)/f,vy=(uy-by)/f;return [B.x0+(vx-B.ox)/(B.k*B.sc),B.y1-(vy-B.oy)/B.sc]};
+  const gl=fig.querySelector('.glmap');const apply=()=>{svg.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;if(gl)gl.style.transform=svg.style.transform};
+  const commit=()=>{if(!lastBox||(!moved&&sc===1))return;const r={width:svg.clientWidth||fig.clientWidth,height:svg.clientHeight||fig.clientHeight},B=svg.dataset.box?JSON.parse(svg.dataset.box):lastBox,f=Math.min(r.width/B.w,r.height/B.h),bx=(r.width-B.w*f)/2,by=(r.height-B.h*f)/2;
+    const toGeo=(px,py)=>{const ux=(px-tx)/sc,uy=(py-ty)/sc,vx=(ux-bx)/f,vy=(uy-by)/f;return [B.x0+(vx-B.ox)/B.sc,IMERC(MERC(B.y1)-(vy-B.oy)/B.sc)]};
     const [a,b]=toGeo(0,0),[c,d]=toGeo(r.width,r.height);let z={x0:Math.min(a,c),x1:Math.max(a,c),y0:Math.min(b,d),y1:Math.max(b,d)};
-    if(z.y1-z.y0<.25||z.x1-z.x0>160){svg.style.transform='';return}
+    if(z.y1-z.y0<.25||z.x1-z.x0>160){svg.style.transform='';if(gl)gl.style.transform='';return}
     zoom=z;swipeAt=Date.now();render()};
   const mid=()=>{const v=[...pts.values()];return v.length>1?{x:(v[0].x+v[1].x)/2,y:(v[0].y+v[1].y)/2,d:Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)}:{x:v[0].x,y:v[0].y,d:0}};
   const ui=e=>e.target.closest('button,.mfwrap,.mfleft');
@@ -1312,11 +2270,14 @@ function bindInputs(){clearTimeout(tipTimer);if(document.querySelector('.coach')
     cq.onkeydown=e=>{if(e.key==='Enter'){const b=$('cres').querySelector('button');if(b)b.click()}}}
   const nt=$('noteT');if(nt){nt.oninput=()=>{const p=parseNote(nt.value,T()||{countries:[],land:'',home:'',stops:[],guests:2});$('noteR').innerHTML=p.stops.length?`<p class="small mute" style="margin:0">Read as: ${p.stops.map(s=>esc(s.name)+' '+(s.n||'…')).join(' · ')}${p.land?' · land '+sd(p.land):''}${p.home?' · home '+sd(p.home):''}</p>`:''}}
 }
+function askAgain(name,st){openSheet(`<h2>${esc(name)}</h2><p class="small mute" style="margin:4px 0 16px">Already in your trip: ${st.map(x=>'stop '+(x.i+1)+' · '+rng(x.a,x.b)).join(', ')}.</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn press" data-act="addcity" data-v="${esc(name)}">Add ${esc(name)} again as the next stop</button><button class="btn ghost press" data-act="close">Cancel</button></div>`)}
 function addCity(name){if(!name)return;const t=T(),left=N()-placed(),c=findCity(name);
+  const last=t.stops[t.stops.length-1],same=last&&((findCity(last.name)||{n:last.name}).n===(c?c.n:name));
+  if(same){if(MAPFS)MFI=t.stops.length-1;if(left>0){snap();last.n++;save();render();toast('Already the last stop · added a night to '+last.name+' ('+pl(last.n,'night')+')')}else{toast(last.name+' is already the last stop',false)}return}
   const typ=c&&SUG[c.c]&&SUG[c.c].find(x=>x[0]===c.n);
   let msg='';if(left<=0&&t.stops.length){const big=t.stops.reduce((a,b)=>b.n>a.n?b:a);if(big.n>1){big.n--;msg=' · took 1 night from '+big.name}}
   t.stops.push({name:c?c.n:name,n:left>0?Math.min(typ?typ[1]:3,left):1,note:'',booked:false});
-  if(t.stops.length>2)S.tip=true;if(c&&!t.countries.includes(c.c))t.countries.push(c.c);const y=$('view').scrollTop;save();render();$('view').scrollTop=y;toast('Added '+(c?c.n:name)+' · '+pl(t.stops[t.stops.length-1].n,'night')+msg)}
+  if(t.stops.length>2)S.tip=true;if(c&&!t.countries.includes(c.c))t.countries.push(c.c);const y=$('view').scrollTop,ni=t.stops.length-1;if(!MAPFS)openStop=ni;save();render();$('view').scrollTop=y;if(!MAPFS)requestAnimationFrame(()=>{const el=document.querySelector('.swipe[data-i="'+ni+'"]');if(el)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});toast('Added '+(c?c.n:name)+' · '+pl(t.stops[t.stops.length-1].n,'night')+msg)}
 
 // ---------- sheet ----------
 function openSheet(html){if(!/data-act="waysel"/.test(html))$('sheet').classList.remove('tall');$('toast').classList.remove('on');$('sheet').innerHTML='<div class="grab"></div>'+html;$('sheet').classList.add('on');$('scrim').classList.add('on');$('sheet').scrollTop=0;const f=$('sheet').querySelector('button,a');if(f)f.focus({preventScroll:true})}
@@ -1376,15 +2337,19 @@ const A={
   cal:e=>{const [y,m]=calM.split('-').map(Number),dt=new Date(Date.UTC(y,m-1+ +e.v,1));calM=iso(dt).slice(0,7);redrawWhen()},
   n:e=>{const s=T().stops[+e.i];if(+e.v>0&&N()-placed()<=0){toast('No nights left. Take one from another stop, or change your dates.',false);return}snap();if(s.n+ +e.v<1){T().stops.splice(+e.i,1);save();render();toast('Removed '+s.name)}else{s.n+= +e.v;save();render()}},
   addcity:e=>{closeSheet();if(MAPFS)MFI=T().stops.length;addCity(e.v)},
-  pin:e=>{const nums=timeline().filter(x=>x.name===e.v).map(x=>x.i+1);openSheet(`<h2>${esc(e.v)}</h2><p class="small mute" style="margin:4px 0 16px">Already in your trip as stop ${nums.join(' and ')}.</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn press" data-act="addcity" data-v="${esc(e.v)}">Add ${esc(e.v)} again as the next stop</button><button class="btn ghost press" data-act="close">Close</button></div>`)},
+  pin:e=>{const all=timeline(),st=all.filter(x=>x.name===e.v||(findCity(x.name)||{}).n===e.v);if(!st.length)return;
+    const last=all[all.length-1],isLast=st.includes(last);
+    if(S.screen!=='stops'){swipeAt=0;A.openstop({i:st[0].i});return}
+    if(isLast){removeStop(last.i);return}
+    askAgain(e.v,st)},
   edit:e=>{const i=+e.i,s=T().stops[i],c=findCity(s.name);
-    const near=c?C.filter(x=>x!==c&&x.c===c.c&&hav(x,c)<350).sort((a,b)=>hav(a,c)-hav(b,c)).slice(0,5):[];
+    const near=c?C.filter(x=>x!==c&&!x.x&&x.c===c.c&&hav(x,c)<350).sort((a,b)=>hav(a,c)-hav(b,c)).slice(0,5):[];
     openSheet(`<h2>Change ${esc(s.name)}</h2><p class="small mute" style="margin:4px 0 16px">Keeps the ${pl(s.n,'night')} and the dates.</p>
     <div class="field">${ico('pin','#7F8BB3',18)}<input id="rq" placeholder="Type another place" autocomplete="off" aria-label="Replace with"></div><div id="rres" style="margin-top:8px"></div>
     ${near.length?`<p class="tiny faint" style="margin:16px 0 8px">Nearby</p><div class="row" style="flex-wrap:wrap;gap:8px">${near.map(x=>`<button class="sug press" data-act="replace" data-i="${i}" data-v="${esc(x.n)}">${esc(x.n)}</button>`).join('')}</div>`:''}
     <div class="row" style="gap:8px;margin-top:16px">${i>0?`<button class="btn sm ghost press" data-act="move" data-i="${i}" data-v="-1">Move earlier</button>`:''}${i<T().stops.length-1?`<button class="btn sm ghost press" data-act="move" data-i="${i}" data-v="1">Move later</button>`:''}</div>
     <button class="link" style="color:#FF8A8A;margin-top:8px" data-act="rm" data-i="${i}">Remove ${esc(s.name)}</button>`);
-    const rq=$('rq');rq.focus();rq.oninput=()=>ac(rq,$('rres'),q=>{const m=C.filter(c=>c.n.toLowerCase().includes(q)||c.al.some(a=>a.includes(q)));const r=m.map(c=>({n:c.n,html:`<span class="grow">${esc(c.n)}</span><span class="tiny faint">${esc(CN[c.c]||'')}</span>`}));if(!findCity(q))r.push({n:rq.value.trim(),html:`<span class="grow">Use “${esc(rq.value.trim())}”</span><span class="tiny faint">not on our map yet</span>`});return r},x=>A.replace({i,v:x.n}));
+    const rq=$('rq');rq.focus();rq.oninput=()=>ac(rq,$('rres'),q=>{const m=C.filter(c=>c.n.toLowerCase().includes(q)||c.al.some(a=>a.includes(q))).sort((a,b)=>(a.x?1:0)-(b.x?1:0)||(b.p||1e9)-(a.p||1e9));const r=m.map(c=>({n:c.n,html:`<span class="grow">${esc(c.n)}</span><span class="tiny faint">${esc(CN[c.c]||'')}</span>`}));if(!findCity(q))r.push({n:rq.value.trim(),html:`<span class="grow">Use “${esc(rq.value.trim())}”</span><span class="tiny faint">not on our map yet</span>`});return r},x=>A.replace({i,v:x.n}));
     rq.onkeydown=ev=>{if(ev.key==='Enter'){const b=$('rres').querySelector('button');if(b)b.click()}}},
   replace:e=>{const t=T(),s=t.stops[+e.i],old=s.name,c=findCity(e.v);snap();s.name=c?c.n:e.v;s.booked=false;s.note='';if(c&&!t.countries.includes(c.c))t.countries.push(c.c);closeSheet();const y=$('view').scrollTop;save();render();$('view').scrollTop=y;toast(old+' → '+s.name)},
   rm:e=>{closeSheet();removeStop(+e.i)},
@@ -1393,9 +2358,10 @@ const A={
   keeporder:()=>{S.keepOrder=T().stops.map(s=>s.name).join('>');save();render()},
   move:e=>{const t=T(),i=+e.i,j=i+ +e.v;if(j<0||j>=t.stops.length)return;snap();const [x]=t.stops.splice(i,1);t.stops.splice(j,0,x);closeSheet();save();render();toast('Moved '+x.name)},
   zoomout:()=>{zoom=null;render()},
-  mfpin:e=>{const z=timeline()[+e.i];if(z&&timeline()[MFI]&&timeline()[MFI].name===z.name){A.pin({v:z.name});return}mfFocus(+e.i,true)},
+  mfpin:e=>{const st=timeline(),z=st[+e.i],cur=st[MFI];if(z&&cur&&cur.name===z.name){const all=st,last=all[all.length-1];if(last&&last.name===z.name){A.mfrm({i:last.i});return}askAgain((findCity(z.name)||{n:z.name}).n,all.filter(x=>x.name===z.name));return}mfFocus(+e.i,true)},
   mfagain:e=>{MFI=T().stops.length;addCity(e.v)},
   mfmove:e=>{const i=+e.i,j=i+ +e.v;if(j<0||j>=T().stops.length)return;MFI=j;A.move({i:e.i,v:e.v})},
+  pinrm:e=>{closeSheet();removeStop(+e.i)},
   mfrm:e=>{const i=+e.i;MFI=Math.max(0,Math.min(i,T().stops.length-2));removeStop(i)},
   mfstep:e=>mfFocus(MFI+(+e.v),true),
   mfopen:e=>{if(+e.i!==MFI){mfFocus(+e.i,true);return}MAPFS=false;A.openstop({i:e.i})},
@@ -1433,10 +2399,13 @@ const A={
   tipx:e=>{const t=window.event&&window.event.target&&window.event.target.closest('[data-act=tipx]');if(!t)return;const d=t.parentElement.querySelector('.tipd'),open=d.hidden;d.hidden=!open;t.setAttribute('aria-expanded',open)},
   waysel:e=>{if(!XF)return;const t=window.event&&window.event.target&&window.event.target.closest('.wopt');document.querySelectorAll('#sheet .wopt').forEach(el=>{const on=el===t;el.setAttribute('aria-pressed',on);el.style.border='1px solid '+(on?'var(--sky)':'var(--line2)');el.style.background=on?'#22305A':'var(--card2)'});const box=$('cmpBox');if(box){box.style.minHeight=box.offsetHeight+'px';box.innerHTML=compareHTML(XF.a,XF.b,XF.dt,e.m);box.animate&&box.animate([{opacity:.3},{opacity:1}],{duration:180,easing:'ease-out'});requestAnimationFrame(()=>box.style.minHeight='')}},
   xfer:e=>{if(Date.now()-swipeAt<350)return;xferSheet(+e.i)},
+  waypick:e=>{const i=+e.i,o=+e.o,st=timeline(),v=viaFor(st[i-1],st[i]);if(!v)return;snap();const s=T().stops[i];
+    if(o<0){delete s.way;delete s.legs;s.tb=false;save();closeSheet();render();toast('Back to the usual way');return}
+    s.way={k:v.e.p.join('>'),o};s.legs=[{},{}];s.tb=false;save();closeSheet();render();toast('Going via '+v.e.p[1])},
   aiask:e=>aiAsk(+e.i),
-  ticket:e=>ticketSheet(+e.i),
-  xunbook:e=>{snap();const s=T().stops[+e.i];s.tb=false;delete s.tk;save();closeSheet();render();toast('Marked as not booked')},
-  xbook:e=>{const s=T().stops[+e.i];s.tb=!s.tb;save();closeSheet();render();toast(s.tb?'Marked as booked':'Marked as not booked',false)},
+  ticket:e=>ticketSheet(+e.i,e.l!=null?+e.l:null),
+  xunbook:e=>{snap();const s=T().stops[+e.i];if(e.l!=null&&wayOf(+e.i)){const LS=legState(+e.i);LS[+e.l]={};s.tb=false;save();closeSheet();render();toast('Marked as not booked');return}s.tb=false;delete s.tk;save();closeSheet();render();toast('Marked as not booked')},
+  xbook:e=>{const s=T().stops[+e.i];if(e.l!=null&&wayOf(+e.i)){const LS=legState(+e.i);LS[+e.l].tb=!LS[+e.l].tb;s.tb=LS.every(x=>x.tb);save();closeSheet();render();toast(LS[+e.l].tb?'Marked as booked':'Marked as not booked',false);return}s.tb=!s.tb;save();closeSheet();render();toast(s.tb?'Marked as booked':'Marked as not booked',false)},
   share:()=>{S.tab='share';save();render();$('view').scrollTop=0},
   hotel:e=>hotelSheet(+e.i),
   visa:e=>visaSheet(e.v),
@@ -1471,7 +2440,7 @@ $('undo').onclick=()=>{if(undoSnap){S.trip=JSON.parse(undoSnap);undoSnap=null;sa
 /* ---- 3.0.3 cloud: sign in, trips saved on the server, invite friends ---- */
 const SB_URL='https://fojzrvkmimeghymvhlly.supabase.co',SB_KEY='sb_publishable_kcievHsWmUC2U_rs34fR-w_p5a0rlqi';
 let sb=null,me=null,cloudTimer=0,cloudBusy=false,lastPush=0,cloudState='local',sbChan=null,myTrips=null;
-async function sbInit(){if(sb)return sb;try{const m=window.supabase||await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='/vendor/supabase-2.120.0.js';sc.onload=()=>ok(window.supabase);sc.onerror=no;document.head.appendChild(sc)});
+async function sbInit(){if(sb)return sb;try{const m=window.supabase||await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/supabase-2.120.0.js';sc.onload=()=>ok(window.supabase);sc.onerror=no;document.head.appendChild(sc)});
   sb=m.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
   const {data}=await sb.auth.getSession();me=data.session?data.session.user:null;
   sb.auth.onAuthStateChange((ev,s)=>{const was=me;me=s?s.user:null;if(me&&!was){afterSignIn()}if(!me){cloudState='local';unsub()}acctRefresh()});
