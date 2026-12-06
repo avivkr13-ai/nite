@@ -514,11 +514,836 @@ Sydney|AU|-33.87|151.21|סידני
 Melbourne|AU|-37.81|144.96|
 Cairns|AU|-16.92|145.77|
 Queenstown|NZ|-45.03|168.66|
-Auckland|NZ|-36.85|174.76|`.split('\n').map(l=>{const [n,c,la,lo,al]=l.split('|');return {n,c,la:+la,lo:+lo,al:(al||'').split(',').filter(Boolean).map(s=>s.trim().toLowerCase())}});
+Auckland|NZ|-36.85|174.76|
+Andorra la Vella|AD|42.51|1.52|
+Canillo|AD|42.57|1.60|
+Encamp|AD|42.53|1.58|
+Ordino|AD|42.56|1.53|
+Kabul|AF|34.53|69.17|
+Herat|AF|34.35|62.20|
+Bamyan|AF|34.82|67.83|
+Kandahar|AF|31.61|65.71|
+Tirana|AL|41.33|19.82|
+Shkodër|AL|42.07|19.51|
+Berat|AL|40.71|19.95|
+Gjirokastër|AL|40.08|20.14|
+Sarandë|AL|39.88|20.00|
+Ksamil|AL|39.77|20.00|
+Himarë|AL|40.10|19.75|
+Vlorë|AL|40.47|19.48|
+Durrës|AL|41.32|19.45|
+Korçë|AL|40.62|20.78|
+Përmet|AL|40.23|20.35|
+Yerevan|AM|40.18|44.51|
+Dilijan|AM|40.74|44.85|
+Gyumri|AM|40.79|43.84|
+Sevan|AM|40.55|44.94|
+Goris|AM|39.51|46.34|
+Jermuk|AM|39.84|45.67|
+Vagharshapat|AM|40.17|44.30|
+Luanda|AO|-8.84|13.23|
+Benguela|AO|-12.58|13.40|
+Lubango|AO|-14.92|13.49|
+Namibe|AO|-15.20|12.15|
+Huambo|AO|-12.78|15.74|
+Baku|AZ|40.38|49.89|
+Sheki|AZ|41.19|47.17|
+Quba|AZ|41.36|48.51|
+Lankaran|AZ|38.75|48.85|
+Ganja|AZ|40.68|46.36|
+Shamakhi|AZ|40.63|48.64|
+Sarajevo|BA|43.85|18.36|
+Mostar|BA|43.34|17.81|
+Banja Luka|BA|44.78|17.19|
+Trebinje|BA|42.71|18.34|
+Jajce|BA|44.34|17.27|
+Konjic|BA|43.65|17.96|
+Bihać|BA|44.82|15.87|
+Bridgetown|BB|13.11|-59.62|
+Holetown|BB|13.19|-59.64|
+Oistins|BB|13.07|-59.55|
+Speightstown|BB|13.25|-59.64|
+Bathsheba|BB|13.21|-59.53|
+Dhaka|BD|23.71|90.41|
+Chittagong|BD|22.34|91.83|
+Sylhet|BD|24.90|91.87|
+Khulna|BD|22.81|89.56|
+Rajshahi|BD|24.37|88.60|
+Brussels|BE|50.85|4.35|
+Leuven|BE|50.88|4.70|
+Dinant|BE|50.26|4.91|
+Mechelen|BE|51.03|4.48|
+Namur|BE|50.47|4.87|
+Ouagadougou|BF|12.37|-1.53|
+Bobo-Dioulasso|BF|11.18|-4.30|
+Banfora|BF|10.63|-4.77|
+Sofia|BG|42.70|23.32|
+Plovdiv|BG|42.15|24.75|
+Varna|BG|43.22|27.92|
+Burgas|BG|42.51|27.47|
+Nesebar|BG|42.66|27.74|
+Sozopol|BG|42.42|27.70|
+Bansko|BG|41.84|23.49|
+Rila|BG|42.13|23.13|
+Koprivshtitsa|BG|42.63|24.35|
+Manama|BH|26.23|50.59|
+Muharraq|BH|26.26|50.61|al muharraq
+Bujumbura|BI|-3.38|29.36|
+Gitega|BI|-3.43|29.93|
+Cotonou|BJ|6.37|2.42|
+Porto-Novo|BJ|6.50|2.60|
+Ouidah|BJ|6.36|2.08|
+Abomey|BJ|7.18|1.99|
+Grand-Popo|BJ|6.28|1.82|
+Bandar Seri Begawan|BN|4.89|114.94|
+Kuala Belait|BN|4.58|114.23|
+Bangar|BN|4.71|115.07|
+Nassau|BS|25.06|-77.34|
+Freeport|BS|26.53|-78.70|
+Marsh Harbour|BS|26.54|-77.06|
+George Town|BS|23.52|-75.79|
+Thimphu|BT|27.47|89.64|
+Paro|BT|27.43|89.41|
+Punakha|BT|27.59|89.88|
+Wangdue Phodrang|BT|27.49|89.90|
+Phuntsholing|BT|26.85|89.39|
+Gaborone|BW|-24.66|25.91|
+Maun|BW|-19.98|23.42|
+Kasane|BW|-17.80|25.16|
+Francistown|BW|-21.17|27.51|
+Ghanzi|BW|-21.70|21.65|
+Minsk|BY|53.90|27.57|
+Brest|BY|52.10|23.69|
+Vitebsk|BY|55.19|30.20|
+Toronto|CA|43.70|-79.42|
+Montreal|CA|45.51|-73.59|
+Vancouver|CA|49.25|-123.12|
+Quebec|CA|46.81|-71.22|
+Ottawa|CA|45.41|-75.70|
+Calgary|CA|51.05|-114.08|
+Banff|CA|51.18|-115.57|
+Jasper|CA|52.88|-118.08|
+Whistler|CA|50.12|-122.95|
+Victoria|CA|48.44|-123.35|
+Halifax|CA|44.65|-63.57|
+Niagara Falls|CA|43.10|-79.07|
+Tofino|CA|49.15|-125.91|
+Kinshasa|CD|-4.33|15.31|
+Goma|CD|-1.67|29.23|
+Lubumbashi|CD|-11.66|27.48|
+Bukavu|CD|-2.49|28.84|
+Bangui|CF|4.36|18.55|
+Brazzaville|CG|-4.27|15.28|
+Pointe-Noire|CG|-4.78|11.86|
+Abidjan|CI|5.35|-4.00|
+Yamoussoukro|CI|6.82|-5.28|
+Grand-Bassam|CI|5.21|-3.74|
+San-Pédro|CI|4.75|-6.64|
+Man|CI|7.41|-7.55|
+Yaoundé|CM|3.87|11.52|
+Douala|CM|4.05|9.70|
+Kribi|CM|2.94|9.91|
+Limbe|CM|4.02|9.21|
+Buea|CM|4.15|9.24|
+Bamenda|CM|5.96|10.15|
+Praia|CV|14.93|-23.51|
+Mindelo|CV|16.89|-24.98|
+Santa Maria|CV|16.60|-22.91|
+Sal Rei|CV|16.18|-22.92|
+Espargos|CV|16.75|-22.95|
+Ponta do Sol|CV|17.20|-25.09|
+Nicosia|CY|35.17|33.36|
+Limassol|CY|34.68|33.04|
+Paphos|CY|34.78|32.42|
+Larnaca|CY|34.92|33.62|
+Ayia Napa|CY|34.98|34.00|
+Protaras|CY|35.01|34.06|
+Polis|CY|35.03|32.42|
+Djibouti|DJ|11.59|43.15|
+Obock|DJ|11.97|43.29|
+Copenhagen|DK|55.68|12.57|
+Odense|DK|55.40|10.39|
+Aalborg|DK|57.05|9.92|
+Skagen|DK|57.72|10.58|
+Roskilde|DK|55.64|12.08|
+Helsingør|DK|56.04|12.61|
+Ribe|DK|55.33|8.77|
+Billund|DK|55.73|9.11|
+Roseau|DM|15.30|-61.39|
+Portsmouth|DM|15.58|-61.47|
+Santo Domingo|DO|18.47|-69.89|
+Punta Cana|DO|18.58|-68.40|
+Puerto Plata|DO|19.79|-70.69|
+Las Terrenas|DO|19.31|-69.54|
+Samaná|DO|19.21|-69.34|
+La Romana|DO|18.43|-68.97|
+Cabarete|DO|19.75|-70.41|
+Jarabacoa|DO|19.12|-70.64|
+Algiers|DZ|36.73|3.09|
+Oran|DZ|35.70|-0.64|
+Constantine|DZ|36.37|6.62|
+Tlemcen|DZ|34.88|-1.31|
+Ghardaïa|DZ|32.49|3.67|
+Tamanrasset|DZ|22.79|5.52|
+Annaba|DZ|36.90|7.77|
+Béjaïa|DZ|36.76|5.08|
+Tallinn|EE|59.44|24.75|
+Tartu|EE|58.38|26.73|
+Pärnu|EE|58.39|24.50|
+Haapsalu|EE|58.94|23.54|
+Kuressaare|EE|58.25|22.50|
+Narva|EE|59.38|28.19|
+Viljandi|EE|58.36|25.59|
+Asmara|ER|15.34|38.93|
+Massawa|ER|15.61|39.48|
+Keren|ER|15.78|38.45|
+Addis Ababa|ET|9.03|38.75|
+Lalibela|ET|12.03|39.05|
+Gondar|ET|12.60|37.47|
+Bahir Dar|ET|11.59|37.39|
+Mekele|ET|13.50|39.48|
+Harar|ET|9.31|42.12|
+Arba Minch|ET|6.03|37.55|
+Helsinki|FI|60.17|24.93|
+Turku|FI|60.45|22.27|
+Tampere|FI|61.50|23.79|
+Rovaniemi|FI|66.50|25.72|
+Porvoo|FI|60.39|25.66|
+Oulu|FI|65.01|25.47|
+Savonlinna|FI|61.87|28.88|
+Inari|FI|68.91|27.03|
+Suva|FJ|-18.14|178.44|
+Nadi|FJ|-17.80|177.42|
+Lautoka|FJ|-17.62|177.45|
+Levuka|FJ|-18.07|179.32|
+Kolonia|FM|6.96|158.21|
+Weno|FM|7.45|151.84|
+Libreville|GA|0.39|9.45|
+Port-Gentil|GA|-0.72|8.78|
+Lambaréné|GA|-0.70|10.24|
+Gouyave|GD|12.16|-61.73|
+Grenville|GD|12.12|-61.62|
+Accra|GH|5.56|-0.20|
+Kumasi|GH|6.69|-1.62|
+Cape Coast|GH|5.11|-1.25|
+Elmina|GH|5.08|-1.35|
+Tamale|GH|9.40|-0.84|
+Ho|GH|6.60|0.47|
+Banjul|GM|13.45|-16.58|
+Serekunda|GM|13.44|-16.68|
+Bakau|GM|13.48|-16.68|
+Brikama|GM|13.27|-16.65|
+Conakry|GN|9.54|-13.68|
+Kindia|GN|10.06|-12.87|
+Labé|GN|11.32|-12.28|
+Kankan|GN|10.38|-9.31|
+Malabo|GQ|3.76|8.78|
+Bata|GQ|1.86|9.77|
+Bissau|GW|11.86|-15.60|
+Bubaque|GW|11.28|-15.83|
+Cacheu|GW|12.27|-16.16|
+Georgetown|GY|6.80|-58.16|
+Linden|GY|6.01|-58.31|
+Port-au-Prince|HT|18.54|-72.34|
+Jacmel|HT|18.23|-72.53|
+Les Cayes|HT|18.19|-73.75|
+Dublin|IE|53.33|-6.25|
+Cork|IE|51.90|-8.47|
+Dingle|IE|52.14|-10.27|
+Kilkenny|IE|52.65|-7.25|
+Westport|IE|53.80|-9.52|
+Kinsale|IE|51.71|-8.53|
+Baghdad|IQ|33.34|44.40|
+Erbil|IQ|36.18|44.01|
+Sulaymaniyah|IQ|35.56|45.43|as sulaymaniyah
+Najaf|IQ|32.03|44.35|
+Karbala|IQ|32.62|44.02|
+Tehran|IR|35.69|51.42|
+Isfahan|IR|32.65|51.67|
+Shiraz|IR|29.61|52.53|
+Yazd|IR|31.90|54.37|
+Tabriz|IR|38.08|46.29|
+Mashhad|IR|36.32|59.57|
+Kerman|IR|30.28|57.08|
+Qeshm|IR|26.95|56.27|
+Kingston|JM|18.00|-76.79|
+Montego Bay|JM|18.47|-77.92|
+Negril|JM|18.27|-78.35|
+Ocho Rios|JM|18.41|-77.10|
+Port Antonio|JM|18.18|-76.45|
+Nairobi|KE|-1.28|36.82|
+Mombasa|KE|-4.05|39.66|
+Malindi|KE|-3.22|40.12|
+Lamu|KE|-2.27|40.90|
+Naivasha|KE|-0.71|36.43|
+Nakuru|KE|-0.31|36.07|
+Kisumu|KE|-0.10|34.76|
+Nanyuki|KE|0.01|37.07|
+Bishkek|KG|42.87|74.59|
+Karakol|KG|42.49|78.39|
+Osh|KG|40.53|72.80|
+Cholpon-Ata|KG|42.65|77.08|
+Naryn|KG|41.43|75.99|
+Jalal-Abad|KG|40.93|73.00|
+Tarawa|KI|1.33|172.98|
+Betio|KI|1.36|172.92|betio village
+Moroni|KM|-11.70|43.26|
+Fomboni|KM|-12.29|43.74|
+Basseterre|KN|17.30|-62.73|
+Charlestown|KN|17.13|-62.62|
+Pyongyang|KP|39.03|125.75|
+Kaesong|KP|37.97|126.55|
+Wonsan|KP|39.15|127.44|
+Kuwait City|KW|29.37|47.98|
+Almaty|KZ|43.26|76.93|
+Shymkent|KZ|42.30|69.60|
+Aktau|KZ|43.65|51.17|
+Ust-Kamenogorsk|KZ|49.97|82.61|
+Beirut|LB|33.89|35.50|
+Tripoli|LB|34.43|35.84|
+Baalbek|LB|34.01|36.22|
+Batroun|LB|34.26|35.66|
+Tyre|LB|33.27|35.19|
+Sidon|LB|33.56|35.37|
+Jounieh|LB|33.98|35.62|
+Castries|LC|14.00|-61.01|
+Soufrière|LC|13.86|-61.06|
+Gros Islet|LC|14.07|-60.95|
+Vieux Fort|LC|13.72|-60.95|
+Vaduz|LI|47.14|9.52|
+Schaan|LI|47.16|9.51|
+Triesenberg|LI|47.12|9.54|
+Monrovia|LR|6.30|-10.80|
+Robertsport|LR|6.75|-11.37|
+Buchanan|LR|5.88|-10.05|
+Maseru|LS|-29.32|27.48|
+Vilnius|LT|54.69|25.28|
+Kaunas|LT|54.90|23.91|
+Klaipėda|LT|55.71|21.14|
+Trakai|LT|54.64|24.93|
+Nida|LT|55.31|21.00|
+Palanga|LT|55.92|21.07|
+Šiauliai|LT|55.93|23.32|
+Luxembourg|LU|49.61|6.13|
+Vianden|LU|49.94|6.21|
+Echternach|LU|49.81|6.42|
+Clervaux|LU|50.05|6.03|
+Riga|LV|56.95|24.11|
+Jūrmala|LV|56.97|23.77|
+Sigulda|LV|57.15|24.86|
+Cēsis|LV|57.31|25.27|
+Liepāja|LV|56.51|21.01|
+Kuldīga|LV|56.97|21.96|
+Daugavpils|LV|55.88|26.53|
+Tripoli, Libya|LY|32.89|13.19|tripoli
+Benghazi|LY|32.12|20.07|
+Misratah|LY|32.38|15.09|
+Monaco|MC|43.73|7.42|
+Monte-Carlo|MC|43.74|7.43|
+Chişinău|MD|47.01|28.86|
+Bălţi|MD|47.76|27.93|
+Orhei|MD|47.38|28.82|
+Soroca|MD|48.16|28.29|
+Tiraspol|MD|46.84|29.63|
+Cricova|MD|47.14|28.86|
+Podgorica|ME|42.44|19.26|
+Kotor|ME|42.42|18.77|
+Budva|ME|42.29|18.84|
+Herceg Novi|ME|42.45|18.54|
+Tivat|ME|42.44|18.69|
+Ulcinj|ME|41.93|19.22|
+Bar|ME|42.09|19.10|
+Žabljak|ME|43.15|19.12|
+Cetinje|ME|42.39|18.91|
+Kolašin|ME|42.82|19.52|
+Petrovac na Moru|ME|42.21|18.94|
+Antananarivo|MG|-18.91|47.54|
+Toliara|MG|-23.35|43.67|
+Morondava|MG|-20.29|44.32|
+Antsirabe|MG|-19.87|47.03|
+Fianarantsoa|MG|-21.45|47.09|
+Toamasina|MG|-18.15|49.40|
+Majuro|MH|7.09|171.38|
+Skopje|MK|42.00|21.43|
+Ohrid|MK|41.12|20.80|
+Bitola|MK|41.03|21.34|
+Struga|MK|41.18|20.68|
+Kruševo|MK|41.37|21.25|
+Kratovo|MK|42.08|22.18|
+Tetovo|MK|42.01|20.97|
+Bamako|ML|12.65|-8.00|
+Ségou|ML|13.43|-6.22|
+Mopti|ML|14.48|-4.18|
+Djenné|ML|13.91|-4.55|
+Timbuktu|ML|16.77|-3.01|
+Yangon|MM|16.80|96.16|
+Mandalay|MM|21.98|96.08|
+Nyaungshwe|MM|20.66|96.93|
+Hpa-An|MM|16.89|97.64|
+Mawlamyine|MM|16.49|97.63|
+Kharkhorin|MN|47.19|102.81|
+Khovd|MN|48.01|91.64|
+Ölgii|MN|48.97|89.96|
+Nouakchott|MR|18.09|-15.98|
+Nouadhibou|MR|20.94|-17.04|
+Atar|MR|20.52|-13.05|
+Chinguetti|MR|20.46|-12.36|
+Valletta|MT|35.90|14.52|
+Sliema|MT|35.91|14.50|
+Mellieħa|MT|35.96|14.36|
+Victoria (Gozo)|MT|36.04|14.24|victoria
+Marsaxlokk|MT|35.84|14.54|
+Port Louis|MU|-20.16|57.50|
+Grand Baie|MU|-20.02|57.58|
+Flic en Flac|MU|-20.27|57.36|
+Mahébourg|MU|-20.41|57.70|
+Curepipe|MU|-20.32|57.53|
+Malé|MV|4.17|73.51|
+Maafushi|MV|3.94|73.49|
+Hulhumalé|MV|4.21|73.54|
+Lilongwe|MW|-13.97|33.79|
+Blantyre|MW|-15.79|35.01|
+Zomba|MW|-15.39|35.32|
+Mzuzu|MW|-11.47|34.02|
+Nkhata Bay|MW|-11.61|34.29|
+Monkey Bay|MW|-14.08|34.92|
+Maputo|MZ|-25.97|32.58|
+Inhambane|MZ|-23.86|35.38|
+Pemba|MZ|-12.97|40.52|
+Ilha de Moçambique|MZ|-15.03|40.74|
+Beira|MZ|-19.84|34.84|
+Windhoek|NA|-22.56|17.08|
+Swakopmund|NA|-22.68|14.53|
+Walvis Bay|NA|-22.96|14.51|
+Lüderitz|NA|-26.65|15.15|
+Outjo|NA|-20.12|16.15|
+Tsumeb|NA|-19.23|17.72|
+Katima Mulilo|NA|-17.50|24.27|
+Niamey|NE|13.51|2.11|
+Agadez|NE|16.97|7.99|
+Zinder|NE|13.81|8.99|
+Lagos, Nigeria|NG|6.45|3.40|lagos
+Abuja|NG|9.06|7.50|
+Calabar|NG|4.96|8.33|
+Ibadan|NG|7.38|3.91|
+Kano|NG|12.00|8.52|
+Port Harcourt|NG|4.78|7.01|
+Enugu|NG|6.44|7.50|
+Oslo|NO|59.91|10.75|
+Bergen|NO|60.39|5.32|
+Tromsø|NO|69.65|18.95|
+Stavanger|NO|58.97|5.73|
+Ålesund|NO|62.47|6.16|
+Trondheim|NO|63.43|10.39|
+Svolvær|NO|68.23|14.57|
+Kristiansand|NO|58.15|8.00|
+Muscat|OM|23.58|58.41|
+Nizwa|OM|22.93|57.53|
+Salalah|OM|17.02|54.09|
+Sur|OM|22.57|59.53|
+Khasab|OM|26.18|56.25|
+Sohar|OM|24.35|56.71|
+Port Moresby|PG|-9.48|147.15|
+Lae|PG|-6.72|147.00|
+Mount Hagen|PG|-5.86|144.23|
+Madang|PG|-5.22|145.79|
+Kokopo|PG|-4.34|152.27|
+Alotau|PG|-10.31|150.46|
+Islamabad|PK|33.72|73.04|
+Lahore|PK|31.56|74.35|
+Karachi|PK|24.86|67.01|
+Peshawar|PK|34.01|71.58|
+Gilgit|PK|35.92|74.31|
+Skardu|PK|35.30|75.63|
+Murree|PK|33.91|73.39|
+Multan|PK|30.20|71.48|
+Warsaw|PL|52.23|21.01|
+Kraków|PL|50.06|19.94|
+Gdańsk|PL|54.35|18.65|
+Wrocław|PL|51.10|17.03|
+Poznań|PL|52.41|16.93|
+Zakopane|PL|49.30|19.95|
+Toruń|PL|53.01|18.60|
+Łódź|PL|51.77|19.47|
+Lublin|PL|51.25|22.57|
+Sopot|PL|54.44|18.56|
+Malbork|PL|54.04|19.03|
+San Juan|PR|18.47|-66.11|
+Rincón|PR|18.34|-67.25|
+Ponce|PR|18.01|-66.62|
+Fajardo|PR|18.33|-65.65|
+Isabela|PR|18.50|-67.02|
+Culebra|PR|18.30|-65.30|
+Vieques|PR|18.43|-65.83|
+Luquillo|PR|18.37|-65.72|
+Koror|PW|7.34|134.47|
+Asunción|PY|-25.29|-57.65|
+Encarnación|PY|-27.33|-55.87|
+Ciudad del Este|PY|-25.51|-54.61|
+San Bernardino|PY|-25.31|-57.30|
+Concepción|PY|-23.40|-57.43|
+Doha|QA|25.29|51.53|
+Al Wakrah|QA|25.17|51.60|
+Bucharest|RO|44.43|26.11|
+Brașov|RO|45.65|25.61|
+Sibiu|RO|45.80|24.15|
+Cluj-Napoca|RO|46.77|23.60|
+Sighișoara|RO|46.22|24.79|
+Timișoara|RO|45.75|21.23|
+Constanța|RO|44.18|28.63|
+Iași|RO|47.17|27.60|
+Sinaia|RO|45.35|25.55|
+Bran|RO|45.52|25.35|
+Sighetu Marmației|RO|47.93|23.89|
+Oradea|RO|47.05|21.92|
+Belgrade|RS|44.80|20.46|
+Novi Sad|RS|45.25|19.84|
+Niš|RS|43.33|21.90|
+Subotica|RS|46.10|19.67|
+Zlatibor|RS|43.73|19.70|
+Užice|RS|43.86|19.85|
+Sremski Karlovci|RS|45.20|19.93|
+Moscow|RU|55.75|37.62|
+Saint Petersburg|RU|59.94|30.31|
+Kazan|RU|55.79|49.12|
+Sochi|RU|43.60|39.73|
+Irkutsk|RU|52.30|104.30|
+Listvyanka|RU|51.85|104.87|
+Yekaterinburg|RU|56.85|60.61|
+Vladivostok|RU|43.11|131.87|
+Murmansk|RU|68.98|33.09|
+Kaliningrad|RU|54.71|20.51|
+Novosibirsk|RU|55.04|82.94|
+Kigali|RW|-1.95|30.06|
+Musanze|RW|-1.50|29.64|
+Gisenyi|RW|-1.70|29.26|
+Kibuye|RW|-2.06|29.35|
+Riyadh|SA|24.69|46.72|
+Jeddah|SA|21.49|39.19|
+Mecca|SA|21.43|39.83|
+Medina|SA|24.47|39.61|
+Abha|SA|18.22|42.51|
+Dammam|SA|26.43|50.10|
+Honiara|SB|-9.43|159.95|
+Gizo|SB|-8.10|156.84|
+Auki|SB|-8.77|160.70|
+Victoria (Mahé)|SC|-4.62|55.45|victoria
+Beau Vallon|SC|-4.62|55.43|
+Anse Royale|SC|-4.73|55.52|
+Khartoum|SD|15.55|32.53|
+Omdurman|SD|15.64|32.48|
+Port Sudan|SD|19.62|37.22|
+Stockholm|SE|59.33|18.07|
+Malmö|SE|55.61|13.00|
+Uppsala|SE|59.86|17.64|
+Kiruna|SE|67.86|20.23|
+Visby|SE|57.64|18.30|
+Lund|SE|55.71|13.19|
+Åre|SE|63.40|13.08|
+Luleå|SE|65.58|22.16|
+Ljubljana|SI|46.05|14.51|
+Bled|SI|46.37|14.11|
+Piran|SI|45.53|13.57|
+Kranjska Gora|SI|46.46|13.78|
+Bovec|SI|46.34|13.55|
+Maribor|SI|46.55|15.65|
+Postojna|SI|45.77|14.21|
+Koper|SI|45.55|13.73|
+Kobarid|SI|46.25|13.58|
+Bratislava|SK|48.15|17.11|
+Košice|SK|48.71|21.26|
+Banská Štiavnica|SK|48.45|18.91|
+Poprad|SK|49.06|20.30|
+Žilina|SK|49.22|18.74|
+Bardejov|SK|49.29|21.27|
+Levoča|SK|49.02|20.59|
+Freetown|SL|8.49|-13.24|
+Bo|SL|7.96|-11.74|
+Makeni|SL|8.89|-12.04|
+Kenema|SL|7.88|-11.19|
+San Marino|SM|43.94|12.45|
+Serravalle|SM|43.97|12.48|
+Borgo Maggiore|SM|43.94|12.45|
+Dakar|SN|14.69|-17.44|
+Saint-Louis|SN|16.02|-16.49|
+Ziguinchor|SN|12.57|-16.27|
+Touba|SN|14.85|-15.88|
+Mogadishu|SO|2.04|45.34|
+Berbera|SO|10.44|45.01|
+Kismayo|SO|-0.36|42.55|
+Paramaribo|SR|5.87|-55.17|
+Nieuw-Nickerie|SR|5.93|-56.97|
+Brokopondo|SR|5.06|-54.98|
+Juba|SS|4.85|31.58|
+Wau|SS|7.70|27.99|
+Malakal|SS|9.53|31.66|
+São Tomé|ST|0.34|6.73|
+Santo António|ST|1.64|7.42|
+Damascus|SY|33.51|36.29|
+Aleppo|SY|36.20|37.16|
+Homs|SY|34.73|36.72|
+Latakia|SY|35.53|35.79|
+Mbabane|SZ|-26.32|31.13|
+Manzini|SZ|-26.50|31.38|
+Lobamba|SZ|-26.47|31.20|
+Piggs Peak|SZ|-25.96|31.25|
+N'Djamena|TD|12.11|15.04|
+Abéché|TD|13.83|20.83|
+Moundou|TD|8.57|16.08|
+Lomé|TG|6.13|1.22|
+Kpalimé|TG|6.90|0.63|
+Atakpamé|TG|7.53|1.13|
+Kara|TG|9.55|1.19|
+Aného|TG|6.23|1.59|
+Dushanbe|TJ|38.54|68.78|
+Khujand|TJ|40.28|69.62|
+Panjakent|TJ|39.49|67.61|
+Murghob|TJ|38.17|73.97|
+Istaravshan|TJ|39.91|69.00|
+Dili|TL|-8.56|125.57|
+Ashgabat|TM|37.95|58.38|
+Mary|TM|37.59|61.83|
+Türkmenabat|TM|39.07|63.58|
+Daşoguz|TM|41.84|59.97|
+Balkanabat|TM|39.51|54.37|
+Tunis|TN|36.82|10.17|
+Sidi Bou Said|TN|36.87|10.34|
+Carthage|TN|36.86|10.33|
+Sousse|TN|35.83|10.64|
+Hammamet|TN|36.40|10.62|
+Tozeur|TN|33.92|8.13|
+Kairouan|TN|35.68|10.10|
+Monastir|TN|35.78|10.83|
+Mahdia|TN|35.51|11.06|
+El Jem|TN|35.30|10.72|
+Douz|TN|33.47|9.02|
+Tataouine|TN|32.93|10.45|
+Neiafu|TO|-18.65|-173.98|
+Pangai|TO|-19.82|-174.35|
+Port of Spain|TT|10.67|-61.52|
+Scarborough|TT|11.18|-60.73|
+San Fernando|TT|10.28|-61.47|
+Funafuti|TV|-8.52|179.19|
+Dar es Salaam|TZ|-6.82|39.27|
+Zanzibar|TZ|-6.16|39.20|
+Arusha|TZ|-3.37|36.68|
+Moshi|TZ|-3.35|37.33|
+Nungwi|TZ|-5.73|39.30|
+Mto wa Mbu|TZ|-3.35|35.85|
+Mwanza|TZ|-2.52|32.90|
+Kyiv|UA|50.45|30.52|
+Lviv|UA|49.84|24.02|
+Kharkiv|UA|49.98|36.25|
+Chernivtsi|UA|48.29|25.94|
+Kamianets-Podilskyi|UA|48.68|26.59|
+Dnipro|UA|48.46|35.04|
+Yaremche|UA|48.45|24.55|
+Kampala|UG|0.32|32.58|
+Entebbe|UG|0.06|32.48|
+Jinja|UG|0.44|33.20|
+Fort Portal|UG|0.66|30.27|
+Kabale|UG|-1.25|29.99|
+Kasese|UG|0.18|30.08|
+Kisoro|UG|-1.28|29.68|
+Gulu|UG|2.77|32.30|
+Mbarara|UG|-0.60|30.65|
+Montevideo|UY|-34.90|-56.19|
+Punta del Este|UY|-34.95|-54.93|
+Colonia del Sacramento|UY|-34.46|-57.84|
+La Paloma|UY|-34.66|-54.16|
+Salto|UY|-31.38|-57.97|
+Piriápolis|UY|-34.86|-55.27|
+Tashkent|UZ|41.27|69.22|
+Samarkand|UZ|39.65|66.96|
+Bukhara|UZ|39.77|64.43|
+Fergana|UZ|40.38|71.78|
+Nukus|UZ|42.45|59.61|
+Shahrisabz|UZ|39.06|66.83|
+Vatican City|VA|41.90|12.45|
+Kingstown|VC|13.15|-61.23|
+Caracas|VE|10.49|-66.88|
+Mérida, Venezuela|VE|8.59|-71.16|mérida
+Ciudad Bolívar|VE|8.13|-63.54|
+Puerto La Cruz|VE|10.21|-64.63|
+Porlamar|VE|10.96|-63.87|
+Coro|VE|11.40|-69.67|
+Santa Elena de Uairén|VE|4.60|-61.11|
+Port Vila|VU|-17.74|168.31|
+Luganville|VU|-15.52|167.16|
+Apia|WS|-13.83|-171.77|
+Sana'a|YE|15.36|44.21|
+Aden|YE|12.78|45.04|
+Mukalla|YE|14.54|49.12|
+Hadibu|YE|12.65|54.02|
+Cape Town|ZA|-33.93|18.42|
+Johannesburg|ZA|-26.20|28.04|
+Durban|ZA|-29.86|31.03|
+Stellenbosch|ZA|-33.94|18.87|
+Knysna|ZA|-34.04|23.05|
+Plettenberg Bay|ZA|-34.05|23.37|
+Hermanus|ZA|-34.42|19.23|
+Port Elizabeth|ZA|-33.96|25.61|
+Oudtshoorn|ZA|-33.60|22.20|
+Pretoria|ZA|-25.75|28.19|
+Mossel Bay|ZA|-34.18|22.15|
+Lusaka|ZM|-15.41|28.29|
+Livingstone|ZM|-17.84|25.85|
+Kitwe|ZM|-12.80|28.21|
+Ndola|ZM|-12.96|28.64|
+Siavonga|ZM|-16.54|28.71|
+Harare|ZW|-17.83|31.05|
+Victoria Falls|ZW|-17.93|25.83|
+Bulawayo|ZW|-20.15|28.58|
+Mutare|ZW|-18.97|32.67|
+Kariba|ZW|-16.52|28.80|
+Masvingo|ZW|-20.06|30.83|
+Hwange|ZW|-18.36|26.50|
+Kochkor|KG|42.21|75.75|
+Odesa|UA|46.48|30.73|odessa
+Soldeu|AD|42.58|1.67|
+Mazar-i-Sharif|AF|36.71|67.11|mazar e sharif
+St. John's|AG|17.12|-61.85|saint johns
+English Harbour|AG|17.00|-61.76|
+Jolly Harbour|AG|17.07|-61.89|
+Theth|AL|42.40|19.77|
+Dhërmi|AL|40.15|19.64|dhermi
+Valbonë|AL|42.45|19.89|valbona
+Tatev|AM|39.38|46.25|
+Gabala|AZ|40.98|47.85|qabala
+Počitelj|BA|43.13|17.73|pocitelj
+Cox's Bazar|BD|21.43|92.01|coxs bazar
+Srimangal|BD|24.31|91.73|sreemangal
+Bruges|BE|51.21|3.22|brugge
+Ghent|BE|51.05|3.72|gent
+Antwerp|BE|51.22|4.40|antwerpen
+Veliko Tarnovo|BG|43.08|25.63|veliko turnovo
+Bumthang|BT|27.55|90.75|jakar
+Grodno|BY|53.68|23.83|hrodna
+Gomel|BY|52.43|30.98|homel
+Assinie|CI|5.13|-3.28|assinie mafia
+Platres|CY|34.89|32.86|
+Tadjoura|DJ|11.79|42.88|
+Aarhus|DK|56.16|10.20|arhus
+Bayahibe|DO|18.37|-68.84|
+Aksum|ET|14.12|38.72|axum
+Levi|FI|67.80|24.81|
+Saariselkä|FI|68.42|27.41|saariselka
+Savusavu|FJ|-16.78|179.33|
+Sigatoka|FJ|-18.14|177.51|
+St. George's|GD|12.05|-61.75|saint georges
+Busua|GH|4.80|-1.94|
+Kololi|GM|13.45|-16.72|
+Cap-Haïtien|HT|19.76|-72.20|cap haitien
+Galway|IE|53.27|-9.05|
+Killarney|IE|52.06|-9.51|
+Limerick|IE|52.66|-8.63|
+Doolin|IE|53.02|-9.38|
+Basra|IQ|30.51|47.81|al basrah
+Duhok|IQ|36.87|42.99|dohuk
+Kashan|IR|33.98|51.44|
+Treasure Beach|JM|17.88|-77.76|
+Diani Beach|KE|-4.28|39.59|diani
+Watamu|KE|-3.35|40.02|
+Astana|KZ|51.17|71.45|nur sultan
+Turkistan|KZ|43.30|68.27|turkestan
+Byblos|LB|34.12|35.65|jbeil
+Rodney Bay|LC|14.08|-60.95|
+Malealea|LS|-29.83|27.60|
+Semonkong|LS|-29.85|28.05|
+Perast|ME|42.49|18.70|
+Nosy Be|MG|-13.33|48.27|hell ville
+Diego Suarez|MG|-12.28|49.29|antsiranana
+Andasibe|MG|-18.93|48.42|
+Bagan|MM|21.17|94.86|nyaung u
+Inle Lake|MM|20.66|96.93|nyaungshwe
+Kalaw|MM|20.63|96.56|
+Ngapali|MM|18.40|94.32|
+Ulaanbaatar|MN|47.92|106.92|ulan bator
+Terelj|MN|47.98|107.46|
+St. Julian's|MT|35.92|14.49|saint julians
+Mdina|MT|35.89|14.40|
+Birgu|MT|35.89|14.52|vittoriosa
+Bugibba|MT|35.95|14.42|
+Le Morne|MU|-20.45|57.32|
+Belle Mare|MU|-20.19|57.77|
+Thulusdhoo|MV|4.37|73.65|
+Dhigurah|MV|3.53|72.92|
+Ukulhas|MV|4.21|72.86|
+Fulidhoo|MV|3.68|73.42|
+Cape Maclear|MW|-14.02|34.84|
+Tofo|MZ|-23.85|35.55|
+Vilankulo|MZ|-22.00|35.31|vilanculos
+Ponta do Ouro|MZ|-26.84|32.89|
+Sesriem|NA|-24.49|15.80|sossusvlei
+Flåm|NO|60.86|7.11|flam
+Geiranger|NO|62.10|7.21|
+Reine|NO|67.93|13.09|lofoten
+Bahla|OM|22.96|57.30|
+Hunza|PK|36.32|74.65|karimabad
+Al Khor|QA|25.68|51.50|
+Lusail|QA|25.42|51.49|
+Kopaonik|RS|43.29|20.81|
+Suzdal|RU|56.42|40.45|
+Huye|RW|-2.60|29.74|butare
+AlUla|SA|26.61|37.92|al ula
+Taif|SA|21.27|40.42|
+Al Khobar|SA|26.22|50.20|khobar
+La Digue|SC|-4.36|55.84|
+Karima|SD|18.55|31.85|
+Gothenburg|SE|57.71|11.97|goteborg
+Abisko|SE|68.35|18.83|
+Jukkasjärvi|SE|67.85|20.59|ice hotel
+Bohinj|SI|46.28|13.88|
+Starý Smokovec|SK|49.14|20.22|high tatras
+Saly|SN|14.45|-17.00|
+Cap Skirring|SN|12.39|-16.75|
+Mbour|SN|14.42|-16.96|
+Hargeisa|SO|9.56|44.06|
+Palmyra|SY|34.55|38.27|tadmur
+Tartus|SY|34.89|35.89|
+Hama|SY|35.13|36.75|
+Ezulwini|SZ|-26.38|31.17|
+Khorog|TJ|37.49|71.55|
+Baucau|TL|-8.47|126.45|
+Atauro|TL|-8.27|125.58|
+Maubisse|TL|-8.84|125.60|
+Darvaza|TM|40.25|58.44|door to hell
+Djerba|TN|33.88|10.86|houmt souk
+Nuku'alofa|TO|-21.14|-175.20|nukualofa
+Crown Point|TT|11.15|-60.84|
+Castara|TT|11.28|-60.70|
+Stone Town|TZ|-6.16|39.19|zanzibar
+Paje|TZ|-6.27|39.53|
+Karatu|TZ|-3.34|35.67|ngorongoro
+Kendwa|TZ|-5.75|39.30|
+Uzhhorod|UA|48.62|22.29|uzhgorod
+Cabo Polonio|UY|-34.40|-53.78|
+Punta del Diablo|UY|-34.04|-53.54|
+José Ignacio|UY|-34.84|-54.63|jose ignacio
+Khiva|UZ|41.38|60.36|xiva
+Termez|UZ|37.22|67.28|
+Kokand|UZ|40.53|70.94|qoqon
+Margilan|UZ|40.47|71.72|margilon
+Bequia|VC|13.01|-61.24|port elizabeth
+Union Island|VC|12.60|-61.43|clifton
+Canaima|VE|6.24|-62.85|angel falls
+Los Roques|VE|11.86|-66.75|
+Choroní|VE|10.49|-67.61|choroni
+Salelologa|WS|-13.73|-172.21|savaii
+Lalomanu|WS|-14.07|-171.42|
+Seiyun|YE|15.94|48.79|
+Socotra|YE|12.65|54.02|hadibu
+Franschhoek|ZA|-33.91|19.12|
+Hoedspruit|ZA|-24.35|30.95|
+Hazyview|ZA|-25.04|31.13|kruger
+Graskop|ZA|-24.93|30.84|
+Jeffreys Bay|ZA|-34.05|24.91|
+Mfuwe|ZM|-13.08|31.80|south luangwa
+`.split('\n').map(l=>{const [n,c,la,lo,al]=l.split('|');return {n,c,la:+la,lo:+lo,al:(al||'').split(',').filter(Boolean).map(s=>s.trim().toLowerCase())}});
 const CNHE={SV:'אל סלבדור',GT:'גואטמלה',MX:'מקסיקו',US:'ארהב ארצות הברית',AE:'איחוד האמירויות',HN:'הונדורס',NI:'ניקרגואה',BZ:'בליז',CR:'קוסטה ריקה',PA:'פנמה',CO:'קולומביה',PE:'פרו',BO:'בוליביה',AR:'ארגנטינה',CL:'צ׳ילה',BR:'ברזיל',EC:'אקוודור',VN:'ויאטנם וייטנאם',TH:'תאילנד',LA:'לאוס',KH:'קמבודיה',JP:'יפן',KR:'קוריאה',IN:'הודו',NP:'נפאל',PH:'פיליפינים',ID:'אינדונזיה',CN:'סין',CU:'קובה',GR:'יוון',IT:'איטליה',ES:'ספרד',PT:'פורטוגל',TR:'טורקיה',GE:'גאורגיה',LK:'סרי לנקה',MY:'מלזיה',SG:'סינגפור',AU:'אוסטרליה',NZ:'ניו זילנד'};
 const SUG={SV:[['San Salvador',2],['El Tunco',3],['Santa Ana',2],['Suchitoto',2]],HN:[['Copán Ruinas',2],['Roatán',4],['Utila',3]],NI:[['León',3],['Granada',3],['Ometepe',3],['San Juan del Sur',4]],BZ:[['Caye Caulker',4],['San Ignacio',3]],GT:[['Antigua',4],['Lake Atitlán',4],['Flores',3]],CU:[['Havana',4],['Viñales',3],['Trinidad',3]],VN:[['Hanoi',3],['Ha Long Bay',2],['Hoi An',3],['Da Lat',2],['Ho Chi Minh City',3],['Phu Quoc',3]],TH:[['Bangkok',4],['Chiang Mai',4],['Pai',3],['Krabi',3],['Koh Lanta',3],['Koh Phangan',4]],LA:[['Luang Prabang',4],['Vang Vieng',3],['Vientiane',2]],KH:[['Siem Reap',3],['Phnom Penh',2],['Kampot',2],['Koh Rong',3]],PH:[['Manila',1],['El Nido',4],['Coron',3],['Siargao',4]],ID:[['Bali',7],['Nusa Penida',2],['Gili Islands',3]],JP:[['Tokyo',5],['Hakone',1],['Kyoto',4],['Osaka',3],['Hiroshima',2]],KR:[['Seoul',5],['Gyeongju',2],['Busan',3]],CN:[['Beijing',4],["Xi'an",2],['Chengdu',3],['Shanghai',3]],IN:[['Delhi',2],['Rishikesh',4],['Dharamshala',4],['Manali',4],['Goa',5]],NP:[['Kathmandu',3],['Pokhara',5]],LK:[['Colombo',1],['Kandy',2],['Ella',3]],PE:[['Lima',2],['Cusco',6],['Arequipa',3]],BO:[['La Paz',3],['Uyuni',3]],AR:[['Buenos Aires',5],['Bariloche',5],['El Calafate',3],['Ushuaia',3]],CL:[['Santiago',3],['San Pedro de Atacama',4]],CO:[['Bogotá',2],['Medellín',5],['Cartagena',4]],MX:[['Mexico City',5],['Oaxaca',4],['San Cristóbal',3],['Tulum',4],['Bacalar',3],['Isla Mujeres',3]],CR:[['La Fortuna',3],['Monteverde',2],['Santa Teresa',5]],IT:[['Rome',4],['Florence',3],['Venice',2]],GR:[['Athens',3],['Naxos',4],['Santorini',3]],ES:[['Barcelona',4],['Madrid',3],['Seville',3]],PT:[['Lisbon',4],['Porto',3]]};
 const EXTRA={TH:['Koh Tao','Phuket','Koh Phi Phi','Chiang Rai','Koh Samui'],VN:['Sapa','Ninh Binh','Mui Ne','Hue'],JP:['Nara','Kanazawa','Fukuoka'],KR:['Jeju'],LA:['Pakse'],KH:[],ID:['Lombok','Yogyakarta'],PH:['Cebu','Bohol','Boracay'],IN:['Agra','Jaipur','Udaipur','Varanasi','Kasol','Hampi'],PE:['Huacachina','Puno'],BO:['Sucre'],AR:['El Chaltén','Mendoza','Salta','Iguazú'],CL:['Puerto Natales','Pucón'],CO:['Salento','Santa Marta'],MX:['Playa del Carmen','Cancún'],CR:[]};
-const keyPoints=cs=>[...new Set(cs.flatMap(c=>[...(SUG[c]||[]).map(x=>x[0]),...(EXTRA[c]||[])]).concat(cs.filter(c=>!SUG[c]).flatMap(c=>C.filter(x=>x.c===c&&!x.x).slice(0,8).map(x=>x.n))))].map(findCity).filter(Boolean);
+const keyPoints=cs=>[...new Set(cs.flatMap(c=>[...(SUG[c]||[]).map(x=>x[0]),...(EXTRA[c]||[])]).concat(cs.filter(c=>!SUG[c]).flatMap(c=>C.filter(x=>x.c===c&&!x.x).slice(0,12).map(x=>x.n))))].map(findCity).filter(Boolean);
 const OVR={'Pattaya>Koh Samet':'Bus to Ban Phe pier, then ferry · about 2 h','Koh Samet>Koh Chang':'Minivan with both ferries · about 5 h','Trat>Koh Chang':'Ferry · about 45 min','Koh Chang>Koh Kood':'Speedboat · about 2 h','Koh Chang>Koh Mak':'Speedboat · about 1 h','Koh Mak>Koh Kood':'Speedboat · about 1 h','Koh Phi Phi>Phuket':'Ferry · about 2 h','Krabi>Phuket':'Bus · about 3 h','Koh Lanta>Krabi':'Minivan and ferry · about 2 h 30','Koh Lanta>Phuket':'Minivan and ferry · about 4 h','Koh Yao Noi>Phuket':'Boat · about 45 min','Koh Yao Noi>Krabi':'Boat · about 1 h','Bangkok>Koh Tao':'Overnight bus or train, then ferry · about 10 h','Koh Tao>Koh Phangan':'Ferry · about 1 h 30','Koh Phangan>Koh Samui':'Ferry · about 30 min','Koh Tao>Koh Samui':'Ferry · about 2 h','Koh Samui>Bangkok':'Flight · about 1 h 10','Koh Phangan>Bangkok':'Ferry to Samui, then fly · about 3 h','Koh Tao>Bangkok':'Ferry, then overnight bus or train · about 10 h','Phuket>Bangkok':'Flight · about 1 h 25','Krabi>Bangkok':'Flight · about 1 h 20','Koh Phi Phi>Bangkok':'Ferry to Krabi or Phuket, then fly · about 4 h','Koh Lanta>Bangkok':'Minivan to Krabi, then fly · about 4 h','Ho Chi Minh City>Nha Trang':'Flight · about 1 h, or train · 8 h','Ho Chi Minh City>Bangkok':'Flight · about 1 h 30','Ho Chi Minh City>Phu Quoc':'Flight · about 1 h','Ho Chi Minh City>Mui Ne':'Bus · about 4 h','Nha Trang>Da Lat':'Bus · about 4 h','Hanoi>Ha Long Bay':'Bus · about 2 h 30','Hanoi>Ninh Binh':'Bus or train · about 2 h','Hanoi>Sapa':'Bus or night train · about 6 h','Hoi An>Da Nang':'Taxi · about 45 min','Bangkok>Chiang Mai':'Flight · about 1 h 15, or night train','Chiang Mai>Pai':'Minivan · about 3 h','Bangkok>Siem Reap':'Flight · about 1 h, or bus · 8 h','Ho Chi Minh City>Da Lat':'Flight · about 55 min','Da Lat>Mui Ne':'Bus · about 4 h','Mui Ne>Phu Quoc':'Bus to Ho Chi Minh City, then fly · about 7 h','Phu Quoc>Chiang Mai':'No direct flight · fly via Bangkok','Phu Quoc>Bangkok':'Flight · about 1 h 30','Chiang Mai>Bangkok':'Flight · about 1 h 15','Bangkok>Krabi':'Flight · about 1 h 20','Krabi>Koh Phi Phi':'Ferry · about 1 h 30','Koh Phi Phi>Koh Lanta':'Ferry · about 1 h 30','Koh Lanta>Koh Yao Noi':'Boat and taxi · about 3 h','Koh Yao Noi>Bangkok':'Boat to Phuket, then fly · about 4 h','Seoul>Busan':'KTX train · about 2 h 40','Busan>Fukuoka':'Flight · about 1 h, or ferry','Fukuoka>Osaka':'Shinkansen · about 2 h 30','Osaka>Kyoto':'Train · about 30 min','Kyoto>Tokyo':'Shinkansen · about 2 h 15','Tokyo>Kyoto':'Shinkansen · about 2 h 15','Bangkok>Chiang Mai':'Flight · about 1 h 15'};
 const ISL=new Set(['PH','ID','GR','MV','FJ']);
 const ISLAND={'Koh Phi Phi':0,'Koh Lanta':0,'Koh Yao Noi':0,'Koh Samui':1,'Koh Phangan':0,'Koh Tao':0,'Koh Chang':0,'Koh Samet':0,'Koh Kood':0,'Koh Mak':0,'Phu Quoc':1,'Koh Rong':0,'Langkawi':1,'Gili Islands':0,'Nusa Penida':0,'Lombok':1,'Bali':1,'Jeju':1,'Okinawa':1,'Santorini':1,'Naxos':1,'Crete':1,'Galápagos':1,'Bocas del Toro':1,'San Blas':0,'Isla Mujeres':0,'Holbox':0,'Caye Caulker':0,'Roatán':1,'Utila':0,'Ometepe':0};
@@ -545,6 +1370,9 @@ const CLOAD={};
 function loadCities(cs){const need=[...new Set(cs)].filter(c=>c&&!(c in CLOAD));if(!need.length)return;
   need.forEach(c=>{CLOAD[c]=fetch('cities/'+c+'.txt').then(r=>r.ok?r.text():'').then(txt=>{const have=new Set(C.filter(x=>x.c===c).map(x=>norm(x.n)));
     for(const l of txt.split('\n')){const [n,la,lo,pp,hh]=l.split('|');if(!n||have.has(norm(n)))continue;have.add(norm(n));C.push({n,c,la:+la,lo:+lo,al:[],x:1,p:+pp||0,h:hh==='1'})}
+    // 3.0.23: a country we have no hand-picked places for gets its main places on the map: biggest towns with an airport first, then the biggest towns, up to 10
+    if(C.filter(x=>x.c===c&&!x.x).length<4){const all=C.filter(x=>x.c===c&&x.x).sort((a,b)=>b.p-a.p),pick=[...all.filter(x=>x.h).slice(0,6)];
+      for(const x of all){if(pick.length>=10)break;if(!pick.includes(x)&&x.p>=15000)pick.push(x)}pick.forEach(x=>x.x=0)}
     }).catch(()=>{})});
   Promise.all(need.map(c=>CLOAD[c])).then(()=>{if($('plist'))pickList(($('pq')||{}).value||'');render()})}
 function tripCountries(){const t=T();if(!t)return [];return [...new Set([...(t.countries||[]),...t.stops.map(s=>(findCity(s.name)||{}).c).filter(Boolean),...t.stops.map(s=>s.cc).filter(Boolean)])]}
@@ -778,7 +1606,7 @@ V.start=()=>`<div class="pad grow start-c" style="display:flex;flex-direction:co
   <button class="btn press" data-act="new">Start a trip</button>
   <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span class="faint small" style="flex-basis:100%">Or try one:</span><button class="sug press" data-act="ex" data-v="vn">Vietnam &amp; Thailand</button><button class="sug press" data-act="ex" data-v="kj">Korea &amp; Japan</button></div>
   ${S.trip&&S.trip.stops.length?`<button class="link" data-act="go" data-v="trip">Back to ${esc(S.trip.name)}</button>`:''}</div>
-  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.22 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
+  <p class="faint tiny pad" style="margin:0;text-align:center">Test version 3.0.23 · travel times are estimates · nothing is booked here · <a href="/coming/" style="color:var(--sky);font-weight:600;text-decoration:none;white-space:nowrap">What’s coming ›</a></p>`;
 V.where=()=>{const t=T();return `<div class="pad row">${back('start')}${steps(1)}</div>
   <div class="pad" style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
   <h1>Where are you going?</h1>
