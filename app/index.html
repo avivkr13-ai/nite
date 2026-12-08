@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-version="3.0">
 <head>
+<base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16213B">
@@ -2596,7 +2597,7 @@ function acctHTML(){
     ${list?`<h3 style="margin:0 0 10px;font-size:15px">Your trips</h3>${list}`:''}
     <button class="link" data-act="acout" style="margin-top:10px">Sign out</button>`}
 function acctRefresh(){const s=$('sheet');if(s&&s.classList.contains('on')&&s.querySelector('#acct'))s.querySelector('#acct').innerHTML=acctHTML();if(S.screen==='account'&&!s.classList.contains('on'))render()}
-const APPV='4.0.7';let acLoaded=0;
+const APPV='4.0.8';let acLoaded=0;
 // ---------- 4.0.7: Account is a page: who you are, your trips, the people you travel with, feedback, sign out ----------
 async function loadPeople(){if(!sb||!me)return;const {data,error}=await sb.rpc('trip_people');if(!error){myPeople=data||[];acctRefresh()}}
 const acRow=(act,label,sub,ic,v)=>`<button class="ckrow press" data-act="${act}"${v?` data-v="${v}"`:''}><span class="ckico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><span class="grow" style="min-width:0;text-align:left"><b style="display:block;font-size:15px">${label}</b>${sub?`<span class="small mute">${sub}</span>`:''}</span><span class="faint">›</span></button>`;
