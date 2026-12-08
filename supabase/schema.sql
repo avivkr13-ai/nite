@@ -7,3 +7,5 @@
 --   * join_trip(token) adds you to a trip from an invite link
 -- Full SQL is in the project's migrations: trips_and_sharing,
 -- move_membership_helper_private, grant_table_access.
+-- trip_people() (8 Dec 2026, migration trip_people): people on the trips you
+-- belong to, for the Account page. Returns only the part of the email before @.
