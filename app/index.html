@@ -294,7 +294,10 @@ button:hover .waysbtn,button:active .waysbtn{background:rgba(77,163,255,.2)}
 .dltile.tall img{width:92%;height:60%}.dltile.wide img{width:40%;height:120%;bottom:-14px}
 .dltile b{position:relative;z-index:1;font-size:17px;line-height:1.15;display:block}
 .dltile small{position:relative;z-index:1;font-size:12px;opacity:.82;display:block;margin-top:4px;max-width:60%}
-.dltile.t1{background:#1B4668}.dltile.t2{background:#6C561D}.dltile.t3{background:#2C573B}.dltile.t4{background:#673B2E}
+.dltile{--c:#1B4668;--hi:#3D7DAE;--lo:#0F2A44;background:radial-gradient(120% 90% at 100% 100%,var(--c) 0 35%,transparent 70%),radial-gradient(90% 70% at 0% 0%,var(--hi),transparent 75%),linear-gradient(160deg,var(--c),var(--lo));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.05)}
+.dltile::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 18% 12%,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
+.dltile.t1{--c:#1B4668;--hi:#3F86C2;--lo:#0E263F}.dltile.t2{--c:#6C561D;--hi:#B8952F;--lo:#3A2E0E}.dltile.t3{--c:#2C573B;--hi:#4E9A66;--lo:#16301F}.dltile.t4{--c:#673B2E;--hi:#B06A50;--lo:#391F18}
+.dltile img.d3{-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
 .dltile img.d3{right:-6px;bottom:-6px;width:118px;height:118px;border-radius:0;transform:none;box-shadow:none;object-fit:contain}.dltile.tall img.d3{width:176px;height:176px;right:-8px;bottom:6px}.dltile.wide img.d3{width:110px;height:110px;right:6px;bottom:-8px}
 .dlok{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:11px;font-weight:700;background:rgba(0,0,0,.3);padding:4px 8px;border-radius:8px}
 .dlrow{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}.dlrow::-webkit-scrollbar{display:none}
@@ -2692,7 +2695,7 @@ function acctHTML(){
     ${list?`<h3 style="margin:0 0 10px;font-size:15px">Your trips</h3>${list}`:''}
     <button class="link" data-act="acout" style="margin-top:10px">Sign out</button>`}
 function acctRefresh(){const s=$('sheet');if(s&&s.classList.contains('on')&&s.querySelector('#acct'))s.querySelector('#acct').innerHTML=acctHTML();if(S.screen==='account'&&!s.classList.contains('on'))render()}
-const APPV='4.0.14';let acLoaded=0;
+const APPV='4.0.15';let acLoaded=0;
 // ---------- 4.0.7: Account is a page: who you are, your trips, the people you travel with, feedback, sign out ----------
 async function loadPeople(){if(!sb||!me)return;const {data,error}=await sb.rpc('trip_people');if(!error){myPeople=data||[];acctRefresh()}}
 const acRow=(act,label,sub,ic,v)=>`<button class="ckrow press" data-act="${act}"${v?` data-v="${v}"`:''}><span class="ckico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><span class="grow" style="min-width:0;text-align:left"><b style="display:block;font-size:15px">${label}</b>${sub?`<span class="small mute">${sub}</span>`:''}</span><span class="faint">›</span></button>`;
