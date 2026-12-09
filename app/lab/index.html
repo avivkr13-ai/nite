@@ -1987,7 +1987,7 @@ function bkAll(t,st){const today=iso(new Date()),from=today>t.land?today:t.land,
   const when=z=>{const d=diff(today,z.a);return z.a<=today?'Now':d===1?'Tomorrow':D(z.a).toLocaleDateString(undefined,{weekday:'short',timeZone:'UTC'})};
   let next='';st.forEach((z,i)=>{if(!nxI.has(i))return;const S0=t.stops[i]||{},th=S0.there||{};if(i&&!S0.tb&&!th.move&&z.a>=today)next+=`<p class="bkwhen">${when(z)} · moving day</p>${bkAsk(z,i,t)}`;next+=`<p class="bkwhen">${when(z)}${i?'':' · arrival'}</p>${bkCard(z,i,t)}`});
   const rest=st.filter((z,i)=>!nxI.has(i));const open=S.ball;
-  const more=rest.length?`<p class="bksub">Want to sort more of the trip?</p>${open?rest.map(z=>bkCard(z,z.i,t)).join('')+`<button class="bkmore press" data-act="ball">Show less</button>`:`<div class="bkpeek">${rest.slice(0,2).map(z=>bkCard(z,z.i,t)).join('')}</div>${rest.length>1?`<button class="bkmore press" data-act="ball"><span class="mute" style="font-weight:500">Rather have it all sorted?</span> See all ${st.length} stops</button>`:''}`}`:'';
+  const more=rest.length?`<p class="bklbl" style="margin-top:14px">Later in the trip</p>${open?rest.map(z=>bkCard(z,z.i,t)).join('')+`<button class="bkmore press" data-act="ball">Show less</button>`:`<div class="bkpeek">${rest.slice(0,2).map(z=>bkCard(z,z.i,t)).join('')}</div>${rest.length>1?`<button class="bkmore press" data-act="ball"><span class="mute" style="font-weight:500">Rather have it all sorted?</span> See all ${st.length} stops</button>`:''}`}`:'';
   return `<p class="bklbl">Next up</p>${next}${more}`}
 V.trip=()=>{const t=T(),st=timeline(),bk=st.filter(s=>s.booked).length;
   return `<div class="pad" style="display:flex;flex-direction:column;gap:12px">
@@ -2631,7 +2631,7 @@ const A={
   cklist:()=>ckListSheet(),
   tiphide:e=>{const t=T();t.snooze=t.snooze||{};t.snooze[e.v]=Date.now()+864e5;t.snooze._all=Date.now()+6*36e5;save();render()},
   smove:e=>moveSheet(+e.i),
-  ball:()=>{S.ball=!S.ball;render();if(!S.ball){const e=document.querySelector('.bksub');if(e)e.scrollIntoView({block:'start'})}},
+  ball:()=>{S.ball=!S.ball;render();if(!S.ball){const e=document.querySelectorAll('.bklbl')[1];if(e)e.scrollIntoView({block:'start'})}},
   there:e=>{snap();const t=T(),z=t.stops[+e.i];z.there=z.there||{};z.there[e.v]=!z.there[e.v];save();render();toast(z.there[e.v]?'OK, you’ll sort it there':'Back on the list')},
   stall:()=>{S.stAll=!S.stAll;render()},
   smv:e=>{const t=T(),from=+e.i,to=+e.v;snap();const [x]=t.stops.splice(from,1);t.stops.splice(to,0,x);openStop=null;closeSheet();save();render();toast('Moved '+x.name)},
