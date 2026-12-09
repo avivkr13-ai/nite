@@ -1838,7 +1838,7 @@ function stopRow(s){const p=findCity(s.name),open=openStop===s.i;return `<div cl
   ${photo({name:s.name},'44px',44,12)}
   <div class="grow" data-act="expand" data-i="${s.i}" role="button" tabindex="0" aria-expanded="${open}" aria-label="${esc(s.name)}, ${pl(s.n,'night')}" style="cursor:pointer"><b style="font-size:16px">${esc(s.name)}</b>${p?'':'<div class="tiny faint">Not on the map yet</div>'}</div>
   ${open?`<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="step"><button data-act="n" data-i="${s.i}" data-v="-1" aria-label="One night less in ${esc(s.name)}">${s.n===1?'×':'−'}</button><span class="num">${s.n}</span><button data-act="n" data-i="${s.i}" data-v="1" aria-label="One more night in ${esc(s.name)}" ${N()-placed()<=0?'aria-disabled="true" style="opacity:.35"':''}>+</button></div>${s.a?`<span class="tiny mute">${rng(s.a,s.b)}</span>`:''}</div>`:`<button data-act="expand" data-i="${s.i}" style="background:none;border:0;cursor:pointer;text-align:right;min-width:52px;min-height:44px" aria-label="Change nights in ${esc(s.name)}"><span class="num" style="font-size:20px;font-weight:600">${s.n}</span> <span class="tiny faint">${s.n===1?'night':'nights'}</span><span style="display:block;font-size:12px;font-weight:500;color:#A9B4D6;white-space:nowrap">${dr(s.a,s.b)}</span></button>`}
-  ${open?`<div class="row" style="flex-basis:100%;gap:8px;padding:8px 0 2px 48px"><button class="btn sm ghost press" style="height:36px" data-act="edit" data-i="${s.i}">Change place</button><button class="btn sm press" style="height:36px;background:none;border:1px solid var(--line2);color:#FF8A8A" data-act="rm" data-i="${s.i}">Remove</button></div>`:''}</div></div>`}
+  ${open?`<div class="row" style="flex-basis:100%;gap:8px;padding:8px 0 2px 48px"><button class="btn sm ghost press" style="height:36px" data-act="edit" data-i="${s.i}">Change place</button><button class="btn sm ghost press" style="height:36px" data-act="smove" data-i="${s.i}">Move…</button><button class="btn sm press" style="height:36px;background:none;border:1px solid var(--line2);color:#FF8A8A" data-act="rm" data-i="${s.i}">Remove</button></div>`:''}</div></div>`}
 
 // ---------- smart transfer tips (experiment) ----------
 const TIPS=[
@@ -1870,7 +1870,7 @@ function hopRow(a,b,coach){const h=hop(a,b);if(!h)return '';const w=b&&b.i?wayOf
 V.stops=()=>{const t=T(),st=timeline(),n=N(),p=placed(),left=n-p;
   const multiC=countriesInTrip().length>1;
   const nOf=cc=>st.filter(x=>x.cc===cc).reduce((a,x)=>a+x.n,0);
-  const head=(z,first)=>`<div style="display:flex;align-items:center;gap:8px;margin:${first?'2px':'16px'} 0 4px">${fl(z.cc,16)}<h2 class="grow" style="font-size:22px;margin:0">${esc(CN[z.cc]||'Other')}</h2><span class="small mute">${first?'from ':'from '}${sd(z.a)} · ${pl(nOf(z.cc),'night')}</span></div>`;
+  let RI=-1;const head=(z,first)=>{RI++;return `<div style="display:flex;align-items:center;gap:8px;margin:${first?'2px':'16px'} 0 4px">${fl(z.cc,16)}<h2 class="grow" style="font-size:22px;margin:0">${esc(CN[z.cc]||'Other')}</h2><span class="small mute">from ${sd(z.a)} · ${pl(nOf(z.cc),'night')}</span><button class="press" data-act="cmove" data-v="${RI}" aria-label="Move ${esc(CN[z.cc]||'country')}" style="height:32px;padding:0 10px;border-radius:10px;border:1px solid var(--line2);background:none;color:var(--mute);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/></svg>Move</button></div>`};
   const list=st.map((s,j)=>(multiC&&(j===0||st[j-1].cc!==s.cc)?head(s,j===0):'')+stopRow(s)+(j<st.length-1?hopRow(s,st[j+1],!S.tip&&j===0):'')).join('');
   const sugg=t.countries.flatMap(c=>(SUG[c]||[]).map(x=>x[0])).filter(x=>!t.stops.some(s=>s.name===x)).slice(0,6);
   return `${S.planned?`<div class="pad row" style="padding-bottom:12px;gap:10px;position:relative;${(()=>{const c=st[0]&&photoSrc(st[0].name,960);return c?`padding-top:28px;background:linear-gradient(180deg,rgba(22,33,59,.35) 0%,var(--bg) 92%),url('${c}') center 35%/cover no-repeat`:''})()}">${back('start')}<span class="grow" style="min-width:0"><b style="display:block;font-size:17px">${esc(t.name)}</b><span class="small mute">${sd(t.land)} – ${sd(t.home)} · ${pl(N(),'night')}</span></span><button class="link" style="min-height:36px;padding:0" data-act="go" data-v="when">Change dates</button></div>`:`<div class="pad row" style="padding-bottom:12px">${back('when')}${steps(3)}</div>`}
@@ -2153,6 +2153,7 @@ const visaOf=cc=>(T().visas||{})[cc];
 const VIC='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>';
 function visaChip(cc,leave,under){const v=visaOf(cc),m=`margin:${under?'-2px 4px 10px 28px':'0 4px 12px'}`;
   const pill=(t,c,bg,bd,act)=>`<button class="press" data-act="${act}" data-v="${cc}" style="${m};display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;border:1px ${bd};background:${bg};color:${c};font:inherit;font-size:12.5px;font-weight:600;cursor:pointer">${VIC}${t}</button>`;
+  if(!v&&(T().check||{})['visa-'+cc])return pill(`No visa needed${under?'':' · '+esc(CN[cc]||'')}`,'#3DD9A4','transparent','solid rgba(61,217,164,.3)','visa');
   if(!v)return pill(`Add visa${under?'':' for '+esc(CN[cc]||'')}`,'#A9B4D6','transparent','dashed rgba(169,180,214,.38)','visa');
   if(v.until&&v.until<leave)return pill(`Visa ends ${sd(v.until)} · you leave ${sd(leave)}`,'#FF8A8A','rgba(255,90,90,.12)','solid rgba(255,120,120,.38)','visaopen');
   return pill(v.until?`Visa · valid until ${sd(v.until)}`:'Visa saved','#3DD9A4','rgba(61,217,164,.1)','solid rgba(61,217,164,.3)','visaopen')}
@@ -2164,7 +2165,7 @@ function visaSheet(cc){const v=visaOf(cc)||{},inp='height:48px;border-radius:12p
   <input name="f" type="file" accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0"></label>
   <label class="small" style="display:flex;flex-direction:column;gap:6px;font-weight:600">Valid until<span class="tiny faint" style="font-weight:500">The last day you can stay. We warn you if it ends before you leave.</span><input name="u" type="date" value="${esc(v.until||'')}" style="${inp}"></label>
   <button class="btn press" type="submit">Save visa</button>
-  ${v.name?`<button class="link" type="button" data-act="visadel" data-v="${cc}" style="color:#FF8A8A">Remove the visa</button>`:''}</form>`);
+  ${v.name?`<button class="link" type="button" data-act="visadel" data-v="${cc}" style="color:#FF8A8A">Remove the visa</button>`:`<button class="btn ghost press" type="button" data-act="visano" data-v="${cc}">${(T().check||{})['visa-'+cc]?'I do need a visa':'No visa needed for me'}</button>`}</form>`);
   const f=$('vForm'),fi=f.querySelector('input[type=file]');fi.onchange=()=>{const x=fi.files[0];if(x){$('vName').textContent=x.name;$('vName').style.color='var(--ink)'}};
   f.onsubmit=async ev=>{ev.preventDefault();const x=fi.files[0],u=String(new FormData(f).get('u')||'');
     if(!x&&!v.name){toast('Add the visa file first',false);return}
@@ -2434,13 +2435,27 @@ function bindSwipe(){swOpen=null;document.querySelectorAll('.swipe').forEach(w=>
     else swClose(w)};
   row.addEventListener('pointerup',end);row.addEventListener('pointercancel',end)})}
 function bindDrag(){document.querySelectorAll('[data-drag]').forEach(h=>{h.addEventListener('pointerdown',e=>{e.preventDefault();const w=h.closest('.swipe'),from=+h.dataset.drag,view=$('view'),rows=[...document.querySelectorAll('.swipe')];
-  const vr=view.getBoundingClientRect(),mids=rows.map(r=>{const b=r.getBoundingClientRect();return {top:b.top,bot:b.bottom,mid:(b.top+b.bottom)/2}});const y0=e.clientY;let to=from,moved=false;
+  const vr=view.getBoundingClientRect(),s0=view.scrollTop,mids=rows.map(r=>{const b=r.getBoundingClientRect();return {top:b.top+s0,bot:b.bottom+s0,mid:(b.top+b.bottom)/2+s0}});const y0=e.clientY;let to=from,moved=false,ly=y0,raf=0;
   const line=document.createElement('div');line.className='dropline';line.style.display='none';view.appendChild(line);h.setPointerCapture(e.pointerId);
-  const mv=ev=>{const dy=ev.clientY-y0;if(!moved&&Math.abs(dy)<6)return;moved=true;w.classList.add('lift');w.style.transform=`translateY(${dy}px) scale(1.02)`;const y=ev.clientY;to=mids.filter((m,i)=>i!==from&&m.mid<y).length;
-    const others=mids.filter((m,i)=>i!==from);if(!others.length)return;const ly=to===0?others[0].top-6:others[to-1].bot+4;line.style.display='block';line.style.top=(ly-vr.top+view.scrollTop)+'px'};
-  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);line.remove();w.classList.remove('lift');w.style.transform='';if(moved)swipeAt=Date.now();
-    if(moved&&to!==from){const t=T();snap();const [x]=t.stops.splice(from,1);t.stops.splice(to,0,x);save();render();toast('Moved '+x.name)}};
+  const place=()=>{const sc=view.scrollTop,dy=ly-y0+(sc-s0);w.style.transform=`translateY(${dy}px) scale(1.02)`;const y=ly+sc;to=mids.filter((m,i)=>i!==from&&m.mid<y).length;
+    const others=mids.filter((m,i)=>i!==from);if(!others.length)return;const L=to===0?others[0].top-6:others[to-1].bot+4;line.style.display='block';line.style.top=(L-vr.top)+'px'};
+  const tick=()=>{raf=0;if(!moved)return;const e1=vr.top+80,e2=vr.bottom-80;let v=0;if(ly<e1)v=-Math.min(22,(e1-ly)/3);else if(ly>e2)v=Math.min(22,(ly-e2)/3);
+    if(v){const before=view.scrollTop;view.scrollTop+=v;if(view.scrollTop!==before)place();raf=requestAnimationFrame(tick)}};
+  const mv=ev=>{ly=ev.clientY;if(!moved&&Math.abs(ly-y0)<6)return;if(!moved){moved=true;w.classList.add('lift')}place();if(!raf)raf=requestAnimationFrame(tick)};
+  const up=()=>{cancelAnimationFrame(raf);raf=0;h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);line.remove();w.classList.remove('lift');w.style.transform='';if(moved)swipeAt=Date.now();
+    if(moved&&to!==from){const t=T();snap();const [x]=t.stops.splice(from,1);t.stops.splice(to,0,x);save();render();toast('Moved '+x.name)}moved=false};
   h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)})})}
+// 4.1 lab: move a stop anywhere, move a whole country
+function moveSheet(from){const st=timeline(),me=st[from];if(!me)return;
+  const opt=(to,label,sub)=>`<button class="ckrow press" data-act="smv" data-i="${from}" data-v="${to}"><span class="grow" style="min-width:0;text-align:left"><b style="display:block;font-size:15px">${label}</b>${sub?`<span class="small mute">${sub}</span>`:''}</span></button>`;
+  let o='';if(from>0)o+=opt(0,'First','Start the trip here');
+  st.forEach((z,k)=>{if(k===from||k===from-1)return;o+=opt(k<from?k+1:k,'After '+esc(z.name),z.a?rng(z.a,z.b):'')});
+  openSheet(`<h2>Move ${esc(me.name)}</h2><p class="small mute" style="margin:4px 0 14px">Pick where it goes. The nights stay the same.</p><div class="cklist" style="max-height:60vh;overflow:auto">${o}</div>`)}
+function cRuns(){const r=[];timeline().forEach(z=>{const L=r[r.length-1];if(L&&L.cc===z.cc)L.is.push(z.i);else r.push({cc:z.cc,is:[z.i],a:z.a})});return r}
+function cMoveSheet(ri){const r=cRuns(),me=r[ri];if(!me)return;const nm=c=>esc(CN[c]||'Other');
+  const opt=(to,label)=>`<button class="ckrow press" data-act="cmv" data-i="${ri}" data-v="${to}"><span class="grow" style="text-align:left"><b style="font-size:15px">${label}</b></span></button>`;
+  let o='';if(ri>0)o+=opt(0,'First');r.forEach((b,k)=>{if(k===ri||k===ri-1)return;o+=opt(k+1,'After '+nm(b.cc)+(r.filter(x=>x.cc===b.cc).length>1?' ('+sd(b.a)+')':''))});
+  openSheet(`<h2>Move ${nm(me.cc)}</h2><p class="small mute" style="margin:4px 0 14px">${me.is.length>1?`All ${me.is.length} stops in ${nm(me.cc)} move together.`:`${nm(me.cc)} moves as one block.`}</p><div class="cklist" style="max-height:60vh;overflow:auto">${o}</div>`)}
 let MAPFS=false;
 // ---------- 2.0.8: full-screen map with a swipeable stop card ----------
 let MFI=0;
@@ -2545,6 +2560,12 @@ const A={
   ckopen:e=>ckSheet(e.v),
   cklist:()=>ckListSheet(),
   tiphide:e=>{const t=T();t.snooze=t.snooze||{};t.snooze[e.v]=Date.now()+864e5;t.snooze._all=Date.now()+6*36e5;save();render()},
+  smove:e=>moveSheet(+e.i),
+  smv:e=>{const t=T(),from=+e.i,to=+e.v;snap();const [x]=t.stops.splice(from,1);t.stops.splice(to,0,x);openStop=null;closeSheet();save();render();toast('Moved '+x.name)},
+  cmove:e=>cMoveSheet(+e.v),
+  cmv:e=>{const t=T(),r=cRuns(),from=+e.i,to=+e.v;const bl=r.map(b=>b.is.map(i=>t.stops[i]));if(bl.flat().length!==t.stops.length){toast('Could not move this one',false);return}
+    snap();const [b]=bl.splice(from,1);bl.splice(to>from?to-1:to,0,b);t.stops=bl.flat();closeSheet();save();render();toast('Moved '+(CN[r[from].cc]||'country'))},
+  visano:e=>{snap();const t=T();t.check=t.check||{};const k='visa-'+e.v;t.check[k]=!t.check[k];save();closeSheet();render();toast(t.check[k]?'Marked: no visa needed':'Visa needed again')},
   ckdone:e=>{snap();const t=T();t.check=t.check||{};t.check[e.v]=!t.check[e.v];save();closeSheet();render();toast(t.check[e.v]?'Marked as done':'Marked as not done')},
   begin:()=>{S.onb=0;S.screen='onb';render()},
   onbnext:()=>{if((S.onb||0)<ONB.length-1){S.onb=(S.onb||0)+1;render()}else A.onbskip()},
@@ -2712,7 +2733,7 @@ function acctHTML(){
     ${list?`<h3 style="margin:0 0 10px;font-size:15px">Your trips</h3>${list}`:''}
     <button class="link" data-act="acout" style="margin-top:10px">Sign out</button>`}
 function acctRefresh(){const s=$('sheet');if(s&&s.classList.contains('on')&&s.querySelector('#acct'))s.querySelector('#acct').innerHTML=acctHTML();if(S.screen==='account'&&!s.classList.contains('on'))render()}
-const APPV='4.0.18';let acLoaded=0;
+const APPV='4.0.19';let acLoaded=0;
 // ---------- 4.0.7: Account is a page: who you are, your trips, the people you travel with, feedback, sign out ----------
 async function loadPeople(){if(!sb||!me)return;const {data,error}=await sb.rpc('trip_people');if(!error){myPeople=data||[];acctRefresh()}}
 const acRow=(act,label,sub,ic,v)=>`<button class="ckrow press" data-act="${act}"${v?` data-v="${v}"`:''}><span class="ckico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><span class="grow" style="min-width:0;text-align:left"><b style="display:block;font-size:15px">${label}</b>${sub?`<span class="small mute">${sub}</span>`:''}</span><span class="faint">›</span></button>`;
