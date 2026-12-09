@@ -349,7 +349,7 @@ button:hover .waysbtn,button:active .waysbtn{background:rgba(77,163,255,.2)}
 .bkp{height:32px;padding:0 10px;border-radius:10px;border:0;font:inherit;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
 .bkp.o{background:var(--blue);color:#fff}.bkp.k{background:rgba(61,217,164,.22);color:var(--ok)}.bkp.w{background:rgba(255,255,255,.12);color:#C9D2EE}
 .bkask{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:14px}
-.bkpeek{position:relative;max-height:250px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.bkpeek{position:relative;max-height:300px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
 .bkpeek::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(0deg,var(--bg) 22%,rgba(22,33,59,0));pointer-events:none;z-index:3}
 .bkmore{position:relative;z-index:4;align-self:center;margin-top:-58px;min-height:44px;padding:0 18px;border-radius:14px;background:#2A3B66;border:1px solid var(--line);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.25;text-align:center}
 .bkmore .mute{font-size:12.5px}
@@ -1992,14 +1992,15 @@ function bkAsk(z,i,t){const h=hop(timeline()[i-1],z);if(!h)return '';return `<di
 function bkBedAsk(z,i){return `<div class="bkask" style="margin-top:-4px"><div class="row" style="gap:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 18h18M3 14h18"/></svg><span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Where are you sleeping in ${esc(z.name)}?</b><span class="small mute">${sd(z.a)} – ${sd(z.b)} · ${pl(z.n,'night')}</span></span></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn press" style="flex:1;height:40px" data-act="stay" data-i="${i}">Find a bed</button><button class="btn ghost press" style="flex:1;height:40px" data-act="there" data-i="${i}" data-v="bed">I'll sort it there</button></div></div>`}
 function bkMvDone(z,i,t){const st=timeline(),a=st[i-1],h=hop(a,z);if(!h)return '';const S0=t.stops[i]||{},k=S0.tk||{},bk=!!S0.tb;
   const MV={bus:'Bus',train:'Train',flight:'Flight',plane:'Flight',ferry:'Ferry',boat:'Boat'},m=MV[h.m]||'Ride';
-  const sub=bk?[k.w?esc(k.w):'Booked',k.t?esc(k.t):sd(z.a),k.c?'Code '+esc(k.c):''].filter(Boolean).join(' · '):`${sd(z.a)} · ${esc(String(h.t).replace(/^[^·]*·\s*/,''))}`;
+  const sub=bk&&(k.w||k.t||k.c)?[k.w?esc(k.w):'',k.t?esc(k.t):sd(z.a),k.c?'Code '+esc(k.c):''].filter(Boolean).join(' · '):`${sd(z.a)} · ${esc(String(h.t).replace(/^[^·]*·\s*/,''))}`;
   return `<button class="bkask bkmd press" data-act="xfer" data-i="${i}"><span class="bkmdi ${bk?'k':'w'}">${ico(h.m,bk?'#3DD9A4':'#A9B4D6',22)}</span><span style="flex:1;min-width:0;text-align:left"><b style="display:block;font-size:16px">${m} to ${esc(z.name)}</b><span class="small mute" style="display:block">${sub}</span><span style="display:block"><span class="bkst ${bk?'k':'w'}">${bk?'✓ Booked':'You’ll sort it there'}</span></span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7D89AE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>`}
+function bkSeq(z,t){const S0=t.stops[z.i]||{},th=S0.there||{};return (z.i?(S0.tb||th.move?bkMvDone(z,z.i,t):bkAsk(z,z.i,t)):'')+bkCard(z,z.i,t,1)}
 function bkAll(t,st){const today=iso(new Date()),from=today>t.land?today:t.land,until=add(from,3);
   const nx=st.filter((z,i)=>z.b>from&&z.a<=until);const nxI=new Set(nx.map(z=>z.i));if(!nx.length&&st.length)nxI.add(0);
   const when=z=>{const d=diff(today,z.a);return z.a<=today?'Now':d===1?'Tomorrow':D(z.a).toLocaleDateString(undefined,{weekday:'short',timeZone:'UTC'})};
   let next='';st.forEach((z,i)=>{if(!nxI.has(i))return;const S0=t.stops[i]||{},th=S0.there||{};if(i&&z.a>=today)next+=S0.tb||th.move?bkMvDone(z,i,t):bkAsk(z,i,t);next+=bkCard(z,i,t,1)});
   const rest=st.filter((z,i)=>!nxI.has(i));const open=S.ball;
-  const more=rest.length?`<p class="bklbl" style="margin-top:14px">Later in the trip</p>${open?rest.map(z=>bkCard(z,z.i,t)).join('')+`<button class="bkmore press" data-act="ball">Show less</button>`:`<div class="bkpeek">${rest.slice(0,2).map(z=>bkCard(z,z.i,t)).join('')}</div>${rest.length>1?`<button class="bkmore press" data-act="ball"><span class="mute" style="font-weight:500">Rather have it all sorted?</span> See all ${st.length} stops</button>`:''}`}`:'';
+  const more=rest.length?`<p class="bklbl" style="margin-top:14px">Later in the trip</p>${open?rest.map(z=>bkSeq(z,t)).join('')+`<button class="bkmore press" data-act="ball">Show less</button>`:`<div class="bkpeek">${rest.slice(0,2).map(z=>bkSeq(z,t)).join('')}</div>${rest.length>1?`<button class="bkmore press" data-act="ball"><span class="mute" style="font-weight:500">Rather have it all sorted?</span> See all ${st.length} stops</button>`:''}`}`:'';
   return `<p class="bklbl">Next up</p>${next}${more}`}
 V.trip=()=>{const t=T(),st=timeline(),bk=st.filter(s=>s.booked).length;
   return `<div class="pad" style="display:flex;flex-direction:column;gap:12px">
