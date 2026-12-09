@@ -372,6 +372,14 @@ button:hover .waysbtn,button:active .waysbtn{background:rgba(77,163,255,.2)}
 
 .bkband{background:linear-gradient(180deg,rgba(10,16,32,.55),rgba(10,16,32,0))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important;padding:12px 14px!important}
 .bkc:has(.bkband){min-height:170px}
+
+/* frosted chips that sit on any photo */
+.bkp.k,.bkbs.k,.bkp.w,.bkbs.w{background:rgba(255,255,255,.2)!important;color:#fff!important;-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 2px 8px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.bkp.w,.bkbs.w{color:rgba(255,255,255,.82)!important}
+.bkp.o,.bkbs.o{box-shadow:0 2px 10px rgba(46,123,255,.35)}
+.bkchev{flex:none;color:rgba(255,255,255,.75);margin-left:-2px}
+.bkband{border-radius:20px 20px 0 0}.bkband:active{background:linear-gradient(180deg,rgba(10,16,32,.7),rgba(10,16,32,.1))!important}
+.bkbt{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -1999,9 +2007,9 @@ function bkCard(z,i,t,nm){const S0=t.stops[i]||{},th=S0.there||{},h=i?hop(timeli
   const bed=z.booked?pill('k','Bed','stay'):th.bed?pill('w','Bed · there ×','there','bed'):pill('o','Find a bed','stay');
   const sub=z.booked?(H&&H.n?esc(H.n):'Bed booked'):th.bed?'You’ll sort it there':'No bed yet';
   const band=(()=>{if(!h)return '';const k=S0.tk||{},MVn={bus:'Bus',train:'Train',flight:'Flight',plane:'Flight',ferry:'Ferry',boat:'Boat'}[h.m]||'Ride';
-    const det=S0.tb&&k.t?`${sd(z.a)} · ${esc(k.t)}`:`${sd(z.a)} · ${esc(String(h.t).replace(/^[^·]*·\s*/,'').replace(/^about /,''))}`;
+    const det=S0.tb&&k.t?esc(k.t):`${sd(z.a)} · ${esc(String(h.t).replace(/^[^·]*·\s*/,'').replace(/^about /,''))}`;
     const r=S0.tb?`<span class="bkbs k">${'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>'}Booked</span>`:th.move?`<span class="bkbs w">there</span>`:`<span class="bkbs o">Find</span>`;
-    return `<button class="bkband" data-act="xfer" data-i="${i}">${ico(h.m,S0.tb?'#3DD9A4':th.move?'#A9B4D6':'#7FB6FF',16)}<span class="bkbt"><b>${MVn} in</b> · ${det}</span>${r}</button>`})();
+    return `<button class="bkband" data-act="xfer" data-i="${i}" aria-label="${MVn} to ${esc(z.name)}: details">${ico(h.m,'#fff',16)}<span class="bkbt"><b>${MVn} in</b> · ${det}</span>${r}<svg class="bkchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>`})();
   return `<div class="bkc">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async">`:''}<button class="bkhit" data-act="openstop" data-i="${z.i}" aria-label="${esc(z.name)}"></button>${band}<div class="bkb"><span class="g"><b>${esc(z.name)}</b><span class="small bkdt">${sd(z.a)} – ${sd(z.b)} · ${pl(z.n,'night')}</span>${z.booked&&H&&H.n?`<span class="small">${esc(H.n)}</span>`:''}</span><span class="bkps">${mv}${bed}</span></div></div>`}
 function bkAsk(z,i,t){const h=hop(timeline()[i-1],z);if(!h)return '';return `<div class="bkask"><div class="row" style="gap:12px">${ico(h.m,'#4DA3FF',22)}<span class="g" style="flex:1;min-width:0"><b style="display:block;font-size:16px">On to ${esc(z.name)}. Need a ${h.m==='flight'||h.m==='plane'?'flight':h.m==='train'?'train':h.m==='ferry'||h.m==='boat'?'boat':'ride'}?</b><span class="small mute">${sd(z.a)} · ${esc(h.t)}</span></span></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn press" style="flex:1;height:40px" data-act="xfer" data-i="${i}">Find a way</button><button class="btn ghost press" style="flex:1;height:40px" data-act="there" data-i="${i}" data-v="move">I'll sort it there</button></div></div>`}
 function bkBedAsk(z,i){return `<div class="bkask" style="margin-top:-4px"><div class="row" style="gap:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 18h18M3 14h18"/></svg><span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Where are you sleeping in ${esc(z.name)}?</b><span class="small mute">${sd(z.a)} – ${sd(z.b)} · ${pl(z.n,'night')}</span></span></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn press" style="flex:1;height:40px" data-act="stay" data-i="${i}">Find a bed</button><button class="btn ghost press" style="flex:1;height:40px" data-act="there" data-i="${i}" data-v="bed">I'll sort it there</button></div></div>`}
