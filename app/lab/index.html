@@ -361,6 +361,13 @@ button:hover .waysbtn,button:active .waysbtn{background:rgba(77,163,255,.2)}
 
 .bkcol{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .bkor{background:none;border:0;padding:2px 0;font:inherit;font-size:11.5px;font-weight:600;color:#C9D2EE;cursor:pointer;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(201,210,238,.4)}
+
+.bkband{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:10px 12px;border:0;cursor:pointer;font:inherit;color:#fff;text-align:left;background:linear-gradient(180deg,rgba(10,16,32,.82),rgba(10,16,32,.55));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.bkbt{flex:1;min-width:0;font-size:13px;color:#C9D2EE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bkbt b{color:#fff;display:inline;font-size:13px}
+.bkbs{flex:none;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px;display:inline-flex;align-items:center;gap:4px}
+.bkbs.k{background:rgba(61,217,164,.22);color:var(--ok)}.bkbs.w{background:rgba(255,255,255,.14);color:#C9D2EE}.bkbs.o{background:var(--blue);color:#fff}
+.bkd.lo{top:52px}
+.bkc:has(.bkband){min-height:190px}
 </style>
 </head>
 <body>
@@ -1987,18 +1994,22 @@ function bkCard(z,i,t,nm){const S0=t.stops[i]||{},th=S0.there||{},h=i?hop(timeli
   const mv=h&&!nm?(S0.tb?pill('k',mvl,'xfer'):th.move?pill('w',mvl+' · there ×','there','move'):pill('o',mvl,'xfer')):'';
   const bed=z.booked?pill('k','Bed','stay'):th.bed?pill('w','Bed · there ×','there','bed'):`<span class="bkcol">${pill('o','Find a bed','stay')}<button class="bkor" data-act="there" data-i="${i}" data-v="bed">or sort it there</button></span>`;
   const sub=z.booked?(H&&H.n?esc(H.n):'Bed booked'):th.bed?'You’ll sort it there':'No bed yet';
-  return `<div class="bkc">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async">`:''}<button class="bkhit" data-act="openstop" data-i="${z.i}" aria-label="${esc(z.name)}"></button><span class="bkd">${sd(z.a)} – ${sd(z.b)} · ${pl(z.n,'night')}</span><div class="bkb"><span class="g"><b>${esc(z.name)}</b><span class="small">${sub}</span></span><span class="bkps">${mv}${bed}</span></div></div>`}
+  const band=(()=>{if(!h)return '';const k=S0.tk||{},MVn={bus:'Bus',train:'Train',flight:'Flight',plane:'Flight',ferry:'Ferry',boat:'Boat'}[h.m]||'Ride';
+    const det=S0.tb&&(k.w||k.t)?esc([k.w,k.t].filter(Boolean).join(' · ')):`${sd(z.a)} · ${esc(String(h.t).replace(/^[^·]*·\s*/,''))}`;
+    const r=S0.tb?`<span class="bkbs k">${'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>'}Booked</span>`:th.move?`<span class="bkbs w">there</span>`:`<span class="bkbs o">Find</span>`;
+    return `<button class="bkband" data-act="xfer" data-i="${i}">${ico(h.m,S0.tb?'#3DD9A4':th.move?'#A9B4D6':'#7FB6FF',16)}<span class="bkbt"><b>${MVn} in</b> · ${det}</span>${r}</button>`})();
+  return `<div class="bkc">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async">`:''}<button class="bkhit" data-act="openstop" data-i="${z.i}" aria-label="${esc(z.name)}"></button>${band}<span class="bkd${band?' lo':''}">${sd(z.a)} – ${sd(z.b)} · ${pl(z.n,'night')}</span><div class="bkb"><span class="g"><b>${esc(z.name)}</b><span class="small">${sub}</span></span><span class="bkps">${mv}${bed}</span></div></div>`}
 function bkAsk(z,i,t){const h=hop(timeline()[i-1],z);if(!h)return '';return `<div class="bkask"><div class="row" style="gap:12px">${ico(h.m,'#4DA3FF',22)}<span class="g" style="flex:1;min-width:0"><b style="display:block;font-size:16px">On to ${esc(z.name)}. Need a ${h.m==='flight'||h.m==='plane'?'flight':h.m==='train'?'train':h.m==='ferry'||h.m==='boat'?'boat':'ride'}?</b><span class="small mute">${sd(z.a)} · ${esc(h.t)}</span></span></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn press" style="flex:1;height:40px" data-act="xfer" data-i="${i}">Find a way</button><button class="btn ghost press" style="flex:1;height:40px" data-act="there" data-i="${i}" data-v="move">I'll sort it there</button></div></div>`}
 function bkBedAsk(z,i){return `<div class="bkask" style="margin-top:-4px"><div class="row" style="gap:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 18h18M3 14h18"/></svg><span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Where are you sleeping in ${esc(z.name)}?</b><span class="small mute">${sd(z.a)} – ${sd(z.b)} · ${pl(z.n,'night')}</span></span></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn press" style="flex:1;height:40px" data-act="stay" data-i="${i}">Find a bed</button><button class="btn ghost press" style="flex:1;height:40px" data-act="there" data-i="${i}" data-v="bed">I'll sort it there</button></div></div>`}
 function bkMvDone(z,i,t){const st=timeline(),a=st[i-1],h=hop(a,z);if(!h)return '';const S0=t.stops[i]||{},k=S0.tk||{},bk=!!S0.tb;
   const MV={bus:'Bus',train:'Train',flight:'Flight',plane:'Flight',ferry:'Ferry',boat:'Boat'},m=MV[h.m]||'Ride';
   const sub=bk&&(k.w||k.t||k.c)?[k.w?esc(k.w):'',k.t?esc(k.t):sd(z.a),k.c?'Code '+esc(k.c):''].filter(Boolean).join(' · '):`${sd(z.a)} · ${esc(String(h.t).replace(/^[^·]*·\s*/,''))}`;
   return `<button class="bkask bkmd press" data-act="xfer" data-i="${i}"><span class="bkmdi ${bk?'k':'w'}">${ico(h.m,bk?'#3DD9A4':'#A9B4D6',22)}</span><span style="flex:1;min-width:0;text-align:left"><b style="display:block;font-size:16px">${m} to ${esc(z.name)}</b><span class="small mute" style="display:block">${sub}</span><span style="display:block"><span class="bkst ${bk?'k':'w'}">${bk?'✓ Booked':'You’ll sort it there'}</span></span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7D89AE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>`}
-function bkSeq(z,t){const S0=t.stops[z.i]||{},th=S0.there||{};return (z.i?(S0.tb||th.move?bkMvDone(z,z.i,t):bkAsk(z,z.i,t)):'')+bkCard(z,z.i,t,1)}
+function bkSeq(z,t){return bkCard(z,z.i,t,1)}
 function bkAll(t,st){const today=iso(new Date()),from=today>t.land?today:t.land,until=add(from,3);
   const nx=st.filter((z,i)=>z.b>from&&z.a<=until);const nxI=new Set(nx.map(z=>z.i));if(!nx.length&&st.length)nxI.add(0);
   const when=z=>{const d=diff(today,z.a);return z.a<=today?'Now':d===1?'Tomorrow':D(z.a).toLocaleDateString(undefined,{weekday:'short',timeZone:'UTC'})};
-  let next='';st.forEach((z,i)=>{if(!nxI.has(i))return;const S0=t.stops[i]||{},th=S0.there||{};if(i&&z.a>=today)next+=S0.tb||th.move?bkMvDone(z,i,t):bkAsk(z,i,t);next+=bkCard(z,i,t,1)});
+  let next='';st.forEach((z,i)=>{if(!nxI.has(i))return;const S0=t.stops[i]||{},th=S0.there||{};next+=bkCard(z,i,t,1)});
   const rest=st.filter((z,i)=>!nxI.has(i));const open=S.ball;
   const more=rest.length?`<p class="bklbl" style="margin-top:14px">Later in the trip</p>${open?rest.map(z=>bkSeq(z,t)).join('')+`<button class="bkmore press" data-act="ball">Show less</button>`:`<div class="bkpeek">${rest.slice(0,2).map(z=>bkSeq(z,t)).join('')}</div>${rest.length>1?`<button class="bkmore press" data-act="ball"><span class="mute" style="font-weight:500">Rather have it all sorted?</span> See all ${st.length} stops</button>`:''}`}`:'';
   return `<p class="bklbl">Next up</p>${next}${more}`}
