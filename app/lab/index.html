@@ -334,6 +334,12 @@ button:hover .waysbtn,button:active .waysbtn{background:rgba(77,163,255,.2)}
 .stic{width:36px;height:36px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center}
 .stic.w{background:rgba(255,181,71,.14);color:var(--warn)}.stic.r{background:rgba(255,120,120,.14);color:#FF8A8A}.stic.b{background:rgba(77,163,255,.14);color:var(--sky)}.stic.ok{background:rgba(61,217,164,.14);color:var(--ok)}
 .stgo{font-size:13px;font-weight:600;color:#fff;background:var(--blue);height:32px;padding:0 12px;border-radius:10px;display:flex;align-items:center;white-space:nowrap;flex:none}.stgo.gh{background:rgba(255,255,255,.07);color:var(--mute)}
+
+#hint{position:fixed;z-index:80;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:14px;background:#2E7BFF;color:#fff;font-size:14px;font-weight:600;line-height:1.3;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:hintIn .28s cubic-bezier(.23,1,.32,1)}
+#hint span{flex:1}#hint button{flex:none;height:30px;padding:0 12px;border-radius:9px;border:0;background:rgba(255,255,255,.22);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#hint i{position:absolute;width:12px;height:12px;background:#2E7BFF;transform:translateX(-50%) rotate(45deg)}#hint.dn i{top:-5px}#hint.up i{bottom:-5px}
+@keyframes hintIn{from{opacity:0;transform:translateY(4px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#hint{animation:none}}
 </style>
 </head>
 <body>
@@ -2435,6 +2441,26 @@ function sideHTML(){const t=T();if(!t||!t.land)return '';const el=$('side'),w=Ma
    ${st.length?`<div style="background:rgba(22,33,59,.88);border:1px solid var(--line2);border-radius:18px;padding:16px 16px;backdrop-filter:blur(8px)"><b style="display:block;font-size:20px">${bk} of ${st.length}</b><span class="small mute">stays booked</span></div>`:''}</div>`}
 const isDesk=()=>matchMedia('(min-width:1100px)').matches;
 let rsT=null;addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(isDesk())render()},150)});
+
+// 4.1 lab: one-time hints, shown at the moment they matter
+let hintT=0;const HSEEN=(()=>{try{return JSON.parse(localStorage.getItem('nite-hints')||'[]')}catch(e){return []}})();
+const HINTS=[
+ {k:'map',scr:'stops',when:()=>T().stops.length>=2,sel:'[data-act=mapfs]',t:'Tap to plan on the big map'},
+ {k:'move',scr:'stops',when:()=>T().stops.length>=4,sel:'.swipe .grow',t:'Tap a stop, then Move… to put it anywhere in the trip'},
+ {k:'cmove',scr:'stops',when:()=>countriesInTrip().length>1,sel:'[data-act=cmove]',t:'Move a whole country with all its stops'},
+ {k:'swipe',scr:'stops',when:()=>T().stops.length>=3,sel:'.swipe .stop',t:'Swipe a stop left to remove it'},
+ {k:'status',scr:'trip',when:()=>!!document.querySelector('.stcard .stit'),sel:'.stcard .stit',t:'Everything still missing in your trip. Tap a line to fix it'}];
+function hintOff(mark){const b=$('hint');if(!b)return;if(mark&&!HSEEN.includes(b.dataset.k)){HSEEN.push(b.dataset.k);try{localStorage.setItem('nite-hints',JSON.stringify(HSEEN))}catch(e){}}b.remove();document.removeEventListener('pointerdown',hintTap,true)}
+function hintTap(e){if(e.target.closest('#hint')&&!e.target.closest('[data-hok]'))return;hintOff(true)}
+function hintRun(){hintOff(false);if(!S.trip||MAPFS)return;const sh=$('sheet');if(sh&&sh.classList.contains('on'))return;
+  const h=HINTS.find(x=>x.scr===S.screen&&!HSEEN.includes(x.k)&&x.when());if(!h)return;const el=document.querySelector(h.sel);if(!el)return;
+  const r=el.getBoundingClientRect(),vh=innerHeight,vw=innerWidth;if(r.bottom<60||r.top>vh-150||!r.width)return;
+  const b=document.createElement('div');b.id='hint';b.dataset.k=h.k;b.setAttribute('role','status');
+  b.innerHTML=`<span>${h.t}</span><button data-hok aria-label="Got it">OK</button><i></i>`;document.body.appendChild(b);
+  const bw=Math.min(300,vw-24),cx=r.left+r.width/2;let left=Math.max(12,Math.min(vw-bw-12,cx-bw/2));b.style.width=bw+'px';b.style.left=left+'px';
+  const below=r.bottom+b.offsetHeight+20<vh-80;b.style.top=(below?r.bottom+12:r.top-b.offsetHeight-12)+'px';b.classList.add(below?'dn':'up');
+  b.querySelector('i').style.left=Math.max(16,Math.min(bw-16,cx-left))+'px';
+  setTimeout(()=>document.addEventListener('pointerdown',hintTap,true),50);$('view').addEventListener('scroll',()=>hintOff(false),{once:true,passive:true})}
 function render(){
   const keep=$('view').scrollTop;
   if(!S.trip&&S.screen!=='start'&&S.screen!=='onb')S.screen='start';
@@ -2448,6 +2474,7 @@ function render(){
   $('app').classList.toggle('pre',!S.planned);
   const sd_=$('side');if(isDesk()&&S.trip&&S.trip.land&&S.screen!=='start'){sd_.innerHTML=sideHTML()}else sd_.innerHTML=isDesk()?`<div style="position:absolute;inset:0;background:url(img/krabi-lg.jpg) center/cover no-repeat"></div><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,33,59,.9),rgba(22,33,59,.15) 45%)"></div>`:'';
   bindInputs();glLoad();glAttach();if(S.trip)loadCities(tripCountries());if(scr==='extras'){mountTP();bindDeals()}if(scr==='account'&&!acLoaded){acLoaded=1;sbInit().then(()=>{if(me){loadMyTrips();loadPeople()}else acctRefresh()})}if(scr==='trip')bindTip();if(scr==='start'){drawGlobe();bindCards()}
+  clearTimeout(hintT);hintT=setTimeout(hintRun,700)
 }
 function ac(inp,box,items,pick){const q=inp.value.trim().toLowerCase();if(!q){box.innerHTML='';return}
   const r=items(q).slice(0,6);box.innerHTML=r.length?`<div class="list">${r.map((x,i)=>`<button data-k="${i}">${x.html}</button>`).join('')}</div>`:'';
