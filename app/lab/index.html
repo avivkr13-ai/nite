@@ -354,6 +354,14 @@ button:hover .waysbtn,button:active .waysbtn{background:rgba(77,163,255,.2)}
 .bkmore{position:relative;z-index:4;align-self:center;margin-top:-58px;min-height:44px;padding:0 18px;border-radius:14px;background:#2A3B66;border:1px solid var(--line);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.25;text-align:center}
 .bkmore .mute{font-size:12.5px}
 #view .bkc+.bkmore,#view .bkc~.bkmore{margin-top:4px}
+
+.bkslim{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--mute);font-size:14px;overflow:hidden}
+.bkslim svg{color:var(--ok);flex:none}.bkslim b{color:var(--ink);font-weight:600}.bkslim .link{padding:0;min-height:32px;font-size:14px;color:var(--sky)}
+.bkslim.anim{animation:slimIn .32s cubic-bezier(.23,1,.32,1)}
+@keyframes slimIn{from{max-height:140px;padding-top:30px;padding-bottom:30px;background:var(--card2);opacity:.6}to{max-height:60px;opacity:1}}
+.bkp.pulse{animation:pPulse .9s ease-out .15s}
+@keyframes pPulse{0%{box-shadow:0 0 0 0 rgba(169,180,214,.7)}100%{box-shadow:0 0 0 12px rgba(169,180,214,0)}}
+@media(prefers-reduced-motion:reduce){.bkslim.anim,.bkp.pulse{animation:none}}
 </style>
 </head>
 <body>
@@ -1975,18 +1983,21 @@ function stripHTML(){return `<div aria-hidden="true">${segStrip((s,ok)=>ok?`<spa
 
 // 4.1 lab: Book · All = Next up + every stop as a photo card, the rest peeking under a fade
 function bkCard(z,i,t){const S0=t.stops[i]||{},th=S0.there||{},h=i?hop(timeline()[i-1],z):null,ph=photoSrc(z.name,1080),H=S0.hotel;
-  const pill=(st,lab,act,v)=>`<button class="bkp ${st}" data-act="${act}" data-i="${i}"${v?` data-v="${v}"`:''}${st==='w'?' aria-label="Undo: I’ll sort it there"':''}>${st==='k'?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>':''}${lab}</button>`;
+  const pill=(st,lab,act,v)=>`<button class="bkp ${st}${st==='w'&&JTH&&JTH.i===i&&JTH.v===v?' pulse':''}" data-act="${act}" data-i="${i}"${v?` data-v="${v}"`:''}${st==='w'?' aria-label="Undo: I’ll sort it there"':''}>${st==='k'?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>':''}${lab}</button>`;
   const MV={bus:'Bus',train:'Train',flight:'Flight',plane:'Flight',ferry:'Ferry',car:'Ride',taxi:'Ride',boat:'Boat'},mvl=h?(MV[h.m]||'Ride'):'';
   const mv=h?(S0.tb?pill('k',mvl,'xfer'):th.move?pill('w',mvl+' · there ×','there','move'):pill('o',mvl,'xfer')):'';
   const bed=z.booked?pill('k','Bed','stay'):th.bed?pill('w','Bed · there ×','there','bed'):pill('o','Find a bed','stay');
-  const sub=z.booked?(H&&H.n?esc(H.n):'Bed booked'):th.bed?'You’ll sort it there':'No bed yet';
+  const sub=z.booked?(H&&H.n?esc(H.n):'Bed booked'):th.bed?'Bed: sort it there':'No bed yet';
   return `<div class="bkc">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async">`:''}<button class="bkhit" data-act="openstop" data-i="${z.i}" aria-label="${esc(z.name)}"></button><span class="bkd">${sd(z.a)} – ${sd(z.b)} · ${pl(z.n,'night')}</span><div class="bkb"><span class="g"><b>${esc(z.name)}</b><span class="small">${sub}</span></span><span class="bkps">${mv}${bed}</span></div></div>`}
 function bkAsk(z,i,t){const h=hop(timeline()[i-1],z);if(!h)return '';return `<div class="bkask"><div class="row" style="gap:12px">${ico(h.m,'#4DA3FF',22)}<span class="g" style="flex:1;min-width:0"><b style="display:block;font-size:16px">On to ${esc(z.name)}. Need a ${h.m==='flight'||h.m==='plane'?'flight':h.m==='train'?'train':h.m==='ferry'||h.m==='boat'?'boat':'ride'}?</b><span class="small mute">${sd(z.a)} · ${esc(h.t)}</span></span></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn press" style="flex:1;height:40px" data-act="xfer" data-i="${i}">Find a way</button><button class="btn ghost press" style="flex:1;height:40px" data-act="there" data-i="${i}" data-v="move">I'll sort it there</button></div></div>`}
+let JTH=null;
+function bkMode(h){const MV={bus:'Bus',train:'Train',flight:'Flight',plane:'Flight',ferry:'Ferry',boat:'Boat'};return h?(MV[h.m]||'Ride'):'Ride'}
+function bkSlim(i,v,lab){const an=JTH&&JTH.i===i&&JTH.v===v;return `<div class="bkslim${an?' anim':''}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span style="flex:1;min-width:0"><b>${lab}</b> · you’ll sort it there</span><button class="link" data-act="there" data-i="${i}" data-v="${v}">Change</button></div>`}
 function bkBedAsk(z,i){return `<div class="bkask" style="margin-top:-4px"><div class="row" style="gap:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 18h18M3 14h18"/></svg><span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Where are you sleeping in ${esc(z.name)}?</b><span class="small mute">${sd(z.a)} – ${sd(z.b)} · ${pl(z.n,'night')}</span></span></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn press" style="flex:1;height:40px" data-act="stay" data-i="${i}">Find a bed</button><button class="btn ghost press" style="flex:1;height:40px" data-act="there" data-i="${i}" data-v="bed">I'll sort it there</button></div></div>`}
 function bkAll(t,st){const today=iso(new Date()),from=today>t.land?today:t.land,until=add(from,3);
   const nx=st.filter((z,i)=>z.b>from&&z.a<=until);const nxI=new Set(nx.map(z=>z.i));if(!nx.length&&st.length)nxI.add(0);
   const when=z=>{const d=diff(today,z.a);return z.a<=today?'Now':d===1?'Tomorrow':D(z.a).toLocaleDateString(undefined,{weekday:'short',timeZone:'UTC'})};
-  let next='';st.forEach((z,i)=>{if(!nxI.has(i))return;const S0=t.stops[i]||{},th=S0.there||{};if(i&&!S0.tb&&!th.move&&z.a>=today)next+=`<p class="bkwhen">${when(z)} · moving day</p>${bkAsk(z,i,t)}`;next+=`<p class="bkwhen">${when(z)}${i?'':' · arrival'}</p>${bkCard(z,i,t)}`;if(!z.booked&&!th.bed&&z.b>today)next+=bkBedAsk(z,i)});
+  let next='';st.forEach((z,i)=>{if(!nxI.has(i))return;const S0=t.stops[i]||{},th=S0.there||{};if(i&&!S0.tb&&z.a>=today){const h=hop(st[i-1],z);next+=`<p class="bkwhen">${when(z)} · moving day</p>`+(th.move?bkSlim(i,'move',`${bkMode(h)} to ${esc(z.name)}`):bkAsk(z,i,t))}next+=`<p class="bkwhen">${when(z)}${i?'':' · arrival'}</p>${bkCard(z,i,t)}`;if(!z.booked&&z.b>today)next+=th.bed?bkSlim(i,'bed',`Bed in ${esc(z.name)}`):bkBedAsk(z,i)});
   const rest=st.filter((z,i)=>!nxI.has(i));const open=S.ball;
   const more=rest.length?`<p class="bklbl" style="margin-top:14px">Later in the trip</p>${open?rest.map(z=>bkCard(z,z.i,t)).join('')+`<button class="bkmore press" data-act="ball">Show less</button>`:`<div class="bkpeek">${rest.slice(0,2).map(z=>bkCard(z,z.i,t)).join('')}</div>${rest.length>1?`<button class="bkmore press" data-act="ball"><span class="mute" style="font-weight:500">Rather have it all sorted?</span> See all ${st.length} stops</button>`:''}`}`:'';
   return `<p class="bklbl">Next up</p>${next}${more}`}
@@ -2634,7 +2645,7 @@ const A={
   tiphide:e=>{const t=T();t.snooze=t.snooze||{};t.snooze[e.v]=Date.now()+864e5;t.snooze._all=Date.now()+6*36e5;save();render()},
   smove:e=>moveSheet(+e.i),
   ball:()=>{S.ball=!S.ball;render();if(!S.ball){const e=document.querySelectorAll('.bklbl')[1];if(e)e.scrollIntoView({block:'start'})}},
-  there:e=>{closeSheet();snap();const t=T(),z=t.stops[+e.i];z.there=z.there||{};z.there[e.v]=!z.there[e.v];save();render();toast(z.there[e.v]?'OK, you’ll sort it there':'Back on the list')},
+  there:e=>{closeSheet();snap();const t=T(),z=t.stops[+e.i];z.there=z.there||{};z.there[e.v]=!z.there[e.v];JTH=z.there[e.v]?{i:+e.i,v:e.v}:null;save();render();setTimeout(()=>{JTH=null},900);toast(z.there[e.v]?'OK, you’ll sort it there':'Back on the list')},
   stall:()=>{S.stAll=!S.stAll;render()},
   smv:e=>{const t=T(),from=+e.i,to=+e.v;snap();const [x]=t.stops.splice(from,1);t.stops.splice(to,0,x);openStop=null;closeSheet();save();render();toast('Moved '+x.name)},
   cmove:e=>cMoveSheet(+e.v),
