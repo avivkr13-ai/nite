@@ -324,6 +324,16 @@ button:hover .waysbtn,button:active .waysbtn{background:rgba(77,163,255,.2)}
 .acstack{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}.acstack .acav{margin-left:-10px;border:2px solid var(--card2)}.acstack .acav:first-child{margin-left:0}
 .acav{width:38px;height:38px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff}
 .acfr{display:flex;align-items:center;gap:12px}.acfr .g{min-width:0;display:flex;flex-direction:column}.acfr b{font-size:15px}
+
+/* 4.1 lab status card */
+.stcard{background:var(--card2);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.sttop{display:flex;align-items:center;gap:14px;padding:16px}.sttop .g{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.string{width:62px;height:62px;flex:none;position:relative}.string svg{transform:rotate(-90deg)}.string b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px}
+.stit{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.stit .g{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.stit b{font-size:15px}
+.stic{width:36px;height:36px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center}
+.stic.w{background:rgba(255,181,71,.14);color:var(--warn)}.stic.r{background:rgba(255,120,120,.14);color:#FF8A8A}.stic.b{background:rgba(77,163,255,.14);color:var(--sky)}.stic.ok{background:rgba(61,217,164,.14);color:var(--ok)}
+.stgo{font-size:13px;font-weight:600;color:#fff;background:var(--blue);height:32px;padding:0 12px;border-radius:10px;display:flex;align-items:center;white-space:nowrap;flex:none}.stgo.gh{background:rgba(255,255,255,.07);color:var(--mute)}
 </style>
 </head>
 <body>
@@ -2039,6 +2049,30 @@ function xferSheet(i){const st=timeline(),b=st[i],a=st[i-1];if(!a||!b)return;$('
   <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><button class="link" data-act="ticket" data-i="${i}">${src.tb?'Edit your ticket':'I already booked, add it'}</button></div>`);if(!(src.ai&&src.ai.k==='v2:'+a.name+'>'+b.name))aiAsk(i)}
 
 // ---------- bookings tab ----------
+
+// 4.1 lab: trip status card in Book
+function statusCard(t,st,items){const I=(p,sw=2.2)=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const VI='<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8"/>',BED='<path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 18h18M3 14h18"/>',PH='<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',CAL='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>';
+  const iss=[],ok=[];const ck=t.check||{};
+  // visas
+  [...new Set(st.map(z=>z.cc).filter(Boolean))].forEach(cc=>{const v=visaOf(cc),leave=st.filter(z=>z.cc===cc).slice(-1)[0].b;
+    if(v&&v.until&&v.until<leave)iss.push({lv:'r',ic:I(VI),t:`Visa for ${esc(CN[cc]||cc)} ends too early`,s:`Valid to ${sd(v.until)} · you leave ${sd(leave)}`,act:'visaopen',v:cc,b:'Fix',gh:1});
+    else if(v||ck['visa-'+cc])ok.push(v?'visa for '+(CN[cc]||cc):'no visa for '+(CN[cc]||cc))});
+  const left=N()-placed();if(left>0)iss.push({lv:'w',ic:I(CAL),t:`${pl(left,'night')} not placed yet`,s:'Add a stop or more nights',act:'go',v:'trip',b:'Plan',gh:1});
+  items.forEach(x=>{if(x.k==='stay'){if(x.done)ok.push('bed');else iss.push({lv:'w',ic:I(BED),t:`${pl(x.z.n,'night')} without a bed`,s:`${esc(x.z.name)} · ${sd(x.z.a)} – ${sd(x.z.b)}`,act:'stay',i:x.i,b:'Find a bed'})}
+    else{if(x.done)ok.push('ride');else iss.push({lv:'w',ic:I(ico(x.h.m,'currentColor',18).replace(/^.*?>|<\/svg>$/g,'')),icon:ico(x.h.m,'currentColor',18),t:`No ride to ${esc(x.z.name)} yet`,s:`${sd(x.date)} · ${esc(x.h.t)}`,act:'xfer',i:x.i,b:'Find'})}});
+  checkItems().filter(x=>x.k.startsWith('esim-')||x.k==='pickup').forEach(x=>{if(x.done)ok.push(x.k==='pickup'?'airport ride':'eSIM');else iss.push({lv:'b',ic:I(PH),t:x.k==='pickup'?'No ride from the airport':'No data when you land',s:x.k==='pickup'?esc(st[0].name)+' · '+sd(st[0].a):'eSIM for '+esc(CN[x.cc]||x.cc),act:'ckopen',v:x.k,b:'Deals',gh:1})});
+  iss.sort((a,b)=>'rwb'.indexOf(a.lv)-'rwb'.indexOf(b.lv));
+  const tot=iss.length+ok.length,pct=tot?Math.round(ok.length/tot*100):100,C=163.4;
+  const today=iso(new Date()),dl=diff(today,t.land),when=dl>1?`you fly in ${dl} days`:dl===1?'you fly tomorrow':today<t.home?'on the trip':'trip done';
+  const cnt={};ok.forEach(k=>{const b=k.startsWith('visa')||k.startsWith('no visa')?'visa':k;cnt[b]=(cnt[b]||0)+1});
+  const okLine=Object.entries(cnt).map(([k,n])=>k==='bed'?pl(n,'bed'):k==='ride'?pl(n,'ride'):k==='visa'?pl(n,'visa'):n>1?n+' × '+k:k).join(' · ');
+  const MAX=4,all=S.stAll,show=all?iss:iss.slice(0,MAX);
+  const row=x=>`<button class="stit press" data-act="${x.act}"${x.i!=null?` data-i="${x.i}"`:''}${x.v!=null?` data-v="${esc(x.v)}"`:''}><span class="stic ${x.lv}">${x.icon||x.ic}</span><span class="g"><b>${x.t}</b><span class="small mute">${x.s}</span></span><span class="stgo${x.gh?' gh':''}">${x.b}</span></button>`;
+  return `<div class="stcard"><div class="sttop"><span class="string"><svg width="62" height="62" viewBox="0 0 62 62" aria-hidden="true"><circle cx="31" cy="31" r="26" stroke="rgba(255,255,255,.1)" stroke-width="7" fill="none"/><circle cx="31" cy="31" r="26" stroke="var(--ok)" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg><b>${pct}%</b></span><span class="g"><b style="font-size:18px">${iss.length?pl(iss.length,'thing')+' left':'All set'}</b><span class="small mute">${esc(t.name)} · ${when}</span></span></div>
+  ${show.map(row).join('')}
+  ${iss.length>MAX?`<button class="stit press" data-act="stall"><span class="g" style="text-align:center"><b class="small" style="color:var(--sky)">${all?'Show less':'Show '+(iss.length-MAX)+' more'}</b></span></button>`:''}
+  ${ok.length?`<div class="stit" style="cursor:default"><span class="stic ok">${I('<path d="m5 12 5 5 9-10"/>',2.6)}</span><span class="g"><b style="color:var(--mute);font-weight:600">${pl(ok.length,'thing')} ready</b><span class="small mute">${esc(okLine)}</span></span></div>`:''}</div>`}
 V.book=()=>{const t=T(),st=timeline();if(!st.length)return `<div class="pad"><h1 style="font-size:28px">Bookings</h1><p class="mute">Add stops first.</p></div>`;
   const items=[];st.forEach((z,i)=>{if(i){const h=hop(st[i-1],z);if(h)items.push({k:'move',i,z,a:st[i-1],h,done:!!t.stops[i].tb,date:z.a})}items.push({k:'stay',i,z,done:!!z.booked,date:z.a})});
   const left=items.filter(x=>!x.done),stays=left.filter(x=>x.k==='stay').length,moves=left.filter(x=>x.k==='move').length;
@@ -2050,7 +2084,7 @@ V.book=()=>{const t=T(),st=timeline();if(!st.length)return `<div class="pad"><h1
   const rows=st.map((z,i)=>{const h=i?hop(st[i-1],z):null;return `<div class="row" style="gap:12px;padding:12px 0;border-top:1px solid var(--line)"><span style="width:9px;height:9px;border-radius:5px;background:${z.col};flex:none"></span><span class="grow" style="min-width:0"><b style="font-size:15px">${esc(z.name)}</b><span class="tiny mute" style="display:block">${sd(z.a)} – ${sd(z.b)}</span></span>${h?pill('xfer',i,!!t.stops[i].tb,ico(h.m,'currentColor',16),'Getting to '+esc(z.name)):''}${pill('stay',i,!!z.booked,bed,'Stay in '+esc(z.name))}</div>`}).join('');
   return `<div class="pad" style="display:flex;flex-direction:column;gap:16px"><h1 style="font-size:28px">Bookings</h1>
   ${todayCard}
-  ${nx?`<div style="border-radius:20px;background:var(--card);border:1px solid var(--line2);padding:16px"><b class="tiny" style="color:var(--sky)">Book next</b><h2 style="font-size:20px;margin:4px 0 2px">${nx.k==='stay'?'Stay in '+esc(nx.z.name):esc(nx.a.name)+' → '+esc(nx.z.name)}</h2><p class="small mute" style="margin:0 0 12px">${nx.k==='stay'?sd(nx.z.a)+' – '+sd(nx.z.b)+' · '+pl(nx.z.n,'night'):sd(nx.date)+' · '+esc(nx.h.t)}</p><button class="btn press" data-act="${nx.k==='stay'?'stay':'xfer'}" data-i="${nx.i}">${nx.k==='stay'?'Find a stay':'See how to get there'}</button></div>`:'<p class="mute" style="margin:0">Everything is booked. Have a great trip.</p>'}
+  ${statusCard(t,st,items)}
   <div><p class="tiny faint" style="margin:0 0 8px">Getting there and where you sleep. Dashed means still to book.</p>${rows}</div>
   </div>`};
 
@@ -2561,6 +2595,7 @@ const A={
   cklist:()=>ckListSheet(),
   tiphide:e=>{const t=T();t.snooze=t.snooze||{};t.snooze[e.v]=Date.now()+864e5;t.snooze._all=Date.now()+6*36e5;save();render()},
   smove:e=>moveSheet(+e.i),
+  stall:()=>{S.stAll=!S.stAll;render()},
   smv:e=>{const t=T(),from=+e.i,to=+e.v;snap();const [x]=t.stops.splice(from,1);t.stops.splice(to,0,x);openStop=null;closeSheet();save();render();toast('Moved '+x.name)},
   cmove:e=>cMoveSheet(+e.v),
   cmv:e=>{const t=T(),r=cRuns(),from=+e.i,to=+e.v;const bl=r.map(b=>b.is.map(i=>t.stops[i]));if(bl.flat().length!==t.stops.length){toast('Could not move this one',false);return}
