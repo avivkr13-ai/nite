@@ -324,6 +324,93 @@ button:hover .waysbtn,button:active .waysbtn{background:rgba(77,163,255,.2)}
 .acstack{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}.acstack .acav{margin-left:-10px;border:2px solid var(--card2)}.acstack .acav:first-child{margin-left:0}
 .acav{width:38px;height:38px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff}
 .acfr{display:flex;align-items:center;gap:12px}.acfr .g{min-width:0;display:flex;flex-direction:column}.acfr b{font-size:15px}
+
+
+#hint{position:fixed;z-index:80;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:14px;background:#2E7BFF;color:#fff;font-size:14px;font-weight:600;line-height:1.3;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:hintIn .28s cubic-bezier(.23,1,.32,1)}
+#hint span{flex:1}#hint button{flex:none;height:30px;padding:0 12px;border-radius:9px;border:0;background:rgba(255,255,255,.22);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#hint i{position:absolute;width:12px;height:12px;background:#2E7BFF;transform:translateX(-50%) rotate(45deg)}#hint.dn i{top:-5px}#hint.up i{bottom:-5px}
+@keyframes hintIn{from{opacity:0;transform:translateY(4px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#hint{animation:none}}
+.dlalert{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,120,120,.35);background:rgba(255,90,90,.1);color:#FF8A8A;font:inherit;text-align:left;cursor:pointer}.dlalert .g{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.dlalert b{color:var(--ink);font-size:15px}
+.ckrow.bad .ckico{background:rgba(255,90,90,.14)}
+
+/* 4.1 lab: Book all */
+.bklbl{margin:6px 0 -4px;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--sky)}
+.bkwhen{margin:4px 2px -6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+.bksub{margin:14px 0 -4px;font-size:18px;font-weight:700}
+.bkc{position:relative;min-height:150px;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#2B3F6E,#1A2645);display:flex;flex-direction:column;justify-content:flex-end}
+.bkc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bkc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,16,32,.95) 0%,rgba(10,16,32,.35) 62%,rgba(10,16,32,.05));pointer-events:none}
+.bkhit{position:absolute;inset:0;z-index:1;background:none;border:0;cursor:pointer}
+.bkd{position:absolute;z-index:2;top:12px;left:12px;font-size:11px;font-weight:700;background:rgba(10,16,32,.7);padding:4px 8px;border-radius:8px;pointer-events:none}
+.bkb{position:relative;z-index:2;display:flex;align-items:flex-end;gap:10px;padding:56px 14px 12px;pointer-events:none}
+.bkb .g{flex:1;min-width:0;display:flex;flex-direction:column}.bkb b{font-size:19px;text-shadow:0 1px 2px rgba(0,0,0,.4)}.bkb .small{color:#C9D2EE}
+.bkps{display:flex;gap:6px;flex:none;pointer-events:auto}
+.bkp{height:32px;padding:0 10px;border-radius:10px;border:0;font:inherit;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}
+.bkp.o{background:var(--blue);color:#fff}.bkp.k{background:rgba(61,217,164,.22);color:var(--ok)}.bkp.w{background:rgba(255,255,255,.12);color:#C9D2EE}
+.bkask{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:14px}
+.bkpeek{position:relative;max-height:300px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.bkpeek::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(0deg,var(--bg) 22%,rgba(22,33,59,0));pointer-events:none;z-index:3}
+.bkmore{position:relative;z-index:4;align-self:center;margin-top:-58px;min-height:44px;padding:0 18px;border-radius:14px;background:#2A3B66;border:1px solid var(--line);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.25;text-align:center}
+.bkmore .mute{font-size:12.5px}
+#view .bkc+.bkmore,#view .bkc~.bkmore{margin-top:4px}
+
+.bkmd{display:flex;align-items:center;gap:12px;width:100%;color:var(--ink);font:inherit;cursor:pointer}
+.bkmdi{width:46px;height:46px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center}.bkmdi.k{background:rgba(61,217,164,.14)}.bkmdi.w{background:rgba(255,255,255,.07)}
+.bkst{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:8px}.bkst.k{background:rgba(61,217,164,.16);color:var(--ok)}.bkst.w{background:rgba(255,255,255,.08);color:var(--mute)}
+
+.bkcol{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.bkor{background:none;border:0;padding:2px 0;font:inherit;font-size:11.5px;font-weight:600;color:#C9D2EE;cursor:pointer;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(201,210,238,.4)}
+
+.bkband{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:10px 12px;border:0;cursor:pointer;font:inherit;color:#fff;text-align:left;background:linear-gradient(180deg,rgba(10,16,32,.82),rgba(10,16,32,.55));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.bkbt{flex:1;min-width:0;font-size:13px;color:#C9D2EE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bkbt b{color:#fff;display:inline;font-size:13px}
+.bkbs{flex:none;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px;display:inline-flex;align-items:center;gap:4px}
+.bkbs.k{background:rgba(61,217,164,.22);color:var(--ok)}.bkbs.w{background:rgba(255,255,255,.14);color:#C9D2EE}.bkbs.o{background:var(--blue);color:#fff}
+.bkd.lo{top:52px}
+.bkc:has(.bkband){min-height:190px}
+.bkdt{color:#fff!important;font-weight:600;margin-top:1px}
+
+.bkband{background:linear-gradient(180deg,rgba(10,16,32,.55),rgba(10,16,32,0))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important;padding:12px 14px!important}
+.bkc:has(.bkband){min-height:170px}
+
+/* frosted chips that sit on any photo */
+.bkp.k,.bkbs.k,.bkp.w,.bkbs.w{background:rgba(255,255,255,.2)!important;color:#fff!important;-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 2px 8px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.bkp.w,.bkbs.w{color:rgba(255,255,255,.82)!important}
+.bkp.o,.bkbs.o{box-shadow:0 2px 10px rgba(46,123,255,.35)}
+.bkchev{flex:none;color:rgba(255,255,255,.75);margin-left:-2px}
+.bkband{border-radius:20px 20px 0 0}.bkband:active{background:linear-gradient(180deg,rgba(10,16,32,.7),rgba(10,16,32,.1))!important}
+.bkbt{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+
+/* ticket tucked above the city card */
+.bkw{display:flex;flex-direction:column}
+.bktk{position:relative;z-index:0;margin:0 10px -14px;display:flex;align-items:center;gap:10px;padding:10px 14px 24px;border:0;border-radius:16px 16px 0 0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;
+ -webkit-mask:radial-gradient(circle 7px at 0 calc(50% - 7px),transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% calc(50% - 7px),transparent 98%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 7px at 0 calc(50% - 7px),transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% calc(50% - 7px),transparent 98%,#000) right/51% 100% no-repeat}
+.bktk.k{background:linear-gradient(180deg,#1F4A44,#183A38)}.bktk.o{background:linear-gradient(180deg,#22386A,#1C2E58)}.bktk.w{background:linear-gradient(180deg,#2A3554,#222C48)}
+.bktk::after{content:"";position:absolute;left:14px;right:14px;top:calc(50% - 7px);border-top:1.5px dashed rgba(255,255,255,.12);display:none}
+.tkt{flex:1;min-width:0;display:flex;flex-direction:column}.tkt b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tkt span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tks{flex:none;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px;display:inline-flex;align-items:center;gap:4px}
+.tks.k{background:rgba(61,217,164,.18);color:var(--ok)}.tks.w{background:rgba(255,255,255,.08);color:var(--mute)}.tks.o{background:var(--blue);color:#fff}
+.bkc.tkd{z-index:1;box-shadow:0 -6px 14px rgba(0,0,0,.25)}
+.bktk:active{filter:brightness(1.12)}
+
+/* 4.1 lab: real white ticket */
+.bktk{margin:0 0 -18px!important;padding:12px 0 30px 14px!important;border-radius:18px 18px 0 0!important;background:#F3F5FA!important;color:#16213B!important;gap:12px!important;
+ -webkit-mask:radial-gradient(circle 8px at 0 32px,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 32px,transparent 97%,#000) right/51% 100% no-repeat!important;
+ mask:radial-gradient(circle 8px at 0 32px,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 32px,transparent 97%,#000) right/51% 100% no-repeat!important}
+.bktk.w{background:#E6E9F1!important}
+.tki{width:34px;height:34px;border-radius:10px;background:#E3E8F4;display:flex;align-items:center;justify-content:center;flex:none;margin-left:4px}
+.bktk .tkt b{color:#16213B;font-size:14px;letter-spacing:-.01em}.bktk .tkt span{color:#5B6788;font-size:12px}
+.tkstub{flex:none;align-self:stretch;display:flex;align-items:center;padding:0 16px 0 14px;margin:-12px 0 -30px;padding-bottom:18px;border-left:2px dashed #C9D0E2}
+.bktk .tks{font-size:12px;padding:5px 10px}
+.bktk .tks.k{background:#DDF6EC;color:#127A55}.bktk .tks.w{background:#DCE1EC;color:#5B6788}.bktk .tks.o{background:var(--blue);color:#fff}
+.bkc.tkd{box-shadow:0 -8px 18px rgba(0,0,0,.28)}
+.tkstub{padding:0 12px 18px 12px!important}
+.bktk{background:#26355A!important;color:#EEF2FF!important;-webkit-mask:none!important;mask:none!important}.bktk.w{background:#222D4B!important}.tki{background:rgba(255,255,255,.08)!important}.bktk .tkt b{color:#EEF2FF!important}.bktk .tkt span{color:#A9B4D6!important}.tkstub{border-left-color:rgba(255,255,255,.18)!important}.bktk .tks.k{background:rgba(61,217,164,.18)!important;color:#3DD9A4!important}.bktk .tks.w{background:rgba(255,255,255,.08)!important;color:#A9B4D6!important}
+.tkstub{border-left:0!important;padding-left:0!important}
+.bktk .tks.o{background:transparent!important;color:#7FB6FF!important;box-shadow:inset 0 0 0 1.5px rgba(77,163,255,.55)!important}
+.bktk .tks,.bkps .bkp{min-width:104px;justify-content:center;height:34px;border-radius:11px}
+.bktk .tks{font-size:12.5px}
 </style>
 </head>
 <body>
@@ -1696,15 +1783,16 @@ function mountTP(){const els=[...document.querySelectorAll('.tpw:not([data-on])'
 // ---------- 3.0.30: Checklist tab. Each open line opens a card with partner deals; the next open line shows as a reminder on Plan when the trip is close ----------
 function checkItems(){const t=T(),st=timeline();if(!st.length)return [];const first=st[0],last=st[st.length-1],ck=t.check||(t.check={});
   const ccs=[...new Set(st.map(z=>z.cc).filter(Boolean))];const items=[];
+  const left=N()-placed();if(left>0)items.push({k:'place',auto:1,bad:1,done:false,t:`${pl(left,'night')} not placed yet`,s:'Add a stop or more nights',go:'stops',ic:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'});
   const beds=st.filter(z=>z.booked).length;items.push({k:'beds',auto:1,done:beds===st.length,t:'Every night has a bed',s:beds===st.length?`${pl(st.length,'stay')} booked`:`${beds} of ${st.length} stays booked`,go:'trip'});
   const mv=st.slice(1),mvd=mv.filter((z,i)=>t.stops[i+1].tb).length;if(mv.length)items.push({k:'moves',auto:1,done:mvd===mv.length,t:'Every move is booked',s:`${mvd} of ${mv.length} booked`,go:'trip'});
   ccs.forEach(c=>items.push({k:'esim-'+c,cc:c,done:!!ck['esim-'+c],t:`Data in ${CN[c]||c}`,s:'eSIM · online the moment you land',ic:'<path d="M6 3h8l4 4v14H6z"/><path d="M9 11h6v6H9z"/>',due:st.find(z=>z.cc===c).a}));
   items.push({k:'pickup',done:!!ck.pickup,t:`Ride from the airport`,s:`${esc(first.name)} · ${sd(first.a)}`,ic:'<path d="M5 17h14M6 17l1.5-5h9L18 17"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/>',due:first.a});
-  ccs.forEach(c=>{const v=visaOf(c);items.push({k:'visa-'+c,cc:c,done:!!v||!!ck['visa-'+c],t:`Visa for ${CN[c]||c}`,s:v?'Saved on this phone':'Add it, or mark it as not needed',ic:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/>',visa:1})});
+  ccs.forEach(c=>{const v=visaOf(c),leave=st.filter(z=>z.cc===c).slice(-1)[0].b,bad=!!(v&&v.until&&v.until<leave);items.push({k:'visa-'+c,cc:c,bad,done:bad?false:!!v||!!ck['visa-'+c],t:bad?`Visa for ${CN[c]||c} ends too early`:`Visa for ${CN[c]||c}`,s:bad?`Valid to ${sd(v.until)} · you leave ${sd(leave)}`:v?'Saved on this phone':ck['visa-'+c]?'Not needed':'Add it, or mark it as not needed',ic:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/>',visa:1})});
   items.push({k:'ins',done:!!ck.ins,t:'Travel insurance',s:'Mark it once you have it',ic:'<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/>'});
   items.push({k:'bags',done:!!ck.bags,t:'Luggage on the last day',s:`${esc(last.name)} · ${sd(last.b)}`,ic:'<rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V4h6v3M10 11v5M14 11v5"/>',due:last.b});
-  return items}
-function ckRow(x){return `<button class="press ckrow${x.done?' ok':''}" data-act="ckopen" data-v="${x.k}"><span class="ckico">${x.done?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0b2a20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>':`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${x.ic||'<circle cx="12" cy="12" r="8"/>'}</svg>`}</span><span class="grow" style="min-width:0;text-align:left"><b style="display:block;font-size:15px">${x.t}</b><span class="small mute">${x.s}</span></span>${x.done?'':`<span class="ckgo">${x.auto?'Open':x.visa?'Add':'Deals'} ›</span>`}</button>`}
+  return items.sort((a,b)=>(b.bad?1:0)-(a.bad?1:0))}
+function ckRow(x){return `<button class="press ckrow${x.done?' ok':''}${x.bad?' bad':''}" data-act="ckopen" data-v="${x.k}"><span class="ckico">${x.done?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0b2a20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>':`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${x.bad?'#FF8A8A':'#4DA3FF'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${x.ic||'<circle cx="12" cy="12" r="8"/>'}</svg>`}</span><span class="grow" style="min-width:0;text-align:left"><b style="display:block;font-size:15px">${x.t}</b><span class="small ${x.bad?'':'mute'}" ${x.bad?'style="color:#FF8A8A"':''}>${x.s}</span></span>${x.done?'':`<span class="ckgo">${x.k==='place'?'Plan':x.bad?'Fix':x.auto?'Open':x.visa?'Add':'Deals'} ›</span>`}</button>`}
 function ckListSheet(){const it=checkItems(),open=it.filter(x=>!x.done),fin=it.filter(x=>x.done);
   openSheet(`<h2>Before you fly</h2><p class="small mute" style="margin:4px 0 14px">${fin.length} of ${it.length} ready</p>
   ${open.length?`<p class="tiny" style="margin:0 0 6px;color:var(--warn);font-weight:600">Still to do</p><div class="cklist">${open.map(ckRow).join('')}</div>`:''}
@@ -1724,7 +1812,7 @@ V.extras=()=>{const t=T(),st=timeline();if(!st.length)return `<div class="pad"><
   const e0=esims.find(x=>!x.done)||esims[0];
   const DL3={esim:'esim',pickup:'ride',bags:'bags',ins:'ins'};
   const tile=(k,cls,title,sub,city,extra='')=>`<button class="dltile ${cls} press" data-act="ckopen" data-v="${k}"><b>${title}</b><small>${sub}</small>${get(k).done?'<span class="dlok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Ready</span>':extra}<img class="d3" src="img/dl-${DL3[k.startsWith('esim-')?'esim':k]}.jpg" alt="" loading="lazy" decoding="async"></button>`;
-  const tiles=`<div class="dlgrid">${e0?tile(e0.k,'tall t1','eSIM',esims.length>1?pl(esims.length,'country'):esc(CN[e0.cc]||e0.cc)+' data',cityOf(e0.cc)):''}${tile('pickup','t2','Airport rides',esc(first.name),first.name)}${tile('bags','t3','Bag storage','Last day · '+esc(last.name),last.name)}</div>${tile('ins','wide t4','Travel insurance','Coming soon',mid.name)}`;
+  const tiles=`<div class="dlgrid">${e0?tile(e0.k,'tall t1','eSIM',esims.length>1?esims.length+' countries':esc(CN[e0.cc]||e0.cc)+' data',cityOf(e0.cc)):''}${tile('pickup','t2','Airport rides',esc(first.name),first.name)}${tile('bags','t3','Bag storage','Last day · '+esc(last.name),last.name)}</div>${tile('ins','wide t4','Travel insurance','Coming soon',mid.name)}`;
   const cards=[];
   esims.forEach(x=>cards.push({k:x.k,city:cityOf(x.cc),p:'Airalo',t:'eSIM · '+(CN[x.cc]||x.cc),done:x.done}));
   cards.push({k:'pickup',city:first.name,p:'Kiwitaxi',t:'Arrival ride · '+first.name,done:get('pickup').done,tag:'ARRIVAL'});
@@ -1735,6 +1823,7 @@ V.extras=()=>{const t=T(),st=timeline();if(!st.length)return `<div class="pad"><
   <div><h1 style="font-size:28px">Checklist</h1><p class="small mute" style="margin:6px 0 0">${esc(t.name)} · ${sd(t.land)} – ${sd(t.home)}</p></div>
   ${hero}
   <button class="dlprog press" data-act="cklist"><span class="bar"><i style="width:${pct}%"></i></span><b>${done} of ${it.length} ready</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  ${it.filter(x=>x.bad).map(x=>`<button class="dlalert press" data-act="ckopen" data-v="${x.k}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><span class="g"><b>${x.t}</b><span class="small">${x.s}</span></span><span class="small" style="font-weight:600">${x.k==='place'?'Plan':'Fix'} ›</span></button>`).join('')}
   <b style="font-size:18px;margin-bottom:-6px">Get ready</b>
   ${tiles}
   <b style="font-size:18px;margin-bottom:-6px">For your trip</b>
@@ -1940,12 +2029,39 @@ function nextStep(){const pr=problem();
   return `<div class="next">${ps?`<div style="margin:-16px -16px 4px;height:120px;background:linear-gradient(180deg,rgba(38,53,90,0) 45%,var(--card) 100%),url('${ps}') center/cover no-repeat;border-radius:20px 20px 0 0"></div>`:''}<div><div class="row" style="gap:8px;align-items:baseline"><h2 class="grow">Book ${esc(s.name)}</h2><span class="small faint num">${k+1} of ${st.length}</span></div><p class="small mute" style="margin:2px 0 0">${fd(s.a)} → ${fd(s.b)} · exactly ${pl(s.n,'night')}</p></div>
   <button class="btn press" style="height:48px" data-act="stay" data-i="${s.i}">Find a stay</button></div>`}
 function stripHTML(){return `<div aria-hidden="true">${segStrip((s,ok)=>ok?`<span style="background:${s.booked?s.col:'transparent'};box-shadow:inset 0 0 0 1.5px ${s.col}"></span>`:`<span style="background:repeating-linear-gradient(45deg,#FFB15C 0 2px,transparent 2px 5px)"></span>`,'<span style="box-shadow:inset 0 0 0 1.5px #FFB15C;border-radius:2px"></span>',12)}</div>`}
+
+// 4.1 lab: Book · All = Next up + every stop as a photo card, the rest peeking under a fade
+function bkCard(z,i,t,nm){const S0=t.stops[i]||{},th=S0.there||{},h=i?hop(timeline()[i-1],z):null,ph=photoSrc(z.name,1080),H=S0.hotel;
+  const pill=(st,lab,act,v)=>`<button class="bkp ${st}" data-act="${act}" data-i="${i}"${v?` data-v="${v}"`:''}${st==='w'?' aria-label="Undo: I’ll sort it there"':''}>${st==='k'?'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>':''}${lab}</button>`;
+  const MV={bus:'Bus',train:'Train',flight:'Flight',plane:'Flight',ferry:'Ferry',car:'Ride',taxi:'Ride',boat:'Boat'},mvl=h?(MV[h.m]||'Ride'):'';
+  const mv=h&&!nm?(S0.tb?pill('k',mvl,'xfer'):th.move?pill('w',mvl+' · there ×','there','move'):pill('o',mvl,'xfer')):'';
+  const bed=z.booked?pill('k','Bed','stay'):th.bed?pill('w','Bed · there ×','there','bed'):pill('o','Find a bed','stay');
+  const sub=z.booked?(H&&H.n?esc(H.n):'Bed booked'):th.bed?'You’ll sort it there':'No bed yet';
+  const band=(()=>{if(!h)return '';const k=S0.tk||{},MVn={bus:'Bus',train:'Train',flight:'Flight',plane:'Flight',ferry:'Ferry',boat:'Boat'}[h.m]||'Ride',prev=timeline()[i-1];
+    const st=S0.tb?'k':th.move?'w':'o',det=S0.tb?[k.w?esc(k.w):'',k.t?esc(k.t):sd(z.a)].filter(Boolean).join(' · '):`${sd(z.a)} · ${esc(String(h.t).replace(/^[^·]*·\s*/,'').replace(/^about /,''))}`;
+    const r=st==='k'?`<span class="tks k"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Booked</span>`:st==='w'?`<span class="tks w">On the way</span>`:`<span class="tks o">Find</span>`;
+    return `<button class="bktk ${st}" data-act="xfer" data-i="${i}" aria-label="${MVn} to ${esc(z.name)}: details"><span class="tki">${ico(h.m,'#EEF2FF',18)}</span><span class="tkt"><b>${MVn} to ${esc(z.name)}</b><span>${det}</span></span><span class="tkstub">${r}</span></button>`})();
+  return `<div class="bkw">${band}<div class="bkc${band?' tkd':''}">${ph?`<img src="${esc(ph)}" alt="" loading="lazy" decoding="async">`:''}<button class="bkhit" data-act="openstop" data-i="${z.i}" aria-label="${esc(z.name)}"></button><div class="bkb"><span class="g"><b>${esc(z.name)}</b><span class="small bkdt">${sd(z.a)} – ${sd(z.b)} · ${pl(z.n,'night')}</span>${z.booked&&H&&H.n?`<span class="small">${esc(H.n)}</span>`:''}</span><span class="bkps">${mv}${bed}</span></div></div></div>`}
+function bkAsk(z,i,t){const h=hop(timeline()[i-1],z);if(!h)return '';return `<div class="bkask"><div class="row" style="gap:12px">${ico(h.m,'#4DA3FF',22)}<span class="g" style="flex:1;min-width:0"><b style="display:block;font-size:16px">On to ${esc(z.name)}. Need a ${h.m==='flight'||h.m==='plane'?'flight':h.m==='train'?'train':h.m==='ferry'||h.m==='boat'?'boat':'ride'}?</b><span class="small mute">${sd(z.a)} · ${esc(h.t)}</span></span></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn press" style="flex:1;height:40px" data-act="xfer" data-i="${i}">Find a way</button><button class="btn ghost press" style="flex:1;height:40px" data-act="there" data-i="${i}" data-v="move">I'll sort it there</button></div></div>`}
+function bkBedAsk(z,i){return `<div class="bkask" style="margin-top:-4px"><div class="row" style="gap:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6M3 18h18M3 14h18"/></svg><span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Where are you sleeping in ${esc(z.name)}?</b><span class="small mute">${sd(z.a)} – ${sd(z.b)} · ${pl(z.n,'night')}</span></span></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn press" style="flex:1;height:40px" data-act="stay" data-i="${i}">Find a bed</button><button class="btn ghost press" style="flex:1;height:40px" data-act="there" data-i="${i}" data-v="bed">I'll sort it there</button></div></div>`}
+function bkMvDone(z,i,t){const st=timeline(),a=st[i-1],h=hop(a,z);if(!h)return '';const S0=t.stops[i]||{},k=S0.tk||{},bk=!!S0.tb;
+  const MV={bus:'Bus',train:'Train',flight:'Flight',plane:'Flight',ferry:'Ferry',boat:'Boat'},m=MV[h.m]||'Ride';
+  const sub=bk&&(k.w||k.t||k.c)?[k.w?esc(k.w):'',k.t?esc(k.t):sd(z.a),k.c?'Code '+esc(k.c):''].filter(Boolean).join(' · '):`${sd(z.a)} · ${esc(String(h.t).replace(/^[^·]*·\s*/,''))}`;
+  return `<button class="bkask bkmd press" data-act="xfer" data-i="${i}"><span class="bkmdi ${bk?'k':'w'}">${ico(h.m,bk?'#3DD9A4':'#A9B4D6',22)}</span><span style="flex:1;min-width:0;text-align:left"><b style="display:block;font-size:16px">${m} to ${esc(z.name)}</b><span class="small mute" style="display:block">${sub}</span><span style="display:block"><span class="bkst ${bk?'k':'w'}">${bk?'✓ Booked':'You’ll sort it there'}</span></span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7D89AE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>`}
+function bkSeq(z,t){return bkCard(z,z.i,t,1)}
+function bkAll(t,st){const today=iso(new Date()),from=today>t.land?today:t.land,until=add(from,3);
+  const nx=st.filter((z,i)=>z.b>from&&z.a<=until);const nxI=new Set(nx.map(z=>z.i));if(!nx.length&&st.length)nxI.add(0);
+  const when=z=>{const d=diff(today,z.a);return z.a<=today?'Now':d===1?'Tomorrow':D(z.a).toLocaleDateString(undefined,{weekday:'short',timeZone:'UTC'})};
+  let next='';st.forEach((z,i)=>{if(!nxI.has(i))return;const S0=t.stops[i]||{},th=S0.there||{};next+=bkCard(z,i,t,1)});
+  const rest=st.filter((z,i)=>!nxI.has(i));const open=S.ball;
+  const more=rest.length?`<p class="bklbl" style="margin-top:14px">Later in the trip</p>${open?rest.map(z=>bkSeq(z,t)).join('')+`<button class="bkmore press" data-act="ball">Show less</button>`:`<div class="bkpeek">${rest.slice(0,2).map(z=>bkSeq(z,t)).join('')}</div>${rest.length>1?`<button class="bkmore press" data-act="ball"><span class="mute" style="font-weight:500">Rather have it all sorted?</span> See all ${st.length} stops</button>`:''}`}`:'';
+  return `<p class="bklbl">Next up</p>${next}${more}`}
 V.trip=()=>{const t=T(),st=timeline(),bk=st.filter(s=>s.booked).length;
   return `<div class="pad" style="display:flex;flex-direction:column;gap:12px">
   <div><h1 style="font-size:28px">Book your trip</h1><p class="small mute" style="margin:8px 0 0">${esc(t.name)} · ${bk?`${bk} of ${st.length} stays booked`:'Nothing booked yet'}</p></div>
   ${remindHTML()}
   ${bookSeg()}
-  ${(S.bview||'all')==='all'?`${nextStep()}<div>${routeHTML()}</div>`:`${S.bview==='stays'?staysList(st):movesList(st)}<p class="tiny faint" style="margin:4px 0 0;text-align:center">Saved on this phone. Works with no signal.</p>`}</div>`};
+  ${(S.bview||'all')==='all'?bkAll(t,st):`${S.bview==='stays'?staysList(st):movesList(st)}<p class="tiny faint" style="margin:4px 0 0;text-align:center">Saved on this phone. Works with no signal.</p>`}</div>`};
 function bookSeg(){const bv=S.bview||'all';return `<div role="tablist" style="display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line2)">${[['all','All'],['stays','Stays'],['moves','Transport']].map(([k,l])=>`<button role="tab" data-act="bview" data-v="${k}" aria-selected="${bv===k}" style="flex:${k==='moves'?1.25:1};min-width:0;padding:0 4px;height:40px;border-radius:12px;border:0;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap;${bv===k?'background:#2B4A85;color:var(--ink)':'background:none;color:#7F8BB3'}">${l}</button>`).join('')}</div>`}
 V.cal=()=>{const t=T(),st=timeline(),map={},cross={},multi=countriesInTrip().length>1,evd={};st.forEach(z=>eventsFor(z).forEach(({e,days})=>days.forEach(d=>{if(evd[d]!=='heads')evd[d]=e.t;evd[d+'n']=(evd[d+'n']?evd[d+'n']+', ':'')+e.n})));st.forEach((s,j)=>{for(let k=0;k<s.n;k++)map[add(s.a,k)]=s;if(multi&&j>0&&st[j-1].cc!==s.cc)cross[s.a]=s.cc});const end=[t.home,st.length?st[st.length-1].b:t.home].sort().pop();
   let out='',d=D(t.land);d.setUTCDate(1);const stop=D(end);
@@ -2036,9 +2152,10 @@ function xferSheet(i){const st=timeline(),b=st[i],a=st[i-1];if(!a||!b)return;$('
   <div id="aiBox" style="margin-top:12px">${src.ai&&src.ai.k==='v2:'+a.name+'>'+b.name?aiHTML(src.ai.d,a.name,b.name,dt):''}</div>
   <p class="tiny faint" style="margin:8px 0 16px">Typical times and prices. Check the schedule before you book.</p>
   <p class="tiny faint" style="margin:0 0 8px">Tap a way to see where to book it.</p><div id="cmpBox">${compareHTML(a,b,dt,(src.ai&&src.ai.k==='v2:'+a.name+'>'+b.name?MODEICO[String((src.ai.d.options[0]||{}).mode||'').toLowerCase()]:o[0].m)||'pin')}</div>
-  <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><button class="link" data-act="ticket" data-i="${i}">${src.tb?'Edit your ticket':'I already booked, add it'}</button></div>`);if(!(src.ai&&src.ai.k==='v2:'+a.name+'>'+b.name))aiAsk(i)}
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><button class="link" data-act="ticket" data-i="${i}">${src.tb?'Edit your ticket':'I already booked, add it'}</button>${src.tb?'':`<button class="link" data-act="there" data-i="${i}" data-v="move">${(src.there||{}).move?'I want to book it now':'I’ll sort it there'}</button>`}</div>`);if(!(src.ai&&src.ai.k==='v2:'+a.name+'>'+b.name))aiAsk(i)}
 
 // ---------- bookings tab ----------
+
 V.book=()=>{const t=T(),st=timeline();if(!st.length)return `<div class="pad"><h1 style="font-size:28px">Bookings</h1><p class="mute">Add stops first.</p></div>`;
   const items=[];st.forEach((z,i)=>{if(i){const h=hop(st[i-1],z);if(h)items.push({k:'move',i,z,a:st[i-1],h,done:!!t.stops[i].tb,date:z.a})}items.push({k:'stay',i,z,done:!!z.booked,date:z.a})});
   const left=items.filter(x=>!x.done),stays=left.filter(x=>x.k==='stay').length,moves=left.filter(x=>x.k==='move').length;
@@ -2401,6 +2518,26 @@ function sideHTML(){const t=T();if(!t||!t.land)return '';const el=$('side'),w=Ma
    ${st.length?`<div style="background:rgba(22,33,59,.88);border:1px solid var(--line2);border-radius:18px;padding:16px 16px;backdrop-filter:blur(8px)"><b style="display:block;font-size:20px">${bk} of ${st.length}</b><span class="small mute">stays booked</span></div>`:''}</div>`}
 const isDesk=()=>matchMedia('(min-width:1100px)').matches;
 let rsT=null;addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(isDesk())render()},150)});
+
+// 4.1 lab: one-time hints, shown at the moment they matter
+let hintT=0;const HSEEN=(()=>{try{return JSON.parse(localStorage.getItem('nite-hints')||'[]')}catch(e){return []}})();
+const HINTS=[
+ {k:'map',scr:'stops',when:()=>T().stops.length>=2,sel:'[data-act=mapfs]',t:'Tap to plan on the big map'},
+ {k:'move',scr:'stops',when:()=>T().stops.length>=4,sel:'.swipe .grow',t:'Tap a stop, then Move… to put it anywhere in the trip'},
+ {k:'cmove',scr:'stops',when:()=>countriesInTrip().length>1,sel:'[data-act=cmove]',t:'Move a whole country with all its stops'},
+ {k:'ticket',scr:'trip',when:()=>!!document.querySelector('.bktk'),sel:'.bktk',t:'Tap a ticket to see the details'},
+ {k:'swipe',scr:'stops',when:()=>T().stops.length>=3,sel:'.swipe .stop',t:'Swipe a stop left to remove it'}];
+function hintOff(mark){const b=$('hint');if(!b)return;if(mark&&!HSEEN.includes(b.dataset.k)){HSEEN.push(b.dataset.k);try{localStorage.setItem('nite-hints',JSON.stringify(HSEEN))}catch(e){}}b.remove();document.removeEventListener('pointerdown',hintTap,true)}
+function hintTap(e){if(e.target.closest('#hint')&&!e.target.closest('[data-hok]'))return;hintOff(true)}
+function hintRun(){hintOff(false);if(!S.trip||MAPFS)return;const sh=$('sheet');if(sh&&sh.classList.contains('on'))return;
+  const h=HINTS.find(x=>x.scr===S.screen&&!HSEEN.includes(x.k)&&x.when());if(!h)return;const el=document.querySelector(h.sel);if(!el)return;
+  const r=el.getBoundingClientRect(),vh=innerHeight,vw=innerWidth;if(r.bottom<60||r.top>vh-150||!r.width)return;
+  const b=document.createElement('div');b.id='hint';b.dataset.k=h.k;b.setAttribute('role','status');
+  b.innerHTML=`<span>${h.t}</span><button data-hok aria-label="Got it">OK</button><i></i>`;document.body.appendChild(b);
+  const bw=Math.min(300,vw-24),cx=r.left+r.width/2;let left=Math.max(12,Math.min(vw-bw-12,cx-bw/2));b.style.width=bw+'px';b.style.left=left+'px';
+  const below=r.bottom+b.offsetHeight+20<vh-80;b.style.top=(below?r.bottom+12:r.top-b.offsetHeight-12)+'px';b.classList.add(below?'dn':'up');
+  b.querySelector('i').style.left=Math.max(16,Math.min(bw-16,cx-left))+'px';
+  setTimeout(()=>document.addEventListener('pointerdown',hintTap,true),50);$('view').addEventListener('scroll',()=>hintOff(false),{once:true,passive:true})}
 function render(){
   const keep=$('view').scrollTop;
   if(!S.trip&&S.screen!=='start'&&S.screen!=='onb')S.screen='start';
@@ -2414,6 +2551,7 @@ function render(){
   $('app').classList.toggle('pre',!S.planned);
   const sd_=$('side');if(isDesk()&&S.trip&&S.trip.land&&S.screen!=='start'){sd_.innerHTML=sideHTML()}else sd_.innerHTML=isDesk()?`<div style="position:absolute;inset:0;background:url(img/krabi-lg.jpg) center/cover no-repeat"></div><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,33,59,.9),rgba(22,33,59,.15) 45%)"></div>`:'';
   bindInputs();glLoad();glAttach();if(S.trip)loadCities(tripCountries());if(scr==='extras'){mountTP();bindDeals()}if(scr==='account'&&!acLoaded){acLoaded=1;sbInit().then(()=>{if(me){loadMyTrips();loadPeople()}else acctRefresh()})}if(scr==='trip')bindTip();if(scr==='start'){drawGlobe();bindCards()}
+  clearTimeout(hintT);hintT=setTimeout(hintRun,700)
 }
 function ac(inp,box,items,pick){const q=inp.value.trim().toLowerCase();if(!q){box.innerHTML='';return}
   const r=items(q).slice(0,6);box.innerHTML=r.length?`<div class="list">${r.map((x,i)=>`<button data-k="${i}">${x.html}</button>`).join('')}</div>`:'';
@@ -2532,6 +2670,7 @@ function staySheet(i){const s=timeline()[i],g=T().guests,c=findCity(s.name),q=en
   <a class="btn press" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${bk}" target="_blank" rel="noopener" data-ask="${i}">Search Booking.com</a>
   <a class="btn ghost press" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${ab}" target="_blank" rel="noopener" data-ask="${i}">Search Airbnb</a>
   <p class="faint tiny" style="margin:0;text-align:center">Opens with your dates and guests filled in. Come back here when you’re done.</p>
+  <button class="btn ghost press" data-act="there" data-i="${i}" data-v="bed">${(T().stops[i].there||{}).bed?'I want to book it now':'I’ll sort it there'}</button>
   <button class="link" data-act="hotel" data-i="${i}">I already booked, add it</button></div>`}`)}
 function askSheet(i){const s=timeline()[i];if(!s)return;openSheet(`<h2>Did you book ${esc(s.name)}?</h2><p class="small mute" style="margin:4px 0 16px">${fd(s.a)} → ${fd(s.b)} · ${pl(s.n,'night')}</p><div style="display:flex;flex-direction:column;gap:8px"><button class="btn press" data-act="hotel" data-i="${i}">Yes, add the details</button><button class="btn ghost press" data-act="close">Not yet</button></div>`)}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='todoIn'){e.preventDefault();A.doadd()}});
@@ -2561,6 +2700,9 @@ const A={
   cklist:()=>ckListSheet(),
   tiphide:e=>{const t=T();t.snooze=t.snooze||{};t.snooze[e.v]=Date.now()+864e5;t.snooze._all=Date.now()+6*36e5;save();render()},
   smove:e=>moveSheet(+e.i),
+  ball:()=>{S.ball=!S.ball;render();if(!S.ball){const e=document.querySelectorAll('.bklbl')[1];if(e)e.scrollIntoView({block:'start'})}},
+  there:e=>{closeSheet();snap();const t=T(),z=t.stops[+e.i];z.there=z.there||{};z.there[e.v]=!z.there[e.v];save();render();toast(z.there[e.v]?'OK, you’ll sort it there':'Back on the list')},
+  stall:()=>{S.stAll=!S.stAll;render()},
   smv:e=>{const t=T(),from=+e.i,to=+e.v;snap();const [x]=t.stops.splice(from,1);t.stops.splice(to,0,x);openStop=null;closeSheet();save();render();toast('Moved '+x.name)},
   cmove:e=>cMoveSheet(+e.v),
   cmv:e=>{const t=T(),r=cRuns(),from=+e.i,to=+e.v;const bl=r.map(b=>b.is.map(i=>t.stops[i]));if(bl.flat().length!==t.stops.length){toast('Could not move this one',false);return}
@@ -2733,7 +2875,7 @@ function acctHTML(){
     ${list?`<h3 style="margin:0 0 10px;font-size:15px">Your trips</h3>${list}`:''}
     <button class="link" data-act="acout" style="margin-top:10px">Sign out</button>`}
 function acctRefresh(){const s=$('sheet');if(s&&s.classList.contains('on')&&s.querySelector('#acct'))s.querySelector('#acct').innerHTML=acctHTML();if(S.screen==='account'&&!s.classList.contains('on'))render()}
-const APPV='4.0.19';let acLoaded=0;
+const APPV='5.0';let acLoaded=0;
 // ---------- 4.0.7: Account is a page: who you are, your trips, the people you travel with, feedback, sign out ----------
 async function loadPeople(){if(!sb||!me)return;const {data,error}=await sb.rpc('trip_people');if(!error){myPeople=data||[];acctRefresh()}}
 const acRow=(act,label,sub,ic,v)=>`<button class="ckrow press" data-act="${act}"${v?` data-v="${v}"`:''}><span class="ckico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><span class="grow" style="min-width:0;text-align:left"><b style="display:block;font-size:15px">${label}</b>${sub?`<span class="small mute">${sub}</span>`:''}</span><span class="faint">›</span></button>`;
